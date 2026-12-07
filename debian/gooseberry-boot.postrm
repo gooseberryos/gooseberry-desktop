@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+	dpkg-divert --package gooseberry-boot --remove --rename \
+		--divert /usr/share/plymouth/plymouthd.defaults.debian \
+		/usr/share/plymouth/plymouthd.defaults
+fi
+
+# The theme, the defaults and the GRUB snippet are gone: rebuild.
+if [ "$1" = remove ]; then
+	if command -v update-initramfs >/dev/null 2>&1; then
+		update-initramfs -u || true
+	fi
+	if command -v update-grub >/dev/null 2>&1 && [ -d /boot/grub ]; then
+		update-grub || true
+	fi
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+# Plymouth reads its theme from plymouthd.defaults (Debian: ceratopsian)
+# unless the administrator sets one: Gooseberry ships its own defaults.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	dpkg-divert --package gooseberry-boot --add --rename \
+		--divert /usr/share/plymouth/plymouthd.defaults.debian \
+		/usr/share/plymouth/plymouthd.defaults
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Keep the Gooseberry logo in the initramfs. The plymouth hook copies the
+# Debian logo over watermark.png of every two-step theme when
+# desktop-base is installed; this hook runs after it and puts the
+# Gooseberry logo back.
+set -e
+
+PREREQ="plymouth"
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+	prereqs) prereqs; exit 0 ;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+DIR=/usr/share/plymouth/themes/gooseberry
+[ -d "${DESTDIR}${DIR}" ] || exit 0
+cp "${DIR}/watermark.png" "${DESTDIR}${DIR}/watermark.png"

@@ -11,11 +11,12 @@ Rules-Requires-Root: no
 
 Package: gooseberry-desktop
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-6),
+Depends: cocon (>= 0~hg20261205.r232-9),
          gooseberry-settings (= ${source:Version}),
          gooseberry-theme (= ${source:Version}),
          ${misc:Depends}
-Recommends: libgl1-mesa-dri
+Recommends: gooseberry-boot (= ${source:Version}),
+            libgl1-mesa-dri
 Description: Gooseberry OS desktop
  Gooseberry OS is a light, modern desktop on a Debian base. This
  metapackage installs the Cocon desktop with the Gooseberry settings
@@ -23,7 +24,7 @@ Description: Gooseberry OS desktop
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-6),
+Depends: cocon (>= 0~hg20261205.r232-9),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,
@@ -55,3 +56,19 @@ Description: Gooseberry OS theme and wallpapers
  Light and dark themes of Gooseberry OS: GTK 3 Adwaita with the berry
  accent, plain Adwaita for GTK 2, and matching Openbox window themes.
  Also the default light and dark wallpapers.
+
+Package: gooseberry-boot
+Architecture: all
+Depends: plymouth,
+         plymouth-themes,
+         initramfs-tools,
+         ${misc:Depends}
+Description: Gooseberry OS boot splash
+ The Gooseberry OS logo with a thin progress bar on black while the
+ system starts (Plymouth theme "gooseberry", two-step plugin), and the
+ same logo without the bar at shutdown. Disk encryption passwords are
+ asked below the logo.
+ .
+ Adds "quiet splash" to the kernel command line through
+ /etc/default/grub.d and makes the theme the Plymouth default. The
+ initramfs and GRUB configuration are updated on install and removal.

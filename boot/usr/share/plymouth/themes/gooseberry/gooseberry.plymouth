@@ -1,0 +1,75 @@
+[Plymouth Theme]
+Name=Gooseberry OS
+Description=The Gooseberry OS logo with a thin progress bar on black.
+ModuleName=two-step
+
+[two-step]
+Font=Cantarell 11
+TitleFont=Cantarell 18
+ImageDir=/usr/share/plymouth/themes/gooseberry
+# Black, like the firmware and boot loader screens before it and the
+# X server start after it: no colour flash at either hand-over.
+BackgroundStartColor=0x000000
+BackgroundEndColor=0x000000
+# The logo (watermark.png), a little above the centre
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.45
+# No spinner: the progress bar is the only motion
+UseAnimation=false
+UseFirmwareBackground=false
+Transition=none
+TransitionDuration=0.0
+ProgressBarWidth=160
+ProgressBarHeight=4
+ProgressBarHorizontalAlignment=.5
+ProgressBarVerticalAlignment=.56
+ProgressBarBackgroundColor=0x33393f
+ProgressBarForegroundColor=0xd6dce1
+# Disk encryption password and messages, below the logo
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.68
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.68
+HorizontalAlignment=.5
+VerticalAlignment=.75
+MessageBelowAnimation=true
+
+[boot-up]
+UseProgressBar=true
+UseEndAnimation=false
+
+[shutdown]
+UseProgressBar=false
+UseEndAnimation=false
+
+[reboot]
+UseProgressBar=false
+UseEndAnimation=false
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing updates
+SubTitle=Do not turn off your computer
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading the system
+SubTitle=Do not turn off your computer
+
+[firmware-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading firmware
+SubTitle=Do not turn off your computer
+
+[system-reset]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Resetting the system
+SubTitle=Do not turn off your computer

@@ -1,0 +1,8 @@
+# Gooseberry OS: Plymouth distribution defaults (gooseberry-boot).
+# This file replaces the plymouth package's copy, which dpkg keeps as
+# plymouthd.defaults.debian (dpkg-divert). Administrator changes go in
+# /etc/plymouth/plymouthd.conf, which wins over this file.
+[Daemon]
+Theme=gooseberry
+ShowDelay=0
+DeviceTimeout=8

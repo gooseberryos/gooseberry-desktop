@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = configure ]; then
+	if command -v update-initramfs >/dev/null 2>&1; then
+		update-initramfs -u
+	fi
+	if command -v update-grub >/dev/null 2>&1 && [ -d /boot/grub ]; then
+		update-grub || true
+	fi
+fi
+
+#DEBHELPER#
+
+exit 0
