@@ -1,0 +1,37 @@
+#!/bin/sh
+# gooseberry-compositor - picom for the Gooseberry OS session.
+#
+# Started by cocon-session (compositor= in /etc/xdg/cocon/session.conf).
+# Uses the glx backend (blur, vsync) only with a hardware OpenGL driver.
+# With a software renderer (llvmpipe, as in virtual machines and on
+# machines without a GPU driver) glx is slow, and windows mapped after
+# picom starts may stay invisible, so the xrender backend is used,
+# without blur. A user's own picom.conf is used as it is.
+# The backend in use is written to $XDG_RUNTIME_DIR/gooseberry-compositor.
+# GOOSEBERRY_COMPOSITOR_BACKEND=glx|xrender skips the detection.
+set -u
+command -v picom >/dev/null 2>&1 || exit 0
+
+conf_home=${XDG_CONFIG_HOME:-$HOME/.config}
+if [ -e "$conf_home/picom.conf" ] || [ -e "$conf_home/picom/picom.conf" ]; then
+	exec picom
+fi
+
+CONF=/etc/xdg/gooseberry/picom.conf
+state=${XDG_RUNTIME_DIR:-/tmp}/gooseberry-compositor
+backend=${GOOSEBERRY_COMPOSITOR_BACKEND:-}
+
+if [ -z "$backend" ]; then
+	# "Accelerated: 1" when glx starts on a hardware driver
+	if picom --config "$CONF" --backend glx --diagnostics 2>/dev/null | grep -q 'Accelerated: 1'; then
+		backend=glx
+	else
+		backend=xrender
+	fi
+fi
+
+echo "$backend" > "$state"
+if [ "$backend" = glx ]; then
+	exec picom --config "$CONF" --backend glx
+fi
+exec picom --config "$CONF" --backend xrender --blur-method none

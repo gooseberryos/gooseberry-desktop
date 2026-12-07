@@ -1,0 +1,7 @@
+[Unit]
+Description=Check for Gooseberry OS package updates
+Documentation=file:///usr/share/doc/gooseberry-settings/README.md
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gooseberry/update-check

@@ -1,0 +1,57 @@
+Source: gooseberry-desktop
+Section: x11
+Priority: optional
+Maintainer: Niyas C <contact.opensourcefeed@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://gooseberryos.github.io/
+Vcs-Browser: https://github.com/gooseberryos/gooseberry-desktop
+Vcs-Git: https://github.com/gooseberryos/gooseberry-desktop.git
+Rules-Requires-Root: no
+
+Package: gooseberry-desktop
+Architecture: all
+Depends: cocon (>= 0~hg20261205.r232-6),
+         gooseberry-settings (= ${source:Version}),
+         gooseberry-theme (= ${source:Version}),
+         ${misc:Depends}
+Recommends: libgl1-mesa-dri
+Description: Gooseberry OS desktop
+ Gooseberry OS is a light, modern desktop on a Debian base. This
+ metapackage installs the Cocon desktop with the Gooseberry settings
+ and theme.
+
+Package: gooseberry-settings
+Architecture: all
+Depends: cocon (>= 0~hg20261205.r232-6),
+         gooseberry-theme (= ${source:Version}),
+         fonts-cantarell,
+         adwaita-icon-theme,
+         picom,
+         xserver-xorg-input-libinput,
+         zram-tools,
+         libnotify-bin,
+         ${misc:Depends}
+Description: Gooseberry OS default settings
+ The default settings of the Gooseberry OS desktop:
+  - GTK theme Gooseberry (Adwaita with the berry accent), Adwaita icons
+    and cursor, Cantarell font, light and dark modes;
+  - the dock on the left;
+  - picom with blur, shadows and rounded corners (xrender when OpenGL
+    is not available);
+  - tap to click and natural scrolling on touchpads;
+  - compressed swap in RAM (zram);
+  - a notification when package updates are available (systemd user
+    timer, no daemon).
+ .
+ Defaults of other packages live in /etc/xdg/gooseberry, which comes
+ first in XDG_CONFIG_DIRS; no file of another package is changed.
+
+Package: gooseberry-theme
+Architecture: all
+Depends: gnome-themes-extra,
+         ${misc:Depends}
+Description: Gooseberry OS theme and wallpapers
+ Light and dark themes of Gooseberry OS: GTK 3 Adwaita with the berry
+ accent, plain Adwaita for GTK 2, and matching Openbox window themes.
+ Also the default light and dark wallpapers.

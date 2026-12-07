@@ -1,0 +1,2 @@
+# Gooseberry OS (dark): GTK 2 applications get plain Adwaita.
+include "/usr/share/themes/Adwaita-dark/gtk-2.0/gtkrc"

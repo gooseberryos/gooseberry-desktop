@@ -1,0 +1,32 @@
+#!/bin/sh
+# Tells the user when package updates are available: one notification
+# per new count. Started by gooseberry-update-check.timer (a systemd user
+# timer, no daemon); apt-daily.timer refreshes the package lists.
+#
+# GOOSEBERRY_UPDATES=<n> replaces the apt count (tests).
+set -u
+state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/gooseberry
+state=$state_dir/updates-notified
+
+if [ -n "${GOOSEBERRY_UPDATES:-}" ]; then
+	n=$GOOSEBERRY_UPDATES
+else
+	n=$(LC_ALL=C apt-get -s -o Debug::NoLocking=1 --with-new-pkgs upgrade 2>/dev/null | grep -c '^Inst ')
+fi
+last=$(cat "$state" 2>/dev/null || echo 0)
+
+if [ "$n" -eq 0 ]; then
+	mkdir -p "$state_dir" && echo 0 > "$state"
+	exit 0
+fi
+[ "$n" = "$last" ] && exit 0      # already told
+
+if [ "$n" -eq 1 ]; then
+	body="1 package can be updated. In a terminal: sudo apt upgrade"
+else
+	body="$n packages can be updated. In a terminal: sudo apt upgrade"
+fi
+# saved only once shown: without a desktop session, try again next time
+notify-send --app-name="Gooseberry OS" --icon=software-update-available \
+	"Updates available" "$body" &&
+	mkdir -p "$state_dir" && echo "$n" > "$state"

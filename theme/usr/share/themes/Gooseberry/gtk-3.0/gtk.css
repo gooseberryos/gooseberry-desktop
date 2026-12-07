@@ -1,0 +1,138 @@
+/* Gooseberry OS, light theme: GTK 3 Adwaita with the Gooseberry accent.
+ *
+ * Accent #2f7432, darker shade #25602a. cocon-ctrl replaces these two values
+ * (theme.conf: accent-light, accent-shade-light) in a copy of this file when the
+ * user picks another accent, so they must stay written exactly so. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+
+@define-color accent_color #2f7432;
+@define-color accent_bg_color #2f7432;
+@define-color accent_fg_color #ffffff;
+@define-color theme_selected_bg_color #2f7432;
+@define-color theme_selected_fg_color #ffffff;
+@define-color selected_bg_color #2f7432;
+@define-color selected_fg_color #ffffff;
+
+/* Selection */
+selection,
+*:selected,
+*:selected:focus,
+.view:selected,
+.view:selected:focus,
+iconview:selected,
+flowboxchild:selected,
+treeview.view:selected,
+row:selected,
+row:selected:hover,
+calendar:selected,
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+  background-color: #2f7432;
+  color: #ffffff;
+}
+entry selection,
+textview text selection,
+label selection,
+spinbutton selection {
+  background-color: #2f7432;
+  color: #ffffff;
+}
+row:selected label,
+list row:selected,
+list row:selected label,
+list row:selected image,
+placessidebar row:selected label,
+stacksidebar row:selected label,
+menu menuitem:hover label,
+menu menuitem:hover accelerator {
+  color: #ffffff;
+}
+
+/* Suggested action buttons */
+button.suggested-action {
+  background-image: none;
+  background-color: #2f7432;
+  border-color: #25602a;
+  color: #ffffff;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  box-shadow: none;
+}
+button.suggested-action:hover {
+  background-color: #3d8b3a;
+}
+button.suggested-action:active,
+button.suggested-action:checked {
+  background-color: #25602a;
+}
+button.suggested-action label {
+  color: #ffffff;
+}
+
+/* Switches, check boxes and radio buttons */
+switch:checked {
+  background-image: none;
+  background-color: #2f7432;
+  border-color: #25602a;
+  color: #ffffff;
+}
+switch:checked slider {
+  border-color: #25602a;
+}
+check:checked,
+check:indeterminate,
+radio:checked,
+radio:indeterminate {
+  background-image: none;
+  background-color: #2f7432;
+  border-color: #25602a;
+  color: #ffffff;
+}
+check:checked:hover,
+radio:checked:hover {
+  background-color: #3d8b3a;
+}
+
+/* Sliders, progress and level bars */
+scale highlight,
+scale trough highlight,
+progressbar progress,
+levelbar block.filled {
+  background-image: none;
+  background-color: #2f7432;
+  border-color: #25602a;
+}
+
+/* Focused fields */
+entry:focus,
+spinbutton:focus:not(.vertical),
+searchbar entry:focus {
+  border-color: #2f7432;
+  box-shadow: inset 0 0 0 1px #2f7432;
+}
+
+/* Links, tabs and spinners */
+*:link,
+button.link,
+button.link > label {
+  color: #2f7432;
+}
+notebook > header > tabs > tab:checked {
+  box-shadow: inset 0 -3px #2f7432;
+}
+notebook > header.left > tabs > tab:checked {
+  box-shadow: inset -3px 0 #2f7432;
+}
+notebook > header.right > tabs > tab:checked {
+  box-shadow: inset 3px 0 #2f7432;
+}
+notebook > header.top > tabs > tab:checked {
+  box-shadow: inset 0 -3px #2f7432;
+}
+notebook > header.bottom > tabs > tab:checked {
+  box-shadow: inset 0 3px #2f7432;
+}
+spinner:checked {
+  color: #2f7432;
+}

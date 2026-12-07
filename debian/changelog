@@ -1,0 +1,17 @@
+gooseberry-desktop (0.1.1) unstable; urgency=medium
+
+  * gooseberry-compositor: use the glx backend only when OpenGL is
+    hardware accelerated (picom --diagnostics); with a software
+    renderer such as llvmpipe use xrender, as glx there is slow and can
+    leave newly mapped windows invisible.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Mon, 07 Dec 2026 17:45:00 +0530
+
+gooseberry-desktop (0.1.0) unstable; urgency=medium
+
+  * First version: gooseberry-settings (GTK, fonts, dock on the left,
+    picom, touchpad, zram, update notifier), gooseberry-theme (GTK 3
+    accent layer on Adwaita, Openbox light and dark, wallpapers) and the
+    gooseberry-desktop metapackage.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Mon, 07 Dec 2026 14:16:57 +0530

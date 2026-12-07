@@ -1,0 +1,8 @@
+# Gooseberry OS: picom is started by cocon-session (compositor= in
+# /etc/xdg/cocon/session.conf), before the other autostart entries.
+# This entry hides the one of the picom package.
+[Desktop Entry]
+Type=Application
+Name=picom
+Exec=picom
+Hidden=true

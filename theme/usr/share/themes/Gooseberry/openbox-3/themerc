@@ -1,0 +1,89 @@
+# Gooseberry OS, light Openbox theme: flat title bars in the colours of
+# GTK Adwaita, the berry accent on menus. picom rounds the corners.
+# cocon-ctrl recolours the accent (#2f7432, shade #25602a) for another accent.
+
+border.width: 1
+padding.width: 8
+padding.height: 6
+window.handle.width: 0
+window.client.padding.width: 0
+window.client.padding.height: 0
+window.label.text.justify: center
+menu.overlap.x: 0
+menu.overlap.y: 0
+
+window.active.border.color: #d6dce1
+window.inactive.border.color: #d6dce1
+window.active.title.separator.color: #d6dce1
+window.inactive.title.separator.color: #d6dce1
+window.active.client.color: #ebebed
+window.inactive.client.color: #fafafb
+
+window.active.title.bg: flat solid
+window.active.title.bg.color: #ebebed
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #fafafb
+window.active.label.bg: parentrelative
+window.inactive.label.bg: parentrelative
+window.active.label.text.color: #1e2328
+window.inactive.label.text.color: #9aa3ad
+
+window.active.button.unpressed.bg: parentrelative
+window.active.button.unpressed.image.color: #1e2328
+window.active.button.hover.bg: flat solid
+window.active.button.hover.bg.color: #dcdde0
+window.active.button.hover.image.color: #1e2328
+window.active.button.pressed.bg: flat solid
+window.active.button.pressed.bg.color: #cdcfd3
+window.active.button.pressed.image.color: #1e2328
+window.active.button.disabled.bg: parentrelative
+window.active.button.disabled.image.color: #9aa3ad
+window.active.button.toggled.unpressed.bg: parentrelative
+window.active.button.toggled.unpressed.image.color: #2f7432
+window.active.button.toggled.hover.bg: flat solid
+window.active.button.toggled.hover.bg.color: #dcdde0
+window.active.button.toggled.hover.image.color: #2f7432
+window.active.button.toggled.pressed.bg: flat solid
+window.active.button.toggled.pressed.bg.color: #cdcfd3
+window.active.button.toggled.pressed.image.color: #2f7432
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.unpressed.image.color: #9aa3ad
+window.inactive.button.hover.bg: flat solid
+window.inactive.button.hover.bg.color: #dcdde0
+window.inactive.button.hover.image.color: #1e2328
+window.inactive.button.pressed.bg: flat solid
+window.inactive.button.pressed.bg.color: #cdcfd3
+window.inactive.button.pressed.image.color: #1e2328
+window.inactive.button.disabled.bg: parentrelative
+window.inactive.button.disabled.image.color: #9aa3ad
+window.inactive.button.toggled.unpressed.bg: parentrelative
+window.inactive.button.toggled.unpressed.image.color: #9aa3ad
+
+menu.border.width: 1
+menu.border.color: #d6dce1
+menu.separator.color: #e3e6e9
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 3
+menu.title.bg: flat solid
+menu.title.bg.color: #ffffff
+menu.title.text.color: #2f7432
+menu.title.text.justify: center
+menu.items.bg: flat solid
+menu.items.bg.color: #ffffff
+menu.items.text.color: #1e2328
+menu.items.disabled.text.color: #9aa3ad
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #2f7432
+menu.items.active.text.color: #ffffff
+
+osd.border.width: 1
+osd.border.color: #d6dce1
+osd.bg: flat solid
+osd.bg.color: #ffffff
+osd.label.bg: parentrelative
+osd.label.text.color: #1e2328
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #2f7432
+osd.unhilight.bg: flat solid
+osd.unhilight.bg.color: #e3e6e9
