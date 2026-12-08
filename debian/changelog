@@ -4,9 +4,9 @@ gooseberry-desktop (0.3.2) unstable; urgency=medium
     screen (unredir-if-possible-exclude), so the overview can take the
     windows' pictures while it covers the screen.
   * gooseberry-theme: depend on librsvg2-common. Most icons of the theme,
-    and the symbolic icons of Adwaita, are SVG files: without the loader
-    (only recommended by GTK) they were not drawn, as the close buttons
-    of the overview showed.
+    and the symbolic icons of Adwaita, are SVG files, and GTK only
+    recommends the loader: an install without recommended packages would
+    draw no icons.
 
  -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 08 Dec 2026 15:00:00 +0530
 
