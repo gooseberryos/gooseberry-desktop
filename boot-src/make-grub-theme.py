@@ -29,7 +29,7 @@ RANGES = '0x20-0x7e,0xa0-0x17f,0x2190-0x2193,0x2022-0x2022,0x2026-0x2026'
 ACCENT = (47, 116, 50)    # #2f7432
 
 
-def highlight(r=10, alpha=235):
+def highlight(r=8, alpha=235):
     """select_{nw,n,ne,w,c,e,sw,s,se}.png of a rounded box in the accent"""
     big = Image.new('RGBA', (3 * r, 3 * r), (0, 0, 0, 0))
     ImageDraw.Draw(big).rounded_rectangle((0, 0, 3 * r - 1, 3 * r - 1), r, fill=ACCENT + (alpha,))
@@ -77,9 +77,9 @@ terminal-border: "0"
     icon_width = 0
     icon_height = 0
     item_icon_space = 0
-    item_height = 40
-    item_padding = 16
-    item_spacing = 8
+    item_height = 24
+    item_padding = 12
+    item_spacing = 14
     selected_item_pixmap_style = "select_*.png"
     scrollbar = false
 }

@@ -1,3 +1,13 @@
+gooseberry-desktop (0.3.5) unstable; urgency=medium
+
+  * gooseberry-settings: the login and lock screens on the blurred dark
+    wallpaper (greeter.conf, dark theme variant; lock.conf), cocon -17.
+  * gooseberry-theme: gooseberry-login.jpg and gooseberry-lock.ppm, made
+    by theme-src/make-lock-backgrounds.py.
+  * gooseberry-boot: a lower menu selection bar in the GRUB theme.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 08 Dec 2026 23:05:00 +0530
+
 gooseberry-desktop (0.3.4) unstable; urgency=medium
 
   * gooseberry-settings: gtk-frame-extents=true in the Cocon session
