@@ -57,6 +57,7 @@ Package: gooseberry-theme
 Architecture: all
 Depends: gtk2-engines-murrine,
          adwaita-icon-theme,
+         librsvg2-common,
          ${misc:Depends}
 Description: Gooseberry OS theme and wallpapers
  Light and dark themes of Gooseberry OS: Greybird (GTK 2, 3 and 4, and
