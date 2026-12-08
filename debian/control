@@ -11,7 +11,7 @@ Rules-Requires-Root: no
 
 Package: gooseberry-desktop
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-12),
+Depends: cocon (>= 0~hg20261205.r232-13),
          gooseberry-settings (= ${source:Version}),
          gooseberry-theme (= ${source:Version}),
          ${misc:Depends}
@@ -24,7 +24,7 @@ Description: Gooseberry OS desktop
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-12),
+Depends: cocon (>= 0~hg20261205.r232-13),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,
@@ -56,6 +56,7 @@ Description: Gooseberry OS default settings
 Package: gooseberry-theme
 Architecture: all
 Depends: gtk2-engines-murrine,
+         adwaita-icon-theme,
          ${misc:Depends}
 Description: Gooseberry OS theme and wallpapers
  Light and dark themes of Gooseberry OS: Greybird (GTK 2, 3 and 4, and

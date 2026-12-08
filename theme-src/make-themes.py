@@ -27,7 +27,7 @@ import re
 import shutil
 import sys
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), 'theme', 'usr', 'share', 'themes')
@@ -127,6 +127,244 @@ class Recolor:
         im.save(path)
 
 
+# ---------- title bars: warm dark grey with round buttons ----------
+# The classic GNOME 2 era look (dark gradient title bars over light
+# windows, round buttons), drawn here from scratch: Openbox frames and
+# GTK headerbars (client-side decorations) look the same in every mode.
+TB = {
+    'top': '#5b5a54', 'bottom': '#3c3b37',          # active gradient
+    'itop': '#4a4945', 'ibottom': '#3c3b37',        # inactive gradient
+    'border': '#2b2a27', 'text': '#dfdbd2', 'itext': '#8f8b82',
+    'btn': '#8a877f', 'btn_hover': '#b3b0a7', 'btn_pressed': '#6e6c65',
+    'ibtn': '#5e5d57',
+    'close': '#55a845', 'close_hover': '#6cbf5a', 'close_pressed': '#3d8b3a',
+}
+BTN = 16          # button image size (px)
+
+
+def button_mask(kind, toggled=False):
+    """1-bit disc with the symbol cut out (Openbox paints the set pixels)"""
+    s = 4                                   # supersampling
+    big = Image.new('L', (BTN * s, BTN * s), 0)
+    d = ImageDraw.Draw(big)
+    d.ellipse((s, s, (BTN - 1) * s, (BTN - 1) * s), fill=255)
+    c, w = BTN * s / 2, int(1.6 * s)
+    if kind == 'close':
+        o = 3.6 * s
+        d.line((c - o, c - o, c + o, c + o), fill=0, width=w)
+        d.line((c - o, c + o, c + o, c - o), fill=0, width=w)
+    elif kind == 'iconify':
+        d.rectangle((c - 4 * s, c + 1 * s, c + 4 * s, c + 1 * s + w), fill=0)
+    elif kind == 'max':
+        if toggled:
+            d.rectangle((c - 2 * s, c - 4 * s, c + 4 * s, c + 2 * s), outline=0, width=w)
+            d.rectangle((c - 4 * s, c - 2 * s, c + 2 * s, c + 4 * s), fill=255)
+            d.rectangle((c - 4 * s, c - 2 * s, c + 2 * s, c + 4 * s), outline=0, width=w)
+        else:
+            d.rectangle((c - 4 * s, c - 4 * s, c + 4 * s, c + 4 * s), outline=0, width=w)
+    elif kind in ('desk', 'shade'):
+        d.ellipse((c - 2 * s, c - 2 * s, c + 2 * s, c + 2 * s), fill=0)
+    return big.resize((BTN, BTN), Image.LANCZOS).point(lambda v: 255 if v >= 128 else 0).convert('1')
+
+
+def openbox_titlebar(dst):
+    ob = os.path.join(dst, 'openbox-3')
+    if not os.path.isdir(ob):
+        return
+    for kind in ('close', 'iconify', 'max', 'desk', 'shade'):
+        button_mask(kind).save(os.path.join(ob, kind + '.xbm'))
+        for v in ('hover', 'pressed', 'disabled'):
+            p = os.path.join(ob, '%s_%s.xbm' % (kind, v))
+            if os.path.exists(p):
+                os.remove(p)
+    button_mask('max', True).save(os.path.join(ob, 'max_toggled.xbm'))
+    for kind in ('desk', 'shade'):
+        button_mask(kind).save(os.path.join(ob, kind + '_toggled.xbm'))
+    tr = os.path.join(ob, 'themerc')
+    with open(tr) as fh:
+        lines = [l for l in fh.read().splitlines()
+                 if not re.match(r'\s*(window\.(active|inactive)\.(title|label|button|border)|'
+                                 r'border\.width|padding\.(width|height)|window\.label\.text)', l)]
+    t = TB
+    new = f"""
+# Title bars (theme-src/make-themes.py): warm dark grey, round buttons
+border.width: 1
+padding.width: 6
+padding.height: 5
+window.label.text.justify: center
+window.active.border.color: {t['border']}
+window.inactive.border.color: {t['border']}
+window.active.title.separator.color: {t['border']}
+window.inactive.title.separator.color: {t['border']}
+window.active.title.bg: Raised Gradient Vertical
+window.active.title.bg.color: {t['top']}
+window.active.title.bg.colorTo: {t['bottom']}
+window.inactive.title.bg: Flat Gradient Vertical
+window.inactive.title.bg.color: {t['itop']}
+window.inactive.title.bg.colorTo: {t['ibottom']}
+window.active.label.bg: Parentrelative
+window.inactive.label.bg: Parentrelative
+window.active.label.text.color: {t['text']}
+window.inactive.label.text.color: {t['itext']}
+window.active.label.text.font: shadow=y:shadowtint=60:shadowoffset=1
+window.inactive.label.text.font: shadow=n
+window.active.button.unpressed.bg: Parentrelative
+window.active.button.hover.bg: Parentrelative
+window.active.button.pressed.bg: Parentrelative
+window.active.button.disabled.bg: Parentrelative
+window.active.button.toggled.bg: Parentrelative
+window.active.button.toggled.hover.bg: Parentrelative
+window.active.button.toggled.pressed.bg: Parentrelative
+window.inactive.button.unpressed.bg: Parentrelative
+window.inactive.button.hover.bg: Parentrelative
+window.inactive.button.pressed.bg: Parentrelative
+window.inactive.button.disabled.bg: Parentrelative
+window.inactive.button.toggled.bg: Parentrelative
+window.inactive.button.toggled.hover.bg: Parentrelative
+window.active.button.unpressed.image.color: {t['btn']}
+window.active.button.hover.image.color: {t['btn_hover']}
+window.active.button.pressed.image.color: {t['btn_pressed']}
+window.active.button.disabled.image.color: {t['ibtn']}
+window.active.button.toggled.image.color: {t['btn']}
+window.active.button.toggled.hover.image.color: {t['btn_hover']}
+window.active.button.toggled.pressed.image.color: {t['btn_pressed']}
+window.inactive.button.unpressed.image.color: {t['ibtn']}
+window.inactive.button.hover.image.color: {t['btn_hover']}
+window.inactive.button.pressed.image.color: {t['btn_pressed']}
+window.inactive.button.disabled.image.color: {t['ibtn']}
+window.inactive.button.toggled.image.color: {t['ibtn']}
+window.inactive.button.toggled.hover.image.color: {t['btn_hover']}
+window.active.button.close.unpressed.image.color: {t['close']}
+window.active.button.close.hover.image.color: {t['close_hover']}
+window.active.button.close.pressed.image.color: {t['close_pressed']}
+window.inactive.button.close.hover.image.color: {t['close_hover']}
+window.inactive.button.close.pressed.image.color: {t['close_pressed']}
+"""
+    with open(tr, 'w') as fh:
+        fh.write('\n'.join(lines).rstrip() + '\n' + new)
+
+
+def gtk_titlebar_css():
+    t = TB
+    return f"""
+/* ---------- Title bars (theme-src/make-themes.py) ----------
+ * Warm dark grey headerbars and window titles with round buttons, the
+ * same as the Openbox frames of the Gooseberry themes. */
+.titlebar:not(.selection-mode), headerbar:not(.selection-mode) {{
+  background-color: {t['bottom']};
+  background-image: linear-gradient(to bottom, {t['top']}, {t['bottom']});
+  border-color: {t['border']};
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+  color: {t['text']};
+  text-shadow: 0 -1px rgba(0, 0, 0, 0.4);
+  -gtk-icon-shadow: none;
+}}
+.titlebar:backdrop:not(.selection-mode), headerbar:backdrop:not(.selection-mode) {{
+  background-image: linear-gradient(to bottom, {t['itop']}, {t['ibottom']});
+  color: {t['itext']};
+  text-shadow: none;
+}}
+headerbar .title, .titlebar .title {{ color: {t['text']}; font-weight: bold; }}
+headerbar .subtitle, .titlebar .subtitle {{ color: #a8a49b; }}
+headerbar:backdrop .title, .titlebar:backdrop .title,
+headerbar:backdrop .subtitle, .titlebar:backdrop .subtitle {{ color: {t['itext']}; }}
+headerbar label, .titlebar label {{ color: inherit; }}
+headerbar button:not(.titlebutton), .titlebar button:not(.titlebutton) {{
+  color: {t['text']};
+  background-color: #4a4945;
+  background-image: linear-gradient(to bottom, #625f59, #4a4945);
+  border-color: {t['border']};
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}}
+headerbar button:not(.titlebutton):hover, .titlebar button:not(.titlebutton):hover {{
+  background-image: linear-gradient(to bottom, #6e6b64, #55534e);
+}}
+headerbar button:not(.titlebutton):active, headerbar button:not(.titlebutton):checked,
+.titlebar button:not(.titlebutton):active, .titlebar button:not(.titlebutton):checked {{
+  background-image: none;
+  background-color: #33322f;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}}
+headerbar button:not(.titlebutton):backdrop, .titlebar button:not(.titlebutton):backdrop {{
+  background-image: none;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: {t['itext']};
+}}
+headerbar button:disabled, .titlebar button:disabled {{ color: #6e6c65; }}
+headerbar entry, .titlebar entry {{
+  background-color: #2f2e2b;
+  background-image: none;
+  color: #eeeeec;
+  border-color: {t['border']};
+  box-shadow: inset 0 1px rgba(0, 0, 0, 0.3);
+}}
+headerbar separator, .titlebar separator {{ background-color: transparent; }}
+headerbar button.titlebutton, .titlebar button.titlebutton {{
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin: 0 2px;
+  border: none;
+  border-radius: 50%;
+  background-image: none;
+  background-color: {t['btn']};
+  color: {t['bottom']};
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}}
+headerbar button.titlebutton image, .titlebar button.titlebutton image {{
+  min-width: 16px;
+  min-height: 16px;
+  color: {t['bottom']};
+  opacity: 1;
+}}
+.titlebar button.titlebutton.close, .titlebar button.titlebutton.minimize, .titlebar button.titlebutton.maximize,
+headerbar button.titlebutton.close, headerbar button.titlebutton.minimize, headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton:hover, .titlebar button.titlebutton:active, .titlebar button.titlebutton:backdrop,
+headerbar button.titlebutton:hover, headerbar button.titlebutton:active, headerbar button.titlebutton:backdrop {{
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}}
+.titlebar button.titlebutton:hover, headerbar button.titlebutton:hover {{ background-color: {t['btn_hover']}; }}
+.titlebar button.titlebutton:active, headerbar button.titlebutton:active {{ background-color: {t['btn_pressed']}; }}
+.titlebar button.titlebutton.close, headerbar button.titlebutton.close {{ background-color: {t['close']}; }}
+.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover {{ background-color: {t['close_hover']}; background-image: none; }}
+.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active {{ background-color: {t['close_pressed']}; background-image: none; }}
+.titlebar button.titlebutton.minimize:hover, headerbar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.maximize:hover, headerbar button.titlebutton.maximize:hover {{ background-image: none; }}
+.titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop,
+.titlebar button.titlebutton.close:backdrop, headerbar button.titlebutton.close:backdrop,
+.titlebar button.titlebutton.minimize:backdrop, headerbar button.titlebutton.minimize:backdrop,
+.titlebar button.titlebutton.maximize:backdrop, headerbar button.titlebutton.maximize:backdrop {{
+  background-color: {t['ibtn']};
+  background-image: none;
+  color: {t['bottom']};
+}}
+.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover {{ background-color: {t['btn_hover']}; }}
+.titlebar button.titlebutton.close:backdrop:hover, headerbar button.titlebutton.close:backdrop:hover {{ background-color: {t['close_hover']}; }}
+headerbar button.titlebutton image {{ -gtk-icon-size: 12px; }}
+"""
+
+
+def gtk_titlebar(dst):
+    css = gtk_titlebar_css()
+    for part in ('gtk-3.0', 'gtk-4.0'):
+        for f in ('gtk.css', 'gtk-dark.css'):
+            p = os.path.join(dst, part, f)
+            if os.path.isfile(p) and not os.path.islink(p):
+                c = css
+                if part == 'gtk-3.0':   # GTK 4 only
+                    c = c.replace('headerbar button.titlebutton image { -gtk-icon-size: 12px; }\n', '')
+                with open(p, 'a', encoding='utf-8') as fh:
+                    fh.write(c)
+
+
 def build(src_root, src, name, main, shade):
     rc = Recolor(main, shade)
     dst = os.path.join(OUT, name)
@@ -161,6 +399,8 @@ def build(src_root, src, name, main, shade):
                    'menu.items.active.bg.border.color: ' + SHADE, t)
         with open(tr, 'w') as fh:
             fh.write(t)
+    openbox_titlebar(dst)
+    gtk_titlebar(dst)
     with open(os.path.join(dst, 'index.theme'), 'w') as fh:
         fh.write('[Desktop Entry]\nType=X-GNOME-Metatheme\nName=%s\n'
                  'Comment=Gooseberry OS theme: Greybird with the Gooseberry green\n'

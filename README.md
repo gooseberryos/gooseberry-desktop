@@ -18,9 +18,11 @@ mixed mode (patch 0019).
 
 `theme/usr/share/themes/Gooseberry` and `Gooseberry-Dark` are made from Debian's Greybird and
 Greybird-dark (package `greybird-gtk-theme`) by `theme-src/make-themes.py`, the way openSUSE
-makes Greybird-Geeko: the same title bars, headerbars and widgets, with every blue (CSS, gtkrc,
-Openbox, PNG and SVG assets) turned into the Gooseberry green. Window title bars and the
-headerbars of GTK applications (client-side decorations) look the same. The main accent and
+makes Greybird-Geeko: Greybird's widgets, with every blue (CSS, gtkrc, Openbox, PNG and SVG
+assets) turned into the Gooseberry green. The title bars are Gooseberry's own, in the style of
+the classic GNOME 2 era desktops: a warm dark grey gradient with light bold titles and round
+buttons (the close button in green), the same for Openbox frames and the headerbars of GTK
+applications (client-side decorations), in light, mixed and dark mode. The main accent and
 its shade map to exactly `#2f7432` and `#25602a`, which cocon-ctrl replaces for another accent.
 Regenerate after a Greybird update:
 
@@ -28,6 +30,10 @@ Regenerate after a Greybird update:
 apt-get download greybird-gtk-theme && dpkg-deb -x greybird-gtk-theme_*.deb /tmp/gb
 theme-src/make-themes.py /tmp/gb/usr/share/themes
 ```
+
+`theme/usr/share/icons/Gooseberry` is an icon theme that inherits Adwaita and holds Cocon's
+application icons with their orange turned into the Gooseberry greens of the brand guide
+(`theme-src/make-icons.py`, run on `usr/share/icons/hicolor` of the cocon package).
 
 Three modes (Settings > Appearance, `cocon-ctrl --theme light|mixed|dark`): **mixed**, the
 default, has light windows with the dark top bar, dock and wallpaper; **light** and **dark**

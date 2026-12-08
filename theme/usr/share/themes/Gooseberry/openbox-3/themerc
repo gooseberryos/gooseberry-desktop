@@ -1,74 +1,34 @@
 # General
-border.width: 1
 window.client.padding.width: 0
 window.client.padding.height: 0
 window.handle.width: 0
 
 
 # Titlebar
-window.label.text.justify: center
-padding.width: 3
-padding.height: 3
 
 
 # Active Window
-window.active.border.color: #868686
-window.active.title.separator.color: #cfcfcf
 
-window.active.title.bg: Flat Gradient Vertical
-window.active.title.bg.color: #e4e4e4
-window.active.title.bg.colorTo: #cfcfcf
 
-window.active.label.bg: Parentrelative
-window.active.label.text.color: #676767
-window.active.label.text.font: shadow=y:shadowtint=-50:shadowoffset=1
 
 
 # Active Window Buttons
-window.active.button.unpressed.bg: Parentrelative
-window.active.button.unpressed.image.color: #808080
 
-window.active.button.hover.bg: Parentrelative
-window.active.button.hover.image.color: #474747
 
-window.active.button.pressed.bg: Parentrelative
-window.active.button.pressed.image.color: #28702b
 
-window.active.button.toggled.bg: Parentrelative
-window.active.button.toggled.image.color: #808080
 
-window.active.button.toggled.hover.bg: Parentrelative
-window.active.button.toggled.hover.image.color: #474747
 
-window.active.button.disabled.bg: Parentrelative
-window.active.button.disabled.image.color: #c4c4c4
 
 
 # Inactive Window
-window.inactive.border.color: #868686
-window.inactive.title.separator.color: #cfcfcf
 
-window.inactive.title.bg: Flat Gradient Vertical
-window.inactive.title.bg.color: #e4e4e4
-window.inactive.title.bg.colorTo: #cfcfcf
 
-window.inactive.label.bg: Parentrelative
-window.inactive.label.text.color: #b2b2b2
-window.inactive.label.text.font: shadow=y:shadowtint=-50:shadowoffset=1
 
 
 # Inactive Window Buttons
-window.inactive.button.unpressed.bg: Parentrelative
-window.inactive.button.unpressed.image.color: #c2c2c2
 
-window.inactive.button.hover.bg: Parentrelative
-window.inactive.button.hover.image.color: #c2c2c2
 
-window.inactive.button.toggled.bg: Flat Parentrelative
-window.inactive.button.toggled.image.color: #c2c2c2
 
-window.inactive.button.disabled.bg: Parentrelative
-window.inactive.button.disabled.image.color: #b2b2b2
 
 #window.inactive.button.pressed.bg: Parentrelative
 
@@ -123,3 +83,56 @@ osd.unhilight.bg.color: #585858
 
 osd.hilight.bg: Flat Solid
 osd.hilight.bg.color: #307833
+
+# Title bars (theme-src/make-themes.py): warm dark grey, round buttons
+border.width: 1
+padding.width: 6
+padding.height: 5
+window.label.text.justify: center
+window.active.border.color: #2b2a27
+window.inactive.border.color: #2b2a27
+window.active.title.separator.color: #2b2a27
+window.inactive.title.separator.color: #2b2a27
+window.active.title.bg: Raised Gradient Vertical
+window.active.title.bg.color: #5b5a54
+window.active.title.bg.colorTo: #3c3b37
+window.inactive.title.bg: Flat Gradient Vertical
+window.inactive.title.bg.color: #4a4945
+window.inactive.title.bg.colorTo: #3c3b37
+window.active.label.bg: Parentrelative
+window.inactive.label.bg: Parentrelative
+window.active.label.text.color: #dfdbd2
+window.inactive.label.text.color: #8f8b82
+window.active.label.text.font: shadow=y:shadowtint=60:shadowoffset=1
+window.inactive.label.text.font: shadow=n
+window.active.button.unpressed.bg: Parentrelative
+window.active.button.hover.bg: Parentrelative
+window.active.button.pressed.bg: Parentrelative
+window.active.button.disabled.bg: Parentrelative
+window.active.button.toggled.bg: Parentrelative
+window.active.button.toggled.hover.bg: Parentrelative
+window.active.button.toggled.pressed.bg: Parentrelative
+window.inactive.button.unpressed.bg: Parentrelative
+window.inactive.button.hover.bg: Parentrelative
+window.inactive.button.pressed.bg: Parentrelative
+window.inactive.button.disabled.bg: Parentrelative
+window.inactive.button.toggled.bg: Parentrelative
+window.inactive.button.toggled.hover.bg: Parentrelative
+window.active.button.unpressed.image.color: #8a877f
+window.active.button.hover.image.color: #b3b0a7
+window.active.button.pressed.image.color: #6e6c65
+window.active.button.disabled.image.color: #5e5d57
+window.active.button.toggled.image.color: #8a877f
+window.active.button.toggled.hover.image.color: #b3b0a7
+window.active.button.toggled.pressed.image.color: #6e6c65
+window.inactive.button.unpressed.image.color: #5e5d57
+window.inactive.button.hover.image.color: #b3b0a7
+window.inactive.button.pressed.image.color: #6e6c65
+window.inactive.button.disabled.image.color: #5e5d57
+window.inactive.button.toggled.image.color: #5e5d57
+window.inactive.button.toggled.hover.image.color: #b3b0a7
+window.active.button.close.unpressed.image.color: #55a845
+window.active.button.close.hover.image.color: #6cbf5a
+window.active.button.close.pressed.image.color: #3d8b3a
+window.inactive.button.close.hover.image.color: #6cbf5a
+window.inactive.button.close.pressed.image.color: #3d8b3a

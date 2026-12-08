@@ -1,0 +1,32 @@
+[Icon Theme]
+Name=Gooseberry
+Comment=Adwaita with the Cocon application icons in the Gooseberry green
+Inherits=Adwaita,hicolor
+Directories=22x22/apps,24x24/apps,32x32/apps,48x48/apps,scalable/apps
+
+[22x22/apps]
+Size=22
+Context=Applications
+Type=Fixed
+
+[24x24/apps]
+Size=24
+Context=Applications
+Type=Fixed
+
+[32x32/apps]
+Size=32
+Context=Applications
+Type=Fixed
+
+[48x48/apps]
+Size=48
+Context=Applications
+Type=Fixed
+
+[scalable/apps]
+Size=48
+MinSize=16
+MaxSize=512
+Context=Applications
+Type=Scalable
