@@ -365,6 +365,25 @@ def gtk_titlebar(dst):
                     fh.write(c)
 
 
+# Menus with rounded corners, as GNOME's: the menu window is a GTK
+# client-side popup (the session lists _GTK_FRAME_EXTENTS), so GTK draws
+# the corners, the border and the shadow itself, picom leaves it alone.
+MENU_CSS = """
+/* Gooseberry: rounded menus */
+.csd.popup decoration { border-radius: 8px; }
+.csd menu, .csd .menu, .csd .context-menu { border-radius: 8px; padding: 4px 0; }
+.csd menu menuitem, .csd .menu menuitem, .csd .context-menu menuitem { border-radius: 5px; margin: 0 4px; }
+"""
+
+
+def gtk_menu(dst):
+    for f in ('gtk.css', 'gtk-dark.css'):
+        p = os.path.join(dst, 'gtk-3.0', f)
+        if os.path.isfile(p) and not os.path.islink(p):
+            with open(p, 'a', encoding='utf-8') as fh:
+                fh.write(MENU_CSS)
+
+
 def build(src_root, src, name, main, shade):
     rc = Recolor(main, shade)
     dst = os.path.join(OUT, name)
@@ -401,6 +420,7 @@ def build(src_root, src, name, main, shade):
             fh.write(t)
     openbox_titlebar(dst)
     gtk_titlebar(dst)
+    gtk_menu(dst)
     with open(os.path.join(dst, 'index.theme'), 'w') as fh:
         fh.write('[Desktop Entry]\nType=X-GNOME-Metatheme\nName=%s\n'
                  'Comment=Gooseberry OS theme: Greybird with the Gooseberry green\n'

@@ -2324,3 +2324,8 @@ headerbar button.titlebutton:hover, headerbar button.titlebutton:active, headerb
 }
 .titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover { background-color: #b3b0a7; }
 .titlebar button.titlebutton.close:backdrop:hover, headerbar button.titlebutton.close:backdrop:hover { background-color: #6cbf5a; }
+
+/* Gooseberry: rounded menus */
+.csd.popup decoration { border-radius: 8px; }
+.csd menu, .csd .menu, .csd .context-menu { border-radius: 8px; padding: 4px 0; }
+.csd menu menuitem, .csd .menu menuitem, .csd .context-menu menuitem { border-radius: 5px; margin: 0 4px; }

@@ -1,3 +1,13 @@
+gooseberry-desktop (0.3.4) unstable; urgency=medium
+
+  * gooseberry-settings: gtk-frame-extents=true in the Cocon session
+    (cocon -16): GTK windows with a headerbar get a thin border, rounded
+    corners and their own shadow instead of a 4 px grey frame, and menus
+    keep their border at the corners.
+  * gooseberry-theme: menus with rounded corners.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 08 Dec 2026 22:05:00 +0530
+
 gooseberry-desktop (0.3.3) unstable; urgency=medium
 
   * gooseberry-settings: depend on network-manager, which the Wi-Fi list
