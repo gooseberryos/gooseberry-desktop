@@ -1,0 +1,7 @@
+# Gooseberry OS: window settings are in Cocon Desktop Preferences. Kept out of the app grid of the Cocon
+# session (XDG_DATA_DIRS, see /etc/profile.d/gooseberry-apps.sh).
+[Desktop Entry]
+Type=Application
+Name=Openbox Configuration Manager
+Exec=obconf
+NoDisplay=true

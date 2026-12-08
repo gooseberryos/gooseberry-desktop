@@ -1,0 +1,8 @@
+# Gooseberry OS: installed as a command line editor. Kept out of the app grid of the Cocon
+# session (XDG_DATA_DIRS, see /etc/profile.d/gooseberry-apps.sh).
+[Desktop Entry]
+Type=Application
+Name=Vim
+Exec=vim %F
+Terminal=true
+NoDisplay=true

@@ -49,6 +49,11 @@ make everything light or dark.
 
 No file of another package is changed.
 
+- In the Cocon session, `/usr/share/gooseberry` comes first in `XDG_DATA_DIRS`
+  (`/etc/profile.d/gooseberry-apps.sh`). Its `applications/` folder hides entries that do not
+  belong in the app grid (`NoDisplay=true`): picom, Openbox Configuration Manager, Vim, Zutty,
+  Xfce Terminal Settings, and Cocon's own Terminal and Cocon Ctrl entries (Xfce Terminal and
+  the top bar's quick settings are shown instead). Other desktops keep their full menus.
 - `/etc/xdg/gooseberry` comes first in `XDG_CONFIG_DIRS` (`/etc/profile.d/gooseberry-xdg.sh`,
   and `/usr/lib/environment.d/60-gooseberry.conf` for systemd user services). It holds:
   - `openbox/rc.xml`: Debian's file with the Gooseberry theme, Cantarell, and the Cocon keys

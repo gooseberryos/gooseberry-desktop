@@ -1,0 +1,7 @@
+# Gooseberry OS: pulled in as a terminal by Perl desktop-entry tools; Xfce Terminal is the terminal. Kept out of the app grid of the Cocon
+# session (XDG_DATA_DIRS, see /etc/profile.d/gooseberry-apps.sh).
+[Desktop Entry]
+Type=Application
+Name=Zutty
+Exec=zutty
+NoDisplay=true

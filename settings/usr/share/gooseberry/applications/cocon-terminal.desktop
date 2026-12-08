@@ -1,0 +1,7 @@
+# Gooseberry OS: the same program as Xfce Terminal, which is shown. Kept out of the app grid of the Cocon
+# session (XDG_DATA_DIRS, see /etc/profile.d/gooseberry-apps.sh).
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Exec=x-terminal-emulator
+NoDisplay=true

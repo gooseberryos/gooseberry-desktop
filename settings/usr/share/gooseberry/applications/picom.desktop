@@ -1,0 +1,7 @@
+# Gooseberry OS: started by gooseberry-compositor, not by hand. Kept out of the app grid of the Cocon
+# session (XDG_DATA_DIRS, see /etc/profile.d/gooseberry-apps.sh).
+[Desktop Entry]
+Type=Application
+Name=picom
+Exec=picom
+NoDisplay=true

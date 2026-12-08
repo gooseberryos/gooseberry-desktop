@@ -1,0 +1,7 @@
+# Gooseberry OS: quick settings open from the top bar. Kept out of the app grid of the Cocon
+# session (XDG_DATA_DIRS, see /etc/profile.d/gooseberry-apps.sh).
+[Desktop Entry]
+Type=Application
+Name=Cocon Ctrl
+Exec=cocon-ctrl --toggle
+NoDisplay=true

@@ -1,0 +1,7 @@
+# Gooseberry OS: the terminal's own Preferences menu opens it. Kept out of the app grid of the Cocon
+# session (XDG_DATA_DIRS, see /etc/profile.d/gooseberry-apps.sh).
+[Desktop Entry]
+Type=Application
+Name=Xfce Terminal Settings
+Exec=xfce4-terminal --preferences
+NoDisplay=true
