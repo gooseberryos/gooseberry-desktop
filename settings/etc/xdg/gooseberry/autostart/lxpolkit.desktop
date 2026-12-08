@@ -1,0 +1,15 @@
+[Desktop Entry]
+# Gooseberry OS: lxpolkit without OpenGL. When the X server offers GLX,
+# GTK 3 loads libGL and the Mesa driver as it opens the display, only to
+# pick visuals: on software rendering that maps LLVM, 34 MiB PSS for a
+# process that only ever shows one small dialog (bench.sh, 2026-12-08).
+# GDK_GL=disable skips it, as Cocon's own tools do.
+# This entry hides the system one of the same name in the Cocon session.
+Type=Application
+Name=LXPolKit
+Comment=Policykit Authentication Agent
+Exec=env GDK_GL=disable lxpolkit
+TryExec=lxpolkit
+Icon=gtk-dialog-authentication
+NotShowIn=GNOME;KDE;MATE;LXQt;XFCE;Unity;X-Cinnamon;
+NoDisplay=true

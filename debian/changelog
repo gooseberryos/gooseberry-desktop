@@ -1,3 +1,11 @@
+gooseberry-desktop (0.3.1) unstable; urgency=medium
+
+  * gooseberry-settings: start lxpolkit with GDK_GL=disable in the Cocon
+    session (autostart entry in /etc/xdg/gooseberry). GTK loaded libGL,
+    Mesa and LLVM into it only to pick visuals.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 08 Dec 2026 14:20:00 +0530
+
 gooseberry-desktop (0.3.0) unstable; urgency=medium
 
   * gooseberry-theme: new title bars for Openbox frames and GTK
