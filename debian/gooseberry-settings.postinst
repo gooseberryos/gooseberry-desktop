@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+# xfce4-terminal is the Gooseberry terminal: pick it for
+# x-terminal-emulator on the first install only, so a later choice of
+# the administrator (update-alternatives --config) stays.
+if [ "$1" = configure ] && [ -z "$2" ] \
+   && [ -x /usr/bin/xfce4-terminal.wrapper ]; then
+	update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal.wrapper || true
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -1,3 +1,21 @@
+gooseberry-desktop (0.2.0) unstable; urgency=medium
+
+  * gooseberry-theme: the Gooseberry and Gooseberry-Dark themes are now
+    Greybird and Greybird-dark with the Gooseberry green (made by
+    theme-src/make-themes.py), as openSUSE does with Greybird-Geeko:
+    window title bars match the headerbars of GTK applications. Depends
+    on gtk2-engines-murrine instead of gnome-themes-extra.
+  * gooseberry-settings: mixed mode (light windows, dark panel, dock and
+    wallpaper) is the default; light and dark modes are in Settings >
+    Appearance. Needs cocon 0~hg20261205.r232-12.
+  * gooseberry-settings: xfce4-terminal is the terminal, with Gooseberry
+    defaults (theme colours, no menu bar, Monospace 11).
+  * gooseberry-boot: GRUB theme "gooseberry" (dark wallpaper, logo,
+    green highlight), the kernel keeps GRUB's video mode, and no
+    "Loading Linux" text between the menu and the splash.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 08 Dec 2026 08:31:48 +0530
+
 gooseberry-desktop (0.1.3) unstable; urgency=medium
 
   * gooseberry-settings: slim dock as GNOME's dash-to-dock: 32-pixel

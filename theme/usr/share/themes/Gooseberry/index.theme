@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=X-GNOME-Metatheme
 Name=Gooseberry
-Comment=Gooseberry OS, light: Adwaita with the berry accent
+Comment=Gooseberry OS theme: Greybird with the Gooseberry green
 Encoding=UTF-8
 
 [X-GNOME-Metatheme]
 GtkTheme=Gooseberry
 IconTheme=Adwaita
 CursorTheme=Adwaita
-ButtonLayout=:close
+ButtonLayout=:minimize,maximize,close

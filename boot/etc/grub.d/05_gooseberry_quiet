@@ -1,0 +1,40 @@
+#!/bin/sh
+# Gooseberry OS: no "Loading Linux ..." and "Loading initial ramdisk ..."
+# text between the GRUB menu and the boot splash. Debian's 10_linux
+# prints these lines (the quiet_boot switch of Ubuntu is off in Debian).
+# Every entry calls load_video (from 00_header) before them, so this
+# script defines load_video again, with the same video modules, and
+# makes the terminal text black on black from there on.
+#
+# Only when the kernel command line has "splash" (gooseberry-boot adds
+# it). Remove the gooseberry-boot package, or this file's executable
+# bit, to see the messages again.
+set -e
+
+case " ${GRUB_CMDLINE_LINUX_DEFAULT:-} " in
+*" splash "*) ;;
+*) exit 0 ;;
+esac
+
+echo "function load_video {"
+if [ -n "${GRUB_VIDEO_BACKEND:-}" ]; then
+	echo "  insmod ${GRUB_VIDEO_BACKEND}"
+else
+	cat <<'EOF'
+  if [ x$feature_all_video_module = xy ]; then
+    insmod all_video
+  else
+    insmod efi_gop
+    insmod efi_uga
+    insmod ieee1275_fb
+    insmod vbe
+    insmod vga
+    insmod video_bochs
+    insmod video_cirrus
+  fi
+EOF
+fi
+cat <<'EOF'
+  set color_normal=black/black
+}
+EOF

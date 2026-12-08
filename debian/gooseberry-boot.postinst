@@ -2,6 +2,12 @@
 set -e
 
 if [ "$1" = configure ]; then
+	# the GRUB theme where GRUB can read it (see gooseberry-splash.cfg)
+	if [ -d /boot/grub ]; then
+		rm -rf /boot/grub/themes/gooseberry
+		mkdir -p /boot/grub/themes
+		cp -r /usr/share/grub/themes/gooseberry /boot/grub/themes/
+	fi
 	if command -v update-initramfs >/dev/null 2>&1; then
 		update-initramfs -u
 	fi

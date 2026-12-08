@@ -9,6 +9,8 @@ fi
 
 # The theme, the defaults and the GRUB snippet are gone: rebuild.
 if [ "$1" = remove ]; then
+	rm -rf /boot/grub/themes/gooseberry
+	rmdir /boot/grub/themes 2>/dev/null || true
 	if command -v update-initramfs >/dev/null 2>&1; then
 		update-initramfs -u || true
 	fi

@@ -6,11 +6,44 @@ Debian packages that turn the Cocon desktop into Gooseberry OS.
 |---|---|
 | `gooseberry-desktop` | Metapackage: Cocon, the settings and the theme |
 | `gooseberry-settings` | Default settings (below) |
-| `gooseberry-theme` | Gooseberry and Gooseberry-Dark themes (GTK 3 accent layer on Adwaita, Openbox), wallpapers |
+| `gooseberry-theme` | Gooseberry and Gooseberry-Dark themes (Greybird with the Gooseberry green: GTK 2, 3 and 4, Openbox), wallpapers |
+| `gooseberry-boot` | Boot splash (Plymouth) and GRUB theme |
 
 Build with `./build.sh` (needs `dpkg-dev` and `debhelper`). The packages land in `dist/`.
-The Cocon package must be 0~hg20261205.r232-6 or later: it brings the `compositor=` key
-(patch 0014) and the flavor themes (patch 0015).
+The Cocon package must be 0~hg20261205.r232-12 or later: it brings the `compositor=` key
+(patch 0014), the flavor themes (patch 0015), the dark panel and dock (patch 0017) and the
+mixed mode (patch 0019).
+
+## Theme
+
+`theme/usr/share/themes/Gooseberry` and `Gooseberry-Dark` are made from Debian's Greybird and
+Greybird-dark (package `greybird-gtk-theme`) by `theme-src/make-themes.py`, the way openSUSE
+makes Greybird-Geeko: the same title bars, headerbars and widgets, with every blue (CSS, gtkrc,
+Openbox, PNG and SVG assets) turned into the Gooseberry green. Window title bars and the
+headerbars of GTK applications (client-side decorations) look the same. The main accent and
+its shade map to exactly `#2f7432` and `#25602a`, which cocon-ctrl replaces for another accent.
+Regenerate after a Greybird update:
+
+```sh
+apt-get download greybird-gtk-theme && dpkg-deb -x greybird-gtk-theme_*.deb /tmp/gb
+theme-src/make-themes.py /tmp/gb/usr/share/themes
+```
+
+Three modes (Settings > Appearance, `cocon-ctrl --theme light|mixed|dark`): **mixed**, the
+default, has light windows with the dark top bar, dock and wallpaper; **light** and **dark**
+make everything light or dark.
+
+## Boot
+
+- Plymouth theme `gooseberry` (logo and a thin progress bar on black), the Plymouth default
+  through a diversion of `plymouthd.defaults`.
+- GRUB theme `gooseberry` (`boot-src/make-grub-theme.py`): the dark wallpaper, the logo and
+  the menu with a green highlight. The postinst copies it to `/boot/grub/themes`, readable by
+  GRUB even with an encrypted root, and `/etc/default/grub.d/gooseberry-splash.cfg` sets
+  `GRUB_THEME`, `quiet splash` and `GRUB_GFXPAYLOAD_LINUX=keep` (no video mode switch on the
+  way to the splash).
+- `/etc/grub.d/05_gooseberry_quiet` hides Debian's "Loading Linux ..." lines between the menu
+  and the splash (black text from the start of the boot entry on).
 
 ## How the defaults are set
 
@@ -21,15 +54,19 @@ No file of another package is changed.
   - `openbox/rc.xml`: Debian's file with the Gooseberry theme, Cantarell, and the Cocon keys
     (Super+E Files, Alt+F2 search, Ctrl+Alt+T terminal, Super+L lock);
   - `picom.conf`: shadows, 10 px corners, blur, short fades;
-  - `autostart/picom.desktop`: hides the picom package's own autostart entry.
+  - `autostart/picom.desktop`: hides the picom package's own autostart entry;
+  - `xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml`: xfce4-terminal colours from the GTK
+    theme (light or dark with the windows), Monospace 11, no menu bar.
 - Files that no package owns:
   - `/etc/xdg/gtk-3.0/settings.ini`: Gooseberry theme, Adwaita icons and cursor, Cantarell 11;
-  - `/etc/xdg/cocon/theme.conf`: light and dark themes, wallpapers and accent for dark mode;
-  - `/etc/xdg/cocon/dock.conf`: dock on the left;
+  - `/etc/xdg/cocon/theme.conf`: light and dark themes, wallpapers per mode and accent;
+  - `/etc/xdg/cocon/panel.conf` and `dock.conf`: `style=dark` (mixed mode by default), dock on
+    the left, 32-pixel icons;
   - `/etc/xdg/cocon/session.conf`: `compositor=gooseberry-compositor`;
   - `/usr/share/X11/xorg.conf.d/50-gooseberry-touchpad.conf`: tap to click and natural scrolling.
 
-A user's own files (`~/.config/...`) always win.
+A user's own files (`~/.config/...`) always win. On first install the postinst of
+`gooseberry-settings` points `x-terminal-emulator` at xfce4-terminal.
 
 ## Compositor
 
