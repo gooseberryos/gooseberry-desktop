@@ -24,7 +24,7 @@ Description: Gooseberry OS desktop
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-17),
+Depends: cocon (>= 0~hg20261205.r232-18),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,

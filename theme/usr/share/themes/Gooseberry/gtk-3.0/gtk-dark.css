@@ -2505,7 +2505,7 @@ tabbar .tab-indicator:not(.clickable) { background: none; box-shadow: none; bord
 
 /* ---------- Title bars (theme-src/make-themes.py) ----------
  * Warm dark grey headerbars and window titles with round buttons, the
- * same as the Openbox frames of the Gooseberry themes. */
+ * colours of the Openbox frames of the Gooseberry themes. */
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {
   background-color: #3c3b37;
   background-image: linear-gradient(to bottom, #5b5a54, #3c3b37);

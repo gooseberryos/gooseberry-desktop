@@ -1,3 +1,14 @@
+gooseberry-desktop (0.3.6) unstable; urgency=medium
+
+  * gooseberry-theme: Openbox title buttons drawn on the pixel grid as
+    plain symbols (minimize, maximize, restore, close): Openbox loads
+    1-bit XBM images only, which gave the round buttons jagged edges.
+  * gooseberry-settings: the dock lists the running apps and the top bar
+    no longer shows window buttons ([windows] list=false, cocon -18);
+    Super+A opens the app grid.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 08 Dec 2026 23:45:00 +0530
+
 gooseberry-desktop (0.3.5) unstable; urgency=medium
 
   * gooseberry-settings: the login and lock screens on the blurred dark

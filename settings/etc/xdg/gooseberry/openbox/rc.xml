@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Gooseberry OS: the Openbox rc.xml of Debian (openbox 3.6.1) with the
      Gooseberry theme, Cantarell fonts, no window icon in the title bar and the Cocon keys
-     (Super+E Files, Alt+F2 search, Ctrl+Alt+T terminal, Super+L lock).
+     (Super+E Files, Super+A and Alt+F2 the app grid, Ctrl+Alt+T terminal,
+     Super+L lock).
      It is found through XDG_CONFIG_DIRS (/etc/xdg/gooseberry comes first);
      ~/.config/openbox/rc.xml still wins. -->
 
@@ -323,6 +324,12 @@
   </keybind>
   <!-- Gooseberry: the keys of the Cocon desktop -->
   <keybind key="A-F2">
+    <action name="Execute">
+      <command>cocon-dash --show</command>
+    </action>
+  </keybind>
+  <!-- Super+A: the app grid (Super alone: the overview) -->
+  <keybind key="W-a">
     <action name="Execute">
       <command>cocon-dash --show</command>
     </action>

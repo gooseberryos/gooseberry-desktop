@@ -135,36 +135,64 @@ TB = {
     'top': '#5b5a54', 'bottom': '#3c3b37',          # active gradient
     'itop': '#4a4945', 'ibottom': '#3c3b37',        # inactive gradient
     'border': '#2b2a27', 'text': '#dfdbd2', 'itext': '#8f8b82',
-    'btn': '#8a877f', 'btn_hover': '#b3b0a7', 'btn_pressed': '#6e6c65',
-    'ibtn': '#5e5d57',
-    'close': '#55a845', 'close_hover': '#6cbf5a', 'close_pressed': '#3d8b3a',
+    'btn': '#c9c5bc', 'btn_hover': '#ffffff', 'btn_pressed': '#9e9a91',
+    'ibtn': '#7a7770',
+    'close': '#c9c5bc', 'close_hover': '#6cbf5a', 'close_pressed': '#3d8b3a',
 }
+# GTK's own title buttons (CSD) stay discs with the symbol cut out:
+# GTK draws them smooth, in these colours
+TB_GTK = dict(TB, btn='#8a877f', btn_hover='#b3b0a7', btn_pressed='#6e6c65',
+              ibtn='#5e5d57', close='#55a845', close_hover='#6cbf5a',
+              close_pressed='#3d8b3a')
 BTN = 16          # button image size (px)
 
 
 def button_mask(kind, toggled=False):
-    """1-bit disc with the symbol cut out (Openbox paints the set pixels)"""
-    s = 4                                   # supersampling
-    big = Image.new('L', (BTN * s, BTN * s), 0)
-    d = ImageDraw.Draw(big)
-    d.ellipse((s, s, (BTN - 1) * s, (BTN - 1) * s), fill=255)
-    c, w = BTN * s / 2, int(1.6 * s)
+    """1-bit symbol drawn on the pixel grid (Openbox paints the set
+    pixels): Debian's Openbox loads XBM buttons only, and a 1-bit disc
+    has jagged edges, so the buttons are plain symbols like GNOME's."""
+    im = Image.new('1', (BTN, BTN), 0)
+    px = im.load()
+    lo, hi = 4, BTN - 5                     # the symbol's box: 4..11
+
+    def box(x0, y0, x1, y1, top=1):
+        for x in range(x0, x1 + 1):
+            for t in range(top):
+                px[x, y0 + t] = 1
+            px[x, y1] = 1
+        for y in range(y0, y1 + 1):
+            px[x0, y] = 1
+            px[x1, y] = 1
+
     if kind == 'close':
-        o = 3.6 * s
-        d.line((c - o, c - o, c + o, c + o), fill=0, width=w)
-        d.line((c - o, c + o, c + o, c - o), fill=0, width=w)
+        # two diagonals two pixels wide, crossing on a 2 x 2 centre
+        for y in range(lo, hi + 1):
+            for x in range(lo, hi + 1):
+                if abs(x - y) <= 1 and abs(x + y - (lo + hi)) <= 1:
+                    px[x, y] = 1            # the centre
+                elif x - y in (0, 1) if y < (lo + hi) / 2 else x - y in (0, -1):
+                    px[x, y] = 1
+                elif x + y - (lo + hi) in (0, 1) if y < (lo + hi) / 2 else x + y - (lo + hi) in (0, -1):
+                    px[x, y] = 1
     elif kind == 'iconify':
-        d.rectangle((c - 4 * s, c + 1 * s, c + 4 * s, c + 1 * s + w), fill=0)
+        for x in range(lo, hi + 1):
+            px[x, hi - 1] = 1
+            px[x, hi] = 1
     elif kind == 'max':
-        if toggled:
-            d.rectangle((c - 2 * s, c - 4 * s, c + 4 * s, c + 2 * s), outline=0, width=w)
-            d.rectangle((c - 4 * s, c - 2 * s, c + 2 * s, c + 4 * s), fill=255)
-            d.rectangle((c - 4 * s, c - 2 * s, c + 2 * s, c + 4 * s), outline=0, width=w)
+        if toggled:                         # restore: two windows
+            box(lo + 2, lo, hi, hi - 2)
+            for x in range(lo, hi - 1):
+                for y in range(lo + 2, hi + 1):
+                    px[x, y] = 0
+            box(lo, lo + 2, hi - 2, hi, top=2)
         else:
-            d.rectangle((c - 4 * s, c - 4 * s, c + 4 * s, c + 4 * s), outline=0, width=w)
+            box(lo, lo, hi, hi, top=2)
     elif kind in ('desk', 'shade'):
-        d.ellipse((c - 2 * s, c - 2 * s, c + 2 * s, c + 2 * s), fill=0)
-    return big.resize((BTN, BTN), Image.LANCZOS).point(lambda v: 255 if v >= 128 else 0).convert('1')
+        for x in range(6, 10):
+            for y in range(6, 10):
+                if (x, y) not in ((6, 6), (9, 6), (6, 9), (9, 9)):
+                    px[x, y] = 1
+    return im
 
 
 def openbox_titlebar(dst):
@@ -245,11 +273,11 @@ window.inactive.button.close.pressed.image.color: {t['close_pressed']}
 
 
 def gtk_titlebar_css():
-    t = TB
+    t = TB_GTK
     return f"""
 /* ---------- Title bars (theme-src/make-themes.py) ----------
  * Warm dark grey headerbars and window titles with round buttons, the
- * same as the Openbox frames of the Gooseberry themes. */
+ * colours of the Openbox frames of the Gooseberry themes. */
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {{
   background-color: {t['bottom']};
   background-image: linear-gradient(to bottom, {t['top']}, {t['bottom']});
