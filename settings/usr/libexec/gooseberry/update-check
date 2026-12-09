@@ -1,10 +1,24 @@
 #!/bin/sh
 # Tells the user when package updates are available: one notification
-# per new count. Started by gooseberry-update-check.timer (a systemd user
-# timer, no daemon); apt-daily.timer refreshes the package lists.
+# per new count, with an "Install Updates" button. Started by
+# gooseberry-update-check.timer (a systemd user timer, no daemon);
+# apt-daily.timer refreshes the package lists.
 #
 # GOOSEBERRY_UPDATES=<n> replaces the apt count (tests).
+# update-check --notify BODY: the notification itself (it waits for its
+# button, so it runs apart from the short timer job).
 set -u
+
+if [ "${1:-}" = --notify ]; then
+	act=$(notify-send --app-name="Gooseberry OS" --icon=software-update-available \
+		--action=install="Install Updates" "Updates available" "${2:-}")
+	if [ "$act" = install ]; then
+		exec x-terminal-emulator -T "Updating Gooseberry OS" \
+			-e /usr/libexec/gooseberry/install-updates
+	fi
+	exit 0
+fi
+
 state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/gooseberry
 state=$state_dir/updates-notified
 
@@ -22,11 +36,23 @@ fi
 [ "$n" = "$last" ] && exit 0      # already told
 
 if [ "$n" -eq 1 ]; then
-	body="1 package can be updated. In a terminal: sudo apt upgrade"
+	body="1 package can be updated."
 else
-	body="$n packages can be updated. In a terminal: sudo apt upgrade"
+	body="$n packages can be updated."
 fi
-# saved only once shown: without a desktop session, try again next time
-notify-send --app-name="Gooseberry OS" --icon=software-update-available \
-	"Updates available" "$body" &&
-	mkdir -p "$state_dir" && echo "$n" > "$state"
+
+# without a notification server (no desktop session): try again next time
+gdbus call --session --dest org.freedesktop.Notifications \
+	--object-path /org/freedesktop/Notifications \
+	--method org.freedesktop.Notifications.GetServerInformation >/dev/null 2>&1 || exit 0
+mkdir -p "$state_dir" && echo "$n" > "$state"
+
+# Under systemd the job's processes end with it: the notification gets a
+# transient unit of its own. Elsewhere (by hand, tests) in the background.
+self=$(readlink -f "$0")
+if [ -n "${INVOCATION_ID:-}" ] && command -v systemd-run >/dev/null 2>&1 &&
+   systemd-run --user --quiet --collect "$self" --notify "$body"; then
+	exit 0
+fi
+"$self" --notify "$body" >/dev/null 2>&1 &
+exit 0

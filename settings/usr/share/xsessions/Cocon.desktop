@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=XSession
+Name=Gooseberry
+Comment=The Gooseberry OS desktop
+Exec=cocon-session
+TryExec=cocon-session
+DesktopNames=Cocon

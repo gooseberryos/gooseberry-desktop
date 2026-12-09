@@ -1,3 +1,25 @@
+gooseberry-desktop (0.5.3) unstable; urgency=medium
+
+  * gooseberry-boot: the GRUB theme's terminal covers the whole screen, so
+    the screen blanked before the boot splash is all black, not framed
+    by the wallpaper. On BIOS systems the installed GRUB menu uses 1024x768
+    (as the live ISO) instead of falling back to 800x600, which the screen
+    stretched; UEFI keeps the firmware's own mode.
+  * gooseberry-theme: a 1px line between panes (Files' sidebar) instead of
+    Greybird's wide grip; thin rounded scrollbars without arrows; GNOME
+    System Monitor's symbolic icon (quick settings).
+  * gooseberry-settings: the login screen lists the session as
+    "Gooseberry" (the Cocon session file is diverted); the update
+    notification has an "Install Updates" button that runs the update in
+    a terminal window; 24-hour clock in the top bar whatever the
+    language; no scrollbar column in the terminal.
+  * gooseberry-welcome: the install progress text sits above its bar, not
+    over it; a larger logo on the first page.
+  * Depends on cocon 0~hg20261205.r232-22 (app grid, overview, quick
+    settings, password prompt and clock changes).
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Wed, 09 Dec 2026 16:30:47 +0530
+
 gooseberry-desktop (0.5.2) unstable; urgency=medium
 
   * Light theme sidebars (Files, Trash) use neutral grey #e8e5e3 instead of

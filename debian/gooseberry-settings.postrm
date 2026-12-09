@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+	dpkg-divert --package gooseberry-settings --remove --rename \
+		--divert /usr/share/xsessions/Cocon.desktop.cocon \
+		/usr/share/xsessions/Cocon.desktop
+fi
+
+#DEBHELPER#
+
+exit 0

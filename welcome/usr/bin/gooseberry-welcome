@@ -336,8 +336,8 @@ class Welcome(Gtk.ApplicationWindow):
         b = self.page()
         b.set_valign(Gtk.Align.CENTER)
         logo = Gtk.Image.new_from_icon_name("gooseberry", Gtk.IconSize.DIALOG)
-        logo.set_pixel_size(128)
-        b.pack_start(logo, False, False, 8)
+        logo.set_pixel_size(160)
+        b.pack_start(logo, False, False, 12)
         b.pack_start(label("Welcome to Gooseberry OS", "gb-title"), False, False, 0)
         b.pack_start(label("A light, modern desktop on Debian. Let's set it up the "
                            "way you like it: it takes a minute.", "gb-subtitle", wrap=True),
@@ -448,9 +448,14 @@ class Welcome(Gtk.ApplicationWindow):
         sc = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         sc.add(lb)
         b.pack_start(sc, True, True, 8)
-        self.progress = Gtk.ProgressBar(show_text=True)
+        # the step in a label above the bar: the theme draws a progress
+        # bar's own text over the bar
+        self.progress_text = label("", "gb-dim", xalign=0)
+        self.progress_text.set_ellipsize(Pango.EllipsizeMode.END)
+        self.progress_text.set_no_show_all(True)
+        b.pack_start(self.progress_text, False, False, 0)
+        self.progress = Gtk.ProgressBar()
         self.progress.set_no_show_all(True)
-        self.progress.set_ellipsize(Pango.EllipsizeMode.END)
         b.pack_start(self.progress, False, False, 0)
         self.status = label("", "gb-dim", xalign=0)
         self.status.set_no_show_all(True)
@@ -473,7 +478,8 @@ class Welcome(Gtk.ApplicationWindow):
         self.sync_nav()
         self.status.hide()
         self.progress.set_fraction(0)
-        self.progress.set_text(("Installing %s…" if action == "install" else "Removing %s…") % f.name)
+        self.progress_text.set_text(("Installing %s…" if action == "install" else "Removing %s…") % f.name)
+        self.progress_text.show()
         self.progress.show()
         try:
             p = subprocess.Popen(["pkexec", HELPER, action, f.id], stdout=subprocess.PIPE,
@@ -491,7 +497,7 @@ class Welcome(Gtk.ApplicationWindow):
                     words = line.split(" ", 2)
                     if words[0] == "progress" and len(words) == 3:
                         self.progress.set_fraction(min(1.0, int(words[1]) / 100))
-                        self.progress.set_text("%s: %s" % (f.name, words[2].strip()))
+                        self.progress_text.set_text("%s: %s" % (f.name, words[2].strip()))
                     elif words[0] == "error":
                         err.append(line[6:].strip())
                     return True
@@ -509,6 +515,7 @@ class Welcome(Gtk.ApplicationWindow):
         for s in self.switches.values():
             s.set_sensitive(True)
         self.progress.hide()
+        self.progress_text.hide()
         self.set_switch(sw, f.installed())
         if error:
             self.status.set_text("%s: %s" % (f.name, error))

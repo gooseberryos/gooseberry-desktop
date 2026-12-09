@@ -128,6 +128,7 @@ SYMBOLIC_ALIASES = {
 # answering a standard name: GNOME's Settings gear for the settings buttons
 GNOME_SYMBOLIC = {
     'preferences-system': 'org.gnome.Settings',
+    'utilities-system-monitor': 'org.gnome.SystemMonitor',
 }
 
 INDEX = """[Icon Theme]

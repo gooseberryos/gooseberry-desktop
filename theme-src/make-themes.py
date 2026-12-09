@@ -150,6 +150,7 @@ TB_LIGHT = {
     'close': '#2e3436', 'close_hover': '#000000', 'close_pressed': '#555753',
     'hover_bg': 'rgba(0, 0, 0, 0.08)', 'active_bg': 'rgba(0, 0, 0, 0.16)',
     'entry_bg': 'rgba(0, 0, 0, 0.06)', 'entry_fg': '#2e3436',
+    'sb': 'rgba(0, 0, 0, 0.30)', 'sb_hover': 'rgba(0, 0, 0, 0.50)',
     'disabled': '#a6a8a8',
 }
 TB_DARK = {                                          # Greybird-dark's window grey
@@ -163,6 +164,7 @@ TB_DARK = {                                          # Greybird-dark's window gr
     'close': '#ffffff', 'close_hover': '#ffffff', 'close_pressed': '#c0bfbc',
     'hover_bg': 'rgba(255, 255, 255, 0.10)', 'active_bg': 'rgba(255, 255, 255, 0.18)',
     'entry_bg': 'rgba(255, 255, 255, 0.08)', 'entry_fg': '#ffffff',
+    'sb': 'rgba(255, 255, 255, 0.30)', 'sb_hover': 'rgba(255, 255, 255, 0.50)',
     'disabled': '#7a7a7a',
 }
 TB_BY_THEME = {'Gooseberry': TB_LIGHT, 'Gooseberry-Dark': TB_DARK}
@@ -356,6 +358,36 @@ headerbar separator, .titlebar separator {{ background-color: transparent; }}
 /* a hidden search bar under the headerbar drew its bottom border as a
  * dark line between the headerbar and the window: no border */
 searchbar, searchbar > revealer > box {{ border-width: 0; box-shadow: none; }}
+/* a 1px line between panes (Files' sidebar and content), as in GNOME,
+ * not Greybird's wide grip */
+paned > separator {{
+  min-width: 1px;
+  min-height: 1px;
+  margin: 0;
+  border: none;
+  background-image: none;
+  background-color: {t['border']};
+  -gtk-icon-source: none;
+  box-shadow: none;
+}}
+/* thin rounded scrollbars without arrows (the terminal's, list views) */
+scrollbar:not(.overlay-indicator) {{
+  background-color: transparent;
+  background-image: none;
+  border: none;
+}}
+scrollbar:not(.overlay-indicator) button {{ min-width: 0; min-height: 0; padding: 0; border: none; background: none; -gtk-icon-source: none; }}
+scrollbar:not(.overlay-indicator) trough {{ background-color: transparent; background-image: none; border: none; }}
+scrollbar:not(.overlay-indicator) slider {{
+  min-width: 6px;
+  min-height: 6px;
+  margin: 3px;
+  border: none;
+  border-radius: 999px;
+  background-image: none;
+  background-color: {t['sb']};
+}}
+scrollbar:not(.overlay-indicator) slider:hover {{ background-color: {t['sb_hover']}; }}
 /* the selected place in a sidebar: GNOME's flat grey row with dark text
  * (the generic white selected text was unreadable on the grey row) */
 placessidebar row:selected, .sidebar row:selected {{

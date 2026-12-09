@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+# The login screen lists the session as "Gooseberry": the Cocon session
+# file is set aside and replaced by Gooseberry's (same file name, so the
+# default session and saved choices still match).
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	dpkg-divert --package gooseberry-settings --add --rename \
+		--divert /usr/share/xsessions/Cocon.desktop.cocon \
+		/usr/share/xsessions/Cocon.desktop
+fi
+
+#DEBHELPER#
+
+exit 0

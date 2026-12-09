@@ -3,7 +3,8 @@
      XDG_CONFIG_DIRS; the terminal's Preferences write the user's own).
      Dark colours in every mode, like the top bar and the dock (the GTK
      theme's own colours would give a grey Greybird window); no menu bar,
-     as in GNOME Terminal (right-click menu). -->
+     as in GNOME Terminal (right-click menu); no scrollbar column beside
+     the dark text area (the wheel and Shift+Page Up scroll). -->
 <channel name="xfce4-terminal" version="1.0">
   <property name="color-use-theme" type="bool" value="false"/>
   <property name="color-background" type="string" value="#1b1f22"/>
@@ -22,6 +23,6 @@
   <property name="misc-default-geometry" type="string" value="90x26"/>
   <property name="misc-cursor-blinks" type="bool" value="true"/>
   <property name="misc-confirm-close" type="bool" value="true"/>
-  <property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_RIGHT"/>
+  <property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_NONE"/>
   <property name="title-mode" type="string" value="TERMINAL_TITLE_REPLACE"/>
 </channel>
