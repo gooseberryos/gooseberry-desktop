@@ -1,3 +1,22 @@
+gooseberry-desktop (0.4.0) unstable; urgency=medium
+
+  * New package gooseberry-welcome: first-login tour (look, accent,
+    optional features, gestures and keys) and Optional Features, which
+    installs and removes printing, Bluetooth, scanner, office, codecs,
+    Flatpak, firewall, earlyoom, Timeshift, spell checking, fonts, IBus
+    and Orca through pkexec.
+  * gooseberry-settings: drivers for obsolete hardware left out of new
+    kernels (dpkg path-exclude) and kept from loading (modprobe.d); no
+    PC speaker beep. Captive portal detection
+    (network-manager-config-connectivity-debian); rfkill for the
+    Bluetooth switch (cocon -19).
+  * gooseberry-desktop: PipeWire sound (pipewire-pulse, wireplumber,
+    pactl).
+  * gooseberry-theme: GTK title buttons as bare symbols like the Openbox
+    ones; wallpapers at 2560x1440; the Gooseberry logo in hicolor.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Wed, 09 Dec 2026 11:30:00 +0530
+
 gooseberry-desktop (0.3.6) unstable; urgency=medium
 
   * gooseberry-theme: Openbox title buttons drawn on the pixel grid as

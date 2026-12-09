@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Comment=Gooseberry OS tour, shown once at the first login
+Exec=gooseberry-welcome --first-run
+Icon=gooseberry
+NoDisplay=true
+X-GNOME-Autostart-Delay=2

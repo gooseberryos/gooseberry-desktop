@@ -11,11 +11,15 @@ Rules-Requires-Root: no
 
 Package: gooseberry-desktop
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-13),
+Depends: cocon (>= 0~hg20261205.r232-19),
          gooseberry-settings (= ${source:Version}),
          gooseberry-theme (= ${source:Version}),
+         pipewire-pulse,
+         wireplumber,
+         pulseaudio-utils,
          ${misc:Depends}
 Recommends: gooseberry-boot (= ${source:Version}),
+            gooseberry-welcome (= ${source:Version}),
             libgl1-mesa-dri
 Description: Gooseberry OS desktop
  Gooseberry OS is a light, modern desktop on a Debian base. This
@@ -24,7 +28,7 @@ Description: Gooseberry OS desktop
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-18),
+Depends: cocon (>= 0~hg20261205.r232-19),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,
@@ -34,8 +38,10 @@ Depends: cocon (>= 0~hg20261205.r232-18),
          libnotify-bin,
          xfce4-terminal,
          network-manager,
+         rfkill,
          ${misc:Depends}
-Recommends: nm-connection-editor
+Recommends: nm-connection-editor,
+            network-manager-config-connectivity-debian
 Description: Gooseberry OS default settings
  The default settings of the Gooseberry OS desktop:
   - GTK and window theme Gooseberry (Greybird with the Gooseberry
@@ -50,7 +56,11 @@ Description: Gooseberry OS default settings
   - tap to click and natural scrolling on touchpads;
   - compressed swap in RAM (zram);
   - a notification when package updates are available (systemd user
-    timer, no daemon).
+    timer, no daemon);
+  - no drivers for obsolete hardware (floppy, parallel port, ISDN, ATM,
+    ARCnet, FDDI, amateur radio, AppleTalk, X.25, gameport): left out of
+    new kernel packages by a dpkg path-exclude and kept from loading in
+    the current one; no PC speaker beep.
  .
  Defaults of other packages live in /etc/xdg/gooseberry, which comes
  first in XDG_CONFIG_DIRS; no file of another package is changed.
@@ -81,3 +91,23 @@ Description: Gooseberry OS boot splash
  Adds "quiet splash" to the kernel command line through
  /etc/default/grub.d and makes the theme the Plymouth default. The
  initramfs and GRUB configuration are updated on install and removal.
+
+Package: gooseberry-welcome
+Architecture: all
+Depends: python3,
+         python3-gi,
+         gir1.2-gtk-3.0,
+         pkexec,
+         polkitd,
+         apt,
+         ${misc:Depends}
+Recommends: cocon (>= 0~hg20261205.r232-19)
+Description: Gooseberry OS welcome tour and optional features
+ A short tour shown once at the first login: light, mixed or dark mode,
+ the accent colour, the optional features and the gestures and keys
+ worth knowing. "Optional Features" in the app grid opens the features
+ page later: printing, Bluetooth, scanner, office, multimedia codecs,
+ Flatpak, firewall, low-memory guard, snapshots, spell checking, fonts,
+ input methods and the screen reader, installed and removed on demand
+ (pkexec and a polkit action limited to the packages of
+ /usr/share/gooseberry/features.conf).

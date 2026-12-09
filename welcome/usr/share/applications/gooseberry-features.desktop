@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Optional Features
+Comment=Add printing, Bluetooth, office, codecs and more
+Exec=gooseberry-welcome --features
+Icon=system-software-install
+Categories=System;Settings;PackageManager;
+Keywords=install;software;apps;printing;bluetooth;office;codecs;flatpak;
+StartupNotify=true

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Gooseberry OS</title>
+  <defs>
+    <radialGradient id="body" cx="0.38" cy="0.36" r="0.8">
+      <stop offset="0" stop-color="#d4f2ae"/>
+      <stop offset="0.3" stop-color="#9ad673"/>
+      <stop offset="0.68" stop-color="#55a845"/>
+      <stop offset="1" stop-color="#2a6a2e"/>
+    </radialGradient>
+    <radialGradient id="inner" cx="0.55" cy="0.7" r="0.45">
+      <stop offset="0" stop-color="#eaffcf" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#eaffcf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="veinfade" cx="0.5" cy="0.47" r="0.52">
+      <stop offset="0.55" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="veinmask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <ellipse cx="128" cy="142" rx="94" ry="102" fill="url(#veinfade)"/>
+    </mask>
+    <linearGradient id="calyx" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c6a35"/>
+      <stop offset="1" stop-color="#5c3816"/>
+    </linearGradient>
+    <clipPath id="berry"><ellipse cx="128" cy="142" rx="92" ry="100"/></clipPath>
+  </defs>
+
+  <!-- berry body -->
+  <ellipse cx="128" cy="142" rx="92" ry="100" fill="url(#body)"/>
+  <ellipse cx="128" cy="142" rx="92" ry="100" fill="url(#inner)"/>
+
+  <!-- veins: fine translucent meridians that fade towards the edges and poles -->
+  <g clip-path="url(#berry)" mask="url(#veinmask)" fill="none" stroke="#f3ffe2" stroke-linecap="round" stroke-width="2.2" stroke-opacity="0.5">
+    <path d="M128 48 C 126 110, 126 180, 128 236"/>
+    <path d="M128 48 C 98 96, 96 190, 124 236"/>
+    <path d="M128 48 C 158 96, 160 190, 132 236"/>
+    <path d="M128 48 C 72 88, 66 196, 118 238"/>
+    <path d="M128 48 C 184 88, 190 196, 138 238"/>
+    <path d="M128 48 C 50 84, 44 200, 112 240"/>
+    <path d="M128 48 C 206 84, 212 200, 144 240"/>
+  </g>
+
+  <!-- rim light and soft inner shade -->
+  <ellipse cx="128" cy="142" rx="90.8" ry="98.8" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.4"/>
+
+  <!-- specular highlight -->
+  <ellipse cx="90" cy="96" rx="24" ry="12" transform="rotate(-38 90 96)" fill="#ffffff" fill-opacity="0.6"/>
+  <ellipse cx="73" cy="122" rx="5" ry="3.2" transform="rotate(-38 73 122)" fill="#ffffff" fill-opacity="0.35"/>
+
+  <!-- dried calyx (the tuft left from the flower) -->
+  <g fill="url(#calyx)">
+    <path d="M128 47 C 125 34, 120 24, 116 14 C 124 24, 130 34, 131 46 Z"/>
+    <path d="M128 47 C 133 36, 139 27, 147 20 C 141 29, 136 38, 132 48 Z"/>
+    <path d="M127 48 C 118 40, 109 34, 99 31 C 110 37, 118 43, 125 50 Z"/>
+    <path d="M130 48 C 139 43, 149 40, 159 40 C 149 43, 140 47, 132 51 Z"/>
+  </g>
+  <ellipse cx="128" cy="48" rx="7" ry="5" fill="#6b4220"/>
+  <ellipse cx="126.5" cy="46.5" rx="2.4" ry="1.4" fill="#c99a62" fill-opacity="0.7"/>
+</svg>

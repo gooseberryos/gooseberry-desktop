@@ -127,9 +127,9 @@ class Recolor:
         im.save(path)
 
 
-# ---------- title bars: warm dark grey with round buttons ----------
+# ---------- title bars: warm dark grey ----------
 # The classic GNOME 2 era look (dark gradient title bars over light
-# windows, round buttons), drawn here from scratch: Openbox frames and
+# windows), drawn here from scratch: Openbox frames and
 # GTK headerbars (client-side decorations) look the same in every mode.
 TB = {
     'top': '#5b5a54', 'bottom': '#3c3b37',          # active gradient
@@ -139,11 +139,6 @@ TB = {
     'ibtn': '#7a7770',
     'close': '#c9c5bc', 'close_hover': '#6cbf5a', 'close_pressed': '#3d8b3a',
 }
-# GTK's own title buttons (CSD) stay discs with the symbol cut out:
-# GTK draws them smooth, in these colours
-TB_GTK = dict(TB, btn='#8a877f', btn_hover='#b3b0a7', btn_pressed='#6e6c65',
-              ibtn='#5e5d57', close='#55a845', close_hover='#6cbf5a',
-              close_pressed='#3d8b3a')
 BTN = 16          # button image size (px)
 
 
@@ -215,7 +210,7 @@ def openbox_titlebar(dst):
                                  r'border\.width|padding\.(width|height)|window\.label\.text)', l)]
     t = TB
     new = f"""
-# Title bars (theme-src/make-themes.py): warm dark grey, round buttons
+# Title bars (theme-src/make-themes.py): warm dark grey, plain symbol buttons
 border.width: 1
 padding.width: 6
 padding.height: 5
@@ -273,11 +268,12 @@ window.inactive.button.close.pressed.image.color: {t['close_pressed']}
 
 
 def gtk_titlebar_css():
-    t = TB_GTK
+    t = TB
     return f"""
 /* ---------- Title bars (theme-src/make-themes.py) ----------
- * Warm dark grey headerbars and window titles with round buttons, the
- * colours of the Openbox frames of the Gooseberry themes. */
+ * Warm dark grey headerbars and window titles, the
+ * colours of the Openbox frames of the Gooseberry themes; the title
+ * buttons are bare symbols, as the Openbox ones. */
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {{
   background-color: {t['bottom']};
   background-image: linear-gradient(to bottom, {t['top']}, {t['bottom']});
@@ -332,50 +328,38 @@ headerbar entry, .titlebar entry {{
 }}
 headerbar separator, .titlebar separator {{ background-color: transparent; }}
 headerbar button.titlebutton, .titlebar button.titlebutton {{
-  min-width: 18px;
-  min-height: 18px;
+  min-width: 24px;
+  min-height: 24px;
   padding: 0;
-  margin: 0 2px;
+  margin: 0 1px;
   border: none;
   border-radius: 50%;
   background-image: none;
-  background-color: {t['btn']};
-  color: {t['bottom']};
+  background-color: transparent;
+  color: {t['btn']};
   box-shadow: none;
   text-shadow: none;
   -gtk-icon-shadow: none;
 }}
 headerbar button.titlebutton image, .titlebar button.titlebutton image {{
-  min-width: 16px;
-  min-height: 16px;
-  color: {t['bottom']};
+  color: inherit;
   opacity: 1;
 }}
-.titlebar button.titlebutton.close, .titlebar button.titlebutton.minimize, .titlebar button.titlebutton.maximize,
-headerbar button.titlebutton.close, headerbar button.titlebutton.minimize, headerbar button.titlebutton.maximize,
-.titlebar button.titlebutton:hover, .titlebar button.titlebutton:active, .titlebar button.titlebutton:backdrop,
-headerbar button.titlebutton:hover, headerbar button.titlebutton:active, headerbar button.titlebutton:backdrop {{
-  background-image: none;
-  border: none;
-  box-shadow: none;
+.titlebar button.titlebutton:hover, headerbar button.titlebutton:hover {{
+  background-color: rgba(255, 255, 255, 0.10);
+  color: {t['btn_hover']};
 }}
-.titlebar button.titlebutton:hover, headerbar button.titlebutton:hover {{ background-color: {t['btn_hover']}; }}
-.titlebar button.titlebutton:active, headerbar button.titlebutton:active {{ background-color: {t['btn_pressed']}; }}
-.titlebar button.titlebutton.close, headerbar button.titlebutton.close {{ background-color: {t['close']}; }}
-.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover {{ background-color: {t['close_hover']}; background-image: none; }}
-.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active {{ background-color: {t['close_pressed']}; background-image: none; }}
-.titlebar button.titlebutton.minimize:hover, headerbar button.titlebutton.minimize:hover,
-.titlebar button.titlebutton.maximize:hover, headerbar button.titlebutton.maximize:hover {{ background-image: none; }}
-.titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop,
-.titlebar button.titlebutton.close:backdrop, headerbar button.titlebutton.close:backdrop,
-.titlebar button.titlebutton.minimize:backdrop, headerbar button.titlebutton.minimize:backdrop,
-.titlebar button.titlebutton.maximize:backdrop, headerbar button.titlebutton.maximize:backdrop {{
-  background-color: {t['ibtn']};
-  background-image: none;
-  color: {t['bottom']};
+.titlebar button.titlebutton:active, headerbar button.titlebutton:active {{
+  background-color: rgba(0, 0, 0, 0.25);
+  color: {t['btn_pressed']};
 }}
-.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover {{ background-color: {t['btn_hover']}; }}
-.titlebar button.titlebutton.close:backdrop:hover, headerbar button.titlebutton.close:backdrop:hover {{ background-color: {t['close_hover']}; }}
+.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover {{ color: {t['close_hover']}; }}
+.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active {{ color: {t['close_pressed']}; }}
+.titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop {{
+  background-color: transparent;
+  color: {t['ibtn']};
+}}
+.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover {{ color: {t['btn_hover']}; }}
 headerbar button.titlebutton image {{ -gtk-icon-size: 12px; }}
 """
 

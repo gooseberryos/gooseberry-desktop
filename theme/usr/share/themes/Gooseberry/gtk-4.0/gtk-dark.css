@@ -2045,8 +2045,9 @@ read if you used those and something break with a version upgrade you're on your
 @define-color content_view_bg #2d2e30;
 
 /* ---------- Title bars (theme-src/make-themes.py) ----------
- * Warm dark grey headerbars and window titles with round buttons, the
- * colours of the Openbox frames of the Gooseberry themes. */
+ * Warm dark grey headerbars and window titles, the
+ * colours of the Openbox frames of the Gooseberry themes; the title
+ * buttons are bare symbols, as the Openbox ones. */
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {
   background-color: #3c3b37;
   background-image: linear-gradient(to bottom, #5b5a54, #3c3b37);
@@ -2101,48 +2102,36 @@ headerbar entry, .titlebar entry {
 }
 headerbar separator, .titlebar separator { background-color: transparent; }
 headerbar button.titlebutton, .titlebar button.titlebutton {
-  min-width: 18px;
-  min-height: 18px;
+  min-width: 24px;
+  min-height: 24px;
   padding: 0;
-  margin: 0 2px;
+  margin: 0 1px;
   border: none;
   border-radius: 50%;
   background-image: none;
-  background-color: #8a877f;
-  color: #3c3b37;
+  background-color: transparent;
+  color: #c9c5bc;
   box-shadow: none;
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
 headerbar button.titlebutton image, .titlebar button.titlebutton image {
-  min-width: 16px;
-  min-height: 16px;
-  color: #3c3b37;
+  color: inherit;
   opacity: 1;
 }
-.titlebar button.titlebutton.close, .titlebar button.titlebutton.minimize, .titlebar button.titlebutton.maximize,
-headerbar button.titlebutton.close, headerbar button.titlebutton.minimize, headerbar button.titlebutton.maximize,
-.titlebar button.titlebutton:hover, .titlebar button.titlebutton:active, .titlebar button.titlebutton:backdrop,
-headerbar button.titlebutton:hover, headerbar button.titlebutton:active, headerbar button.titlebutton:backdrop {
-  background-image: none;
-  border: none;
-  box-shadow: none;
+.titlebar button.titlebutton:hover, headerbar button.titlebutton:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
 }
-.titlebar button.titlebutton:hover, headerbar button.titlebutton:hover { background-color: #b3b0a7; }
-.titlebar button.titlebutton:active, headerbar button.titlebutton:active { background-color: #6e6c65; }
-.titlebar button.titlebutton.close, headerbar button.titlebutton.close { background-color: #55a845; }
-.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover { background-color: #6cbf5a; background-image: none; }
-.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active { background-color: #3d8b3a; background-image: none; }
-.titlebar button.titlebutton.minimize:hover, headerbar button.titlebutton.minimize:hover,
-.titlebar button.titlebutton.maximize:hover, headerbar button.titlebutton.maximize:hover { background-image: none; }
-.titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop,
-.titlebar button.titlebutton.close:backdrop, headerbar button.titlebutton.close:backdrop,
-.titlebar button.titlebutton.minimize:backdrop, headerbar button.titlebutton.minimize:backdrop,
-.titlebar button.titlebutton.maximize:backdrop, headerbar button.titlebutton.maximize:backdrop {
-  background-color: #5e5d57;
-  background-image: none;
-  color: #3c3b37;
+.titlebar button.titlebutton:active, headerbar button.titlebutton:active {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #9e9a91;
 }
-.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover { background-color: #b3b0a7; }
-.titlebar button.titlebutton.close:backdrop:hover, headerbar button.titlebutton.close:backdrop:hover { background-color: #6cbf5a; }
+.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover { color: #6cbf5a; }
+.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active { color: #3d8b3a; }
+.titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop {
+  background-color: transparent;
+  color: #7a7770;
+}
+.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover { color: #ffffff; }
 headerbar button.titlebutton image { -gtk-icon-size: 12px; }

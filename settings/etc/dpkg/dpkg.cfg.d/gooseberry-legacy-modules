@@ -1,0 +1,21 @@
+# Gooseberry OS: kernel modules for obsolete hardware are not installed
+# (floppy, parallel port, ISDN, ATM, ARCnet, FDDI, amateur radio,
+# AppleTalk, X.25, gameport). See /etc/modprobe.d/gooseberry-legacy.conf.
+# Delete this file before installing a kernel to keep them.
+path-exclude=/usr/lib/modules/*/kernel/drivers/block/floppy.ko*
+path-exclude=/usr/lib/modules/*/kernel/drivers/parport/*
+path-exclude=/usr/lib/modules/*/kernel/drivers/char/lp.ko*
+path-exclude=/usr/lib/modules/*/kernel/drivers/char/ppdev.ko*
+path-exclude=/usr/lib/modules/*/kernel/drivers/net/plip/*
+path-exclude=/usr/lib/modules/*/kernel/drivers/isdn/*
+path-exclude=/usr/lib/modules/*/kernel/drivers/atm/*
+path-exclude=/usr/lib/modules/*/kernel/net/atm/*
+path-exclude=/usr/lib/modules/*/kernel/drivers/net/arcnet/*
+path-exclude=/usr/lib/modules/*/kernel/drivers/net/fddi/*
+path-exclude=/usr/lib/modules/*/kernel/drivers/net/hamradio/*
+path-exclude=/usr/lib/modules/*/kernel/net/ax25/*
+path-exclude=/usr/lib/modules/*/kernel/net/netrom/*
+path-exclude=/usr/lib/modules/*/kernel/net/rose/*
+path-exclude=/usr/lib/modules/*/kernel/net/appletalk/*
+path-exclude=/usr/lib/modules/*/kernel/net/x25/*
+path-exclude=/usr/lib/modules/*/kernel/drivers/input/gameport/*

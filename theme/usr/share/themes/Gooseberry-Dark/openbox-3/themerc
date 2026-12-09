@@ -84,7 +84,7 @@ osd.unhilight.bg.color: #585858
 osd.hilight.bg: Flat Solid
 osd.hilight.bg.color: #57bc5c
 
-# Title bars (theme-src/make-themes.py): warm dark grey, round buttons
+# Title bars (theme-src/make-themes.py): warm dark grey, plain symbol buttons
 border.width: 1
 padding.width: 6
 padding.height: 5

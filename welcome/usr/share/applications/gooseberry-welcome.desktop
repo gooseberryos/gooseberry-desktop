@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+GenericName=Welcome Tour
+Comment=Set up your look and add optional features
+Exec=gooseberry-welcome
+Icon=gooseberry
+Categories=System;Settings;
+Keywords=welcome;tour;features;setup;
+StartupNotify=true
