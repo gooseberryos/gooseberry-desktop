@@ -39,6 +39,7 @@ Files: theme/usr/share/icons/Gooseberry/scalable/apps/cocon-files.svg
        theme/usr/share/icons/Gooseberry/scalable/apps/cocon-shot.svg
        theme/usr/share/icons/Gooseberry/scalable/apps/cocon-terminal.svg
        theme/usr/share/icons/Gooseberry/scalable/apps/system-software-install.svg
+       theme/usr/share/icons/Gooseberry/symbolic/apps/preferences-system-symbolic.svg
 Copyright: The GNOME Project and the authors of the applications
 License: GPL-2+ or GPL-3+ or CC-BY-SA-4.0
 Comment: The application icons of GNOME applications, unchanged, copied by
@@ -49,7 +50,8 @@ Comment: The application icons of GNOME applications, unchanged, copied by
  (gnome-system-monitor, CC-BY-SA-4.0), Videos (totem-common, GPL-2+),
  Connections (gnome-connections, CC-BY-SA-4.0), Screenshot
  (gnome-screenshot, GPL-2+), Console (gnome-console, CC-BY-SA-4.0),
- Software (gnome-software-common, GPL-2+).
+ Software (gnome-software-common, GPL-2+); the Settings gear
+ (org.gnome.Settings-symbolic, gnome-control-center-data, GPL-2+).
 
 License: BSD-3-clause
  Redistribution and use in source and binary forms, with or without

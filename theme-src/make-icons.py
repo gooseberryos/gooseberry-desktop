@@ -119,6 +119,15 @@ SYMBOLIC = {
 # them in the text colour); the panel's Activities button is the first
 SYMBOLIC_ALIASES = {
     'cocon-dash': 'view-app-grid',
+    # the quick settings button at the right end of the top bar: GNOME's
+    # power icon
+    'cocon-ctrl': 'system-shutdown',
+}
+
+# symbolic icons of GNOME applications (in GNOME_APPS_DIR/../../symbolic/apps),
+# answering a standard name: GNOME's Settings gear for the settings buttons
+GNOME_SYMBOLIC = {
+    'preferences-system': 'org.gnome.Settings',
 }
 
 INDEX = """[Icon Theme]
@@ -182,6 +191,12 @@ def main():
     for name, src in SYMBOLIC_ALIASES.items():
         shutil.copyfile(find_symbolic(adwaita, src),
                         os.path.join(sym, name + '-symbolic.svg'))
+    gsym = os.path.join(apps, '..', '..', 'symbolic', 'apps')
+    for name, src in GNOME_SYMBOLIC.items():
+        p = os.path.join(gsym, src + '-symbolic.svg')
+        if not os.path.isfile(p):
+            sys.exit('missing GNOME icon: ' + p)
+        shutil.copyfile(p, os.path.join(sym, name + '-symbolic.svg'))
     with open(os.path.join(OUT, 'index.theme'), 'w') as fh:
         fh.write(INDEX)
     print('Gooseberry icons: %d GNOME application icons, %d Adwaita symbolic'

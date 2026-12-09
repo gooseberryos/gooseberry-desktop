@@ -132,9 +132,14 @@ class Recolor:
 # dark text in the light theme (also mixed mode: light windows, dark top
 # bar), dark grey with white text in the dark theme. Openbox frames and
 # GTK headerbars (client-side decorations) look the same.
+# The window background of the light theme (Greybird's #cecece), and
+# the title bars with it: one surface, as GNOME's headerbars (#dedad8,
+# the warm grey of GNOME's terminal)
+WINDOW_BG_LIGHT = ('#cecece', '#dedad8')
 TB_LIGHT = {
-    'top': '#ebebeb', 'bottom': '#ebebeb',          # active
-    'itop': '#f6f5f4', 'ibottom': '#f6f5f4',        # inactive
+    'top': '#dedad8', 'bottom': '#dedad8',          # active
+    'itop': '#dedad8', 'ibottom': '#dedad8',        # inactive: the grey text tells
+    'sep': '#dedad8',
     'border': '#c8c4c0', 'text': '#2e3436', 'itext': '#929595',
     'sub': '#5e6366',
     'btn': '#2e3436', 'btn_hover': '#000000', 'btn_pressed': '#555753',
@@ -144,9 +149,10 @@ TB_LIGHT = {
     'entry_bg': 'rgba(0, 0, 0, 0.06)', 'entry_fg': '#2e3436',
     'disabled': '#a6a8a8',
 }
-TB_DARK = {
-    'top': '#303030', 'bottom': '#303030',
-    'itop': '#242424', 'ibottom': '#242424',
+TB_DARK = {                                          # Greybird-dark's window grey
+    'top': '#3b3e3f', 'bottom': '#3b3e3f',
+    'itop': '#3b3e3f', 'ibottom': '#3b3e3f',
+    'sep': '#3b3e3f',
     'border': '#1b1b1b', 'text': '#ffffff', 'itext': '#919191',
     'sub': '#c0bfbc',
     'btn': '#ffffff', 'btn_hover': '#ffffff', 'btn_pressed': '#c0bfbc',
@@ -234,8 +240,8 @@ padding.height: 9
 window.label.text.justify: center
 window.active.border.color: {t['border']}
 window.inactive.border.color: {t['border']}
-window.active.title.separator.color: {t['border']}
-window.inactive.title.separator.color: {t['border']}
+window.active.title.separator.color: {t['sep']}
+window.inactive.title.separator.color: {t['sep']}
 window.active.title.bg: Flat Gradient Vertical
 window.active.title.bg.color: {t['top']}
 window.active.title.bg.colorTo: {t['bottom']}
@@ -293,7 +299,7 @@ def gtk_titlebar_css(t):
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {{
   background-color: {t['bottom']};
   background-image: none;
-  border-color: {t['border']};
+  border-color: {t['sep']};
   box-shadow: none;
   color: {t['text']};
   text-shadow: none;
@@ -428,8 +434,11 @@ def build(src_root, src, name, main, shade):
             if f.endswith(TEXT):
                 with open(path, encoding='utf-8') as fh:
                     s = fh.read()
+                s = rc.text(s)
+                if name == 'Gooseberry':
+                    s = s.replace(WINDOW_BG_LIGHT[0], WINDOW_BG_LIGHT[1])
                 with open(path, 'w', encoding='utf-8') as fh:
-                    fh.write(rc.text(s))
+                    fh.write(s)
             elif f.endswith('.png'):
                 rc.png(path)
     # Openbox menus: the selected item in the plain accent (Greybird has a

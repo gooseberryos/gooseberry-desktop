@@ -2057,16 +2057,16 @@ headerbar viewswitcher button stack box { padding-top: 0px; padding-bottom: 0px;
  * Openbox frames of the Gooseberry themes; flat buttons, round title
  * buttons. */
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {
-  background-color: #303030;
+  background-color: #3b3e3f;
   background-image: none;
-  border-color: #1b1b1b;
+  border-color: #3b3e3f;
   box-shadow: none;
   color: #ffffff;
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
 .titlebar:backdrop:not(.selection-mode), headerbar:backdrop:not(.selection-mode) {
-  background-color: #242424;
+  background-color: #3b3e3f;
   background-image: none;
   color: #919191;
   text-shadow: none;

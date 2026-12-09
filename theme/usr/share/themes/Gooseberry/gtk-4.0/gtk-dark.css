@@ -2049,16 +2049,16 @@ read if you used those and something break with a version upgrade you're on your
  * Openbox frames of the Gooseberry themes; flat buttons, round title
  * buttons. */
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {
-  background-color: #ebebeb;
+  background-color: #dedad8;
   background-image: none;
-  border-color: #c8c4c0;
+  border-color: #dedad8;
   box-shadow: none;
   color: #2e3436;
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
 .titlebar:backdrop:not(.selection-mode), headerbar:backdrop:not(.selection-mode) {
-  background-color: #f6f5f4;
+  background-color: #dedad8;
   background-image: none;
   color: #929595;
   text-shadow: none;

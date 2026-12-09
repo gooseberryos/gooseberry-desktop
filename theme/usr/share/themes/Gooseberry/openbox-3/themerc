@@ -91,14 +91,14 @@ padding.height: 9
 window.label.text.justify: center
 window.active.border.color: #c8c4c0
 window.inactive.border.color: #c8c4c0
-window.active.title.separator.color: #c8c4c0
-window.inactive.title.separator.color: #c8c4c0
+window.active.title.separator.color: #dedad8
+window.inactive.title.separator.color: #dedad8
 window.active.title.bg: Flat Gradient Vertical
-window.active.title.bg.color: #ebebeb
-window.active.title.bg.colorTo: #ebebeb
+window.active.title.bg.color: #dedad8
+window.active.title.bg.colorTo: #dedad8
 window.inactive.title.bg: Flat Gradient Vertical
-window.inactive.title.bg.color: #f6f5f4
-window.inactive.title.bg.colorTo: #f6f5f4
+window.inactive.title.bg.color: #dedad8
+window.inactive.title.bg.colorTo: #dedad8
 window.active.label.bg: Parentrelative
 window.inactive.label.bg: Parentrelative
 window.active.label.text.color: #2e3436

@@ -1,3 +1,13 @@
+gooseberry-desktop (0.5.1) unstable; urgency=medium
+
+  * Title bars and windows share one colour, GNOME's warm grey #dedad8 in
+    the light theme (and mixed mode), Greybird-dark's grey in the dark
+    theme, with no line between them.
+  * Icons: GNOME's Settings gear for the settings buttons, GNOME's power
+    icon for the quick settings button of the top bar.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Wed, 09 Dec 2026 15:55:00 +0530
+
 gooseberry-desktop (0.5.0) unstable; urgency=medium
 
   * GNOME look:
