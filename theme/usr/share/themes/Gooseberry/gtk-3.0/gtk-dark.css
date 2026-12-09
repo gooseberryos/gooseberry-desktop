@@ -2351,7 +2351,7 @@ list.content > row:only-child { border-bottom: none; border-radius: 5px; -gtk-ou
 
 list.content > row:not(:selected):hover { background-color: #f2f2f2; }
 
-.preferences scrolledwindow { background-color: #c9d4ca; }
+.preferences scrolledwindow { background-color: #e8e5e3; }
 
 button.list-button:not(:active):not(:checked):not(:hover) { background: none; border: 1px solid alpha(#828282, 0.5); box-shadow: none; }
 
@@ -2561,6 +2561,21 @@ headerbar entry, .titlebar entry {
   box-shadow: none;
 }
 headerbar separator, .titlebar separator { background-color: transparent; }
+/* a hidden search bar under the headerbar drew its bottom border as a
+ * dark line between the headerbar and the window: no border */
+searchbar, searchbar > revealer > box { border-width: 0; box-shadow: none; }
+/* the selected place in a sidebar: GNOME's flat grey row with dark text
+ * (the generic white selected text was unreadable on the grey row) */
+placessidebar row:selected, .sidebar row:selected {
+  background-image: none;
+  background-color: rgba(0, 0, 0, 0.16);
+  border-color: transparent;
+}
+placessidebar row:selected, placessidebar row:selected label,
+placessidebar row:selected image, .sidebar row:selected label,
+.sidebar row:selected image { color: #2e3436; -gtk-icon-shadow: none; }
+placessidebar row:selected:backdrop label, placessidebar row:selected:backdrop image,
+.sidebar row:selected:backdrop label, .sidebar row:selected:backdrop image { color: #929595; }
 headerbar button.titlebutton, .titlebar button.titlebutton {
   min-width: 24px;
   min-height: 24px;

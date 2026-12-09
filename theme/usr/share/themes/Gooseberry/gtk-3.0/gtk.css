@@ -1592,11 +1592,11 @@ filechooser #pathbarbox stack { background-color: #dedad8; }
 filechooserbutton:drop(active) { box-shadow: none; border-color: transparent; }
 
 /*********** Sidebar * */
-.sidebar { border-style: none; background-color: #c9d4ca; }
+.sidebar { border-style: none; background-color: #e8e5e3; }
 
 .sidebar row, .sidebar treeview { border-top: 1px solid transparent; border-bottom: 1px solid transparent; }
 
-.sidebar row:selected, .sidebar headerbar.selection-mode row.subtitle:link, headerbar.selection-mode .sidebar row.subtitle:link, .sidebar .selection-mode.titlebar:not(headerbar) row.subtitle:link, .selection-mode.titlebar:not(headerbar) .sidebar row.subtitle:link, .sidebar row:selected:focus, .sidebar treeview:selected, .sidebar headerbar.selection-mode treeview.subtitle:link, headerbar.selection-mode .sidebar treeview.subtitle:link, .sidebar .selection-mode.titlebar:not(headerbar) treeview.subtitle:link, .selection-mode.titlebar:not(headerbar) .sidebar treeview.subtitle:link, .sidebar treeview:selected:focus { background-image: linear-gradient(to bottom, shade(#c9d4ca, 0.87), shade(#c9d4ca, 0.95) 10%, shade(#c9d4ca, 0.99) 92%, shade(#c9d4ca, 0.92)); border-top: 1px solid shade(#dedad8, 0.85); border-bottom: 1px solid shade(#dedad8, 1.12); }
+.sidebar row:selected, .sidebar headerbar.selection-mode row.subtitle:link, headerbar.selection-mode .sidebar row.subtitle:link, .sidebar .selection-mode.titlebar:not(headerbar) row.subtitle:link, .selection-mode.titlebar:not(headerbar) .sidebar row.subtitle:link, .sidebar row:selected:focus, .sidebar treeview:selected, .sidebar headerbar.selection-mode treeview.subtitle:link, headerbar.selection-mode .sidebar treeview.subtitle:link, .sidebar .selection-mode.titlebar:not(headerbar) treeview.subtitle:link, .selection-mode.titlebar:not(headerbar) .sidebar treeview.subtitle:link, .sidebar treeview:selected:focus { background-image: linear-gradient(to bottom, shade(#e8e5e3, 0.87), shade(#e8e5e3, 0.95) 10%, shade(#e8e5e3, 0.99) 92%, shade(#e8e5e3, 0.92)); border-top: 1px solid shade(#dedad8, 0.85); border-bottom: 1px solid shade(#dedad8, 1.12); }
 
 .sidebar row:selected label, .sidebar headerbar.selection-mode row.subtitle:link label, headerbar.selection-mode .sidebar row.subtitle:link label, .sidebar .selection-mode.titlebar:not(headerbar) row.subtitle:link label, .selection-mode.titlebar:not(headerbar) .sidebar row.subtitle:link label, .sidebar row:selected:focus label, .sidebar treeview:selected label, .sidebar headerbar.selection-mode treeview.subtitle:link label, headerbar.selection-mode .sidebar treeview.subtitle:link label, .sidebar .selection-mode.titlebar:not(headerbar) treeview.subtitle:link label, .selection-mode.titlebar:not(headerbar) .sidebar treeview.subtitle:link label, .sidebar treeview:selected:focus label { color: #3c3c3c; }
 
@@ -2369,7 +2369,7 @@ list.content > row:only-child { border-bottom: none; border-radius: 5px; -gtk-ou
 
 list.content > row:not(:selected):hover { background-color: #f2f2f2; }
 
-.preferences scrolledwindow { background-color: #c9d4ca; }
+.preferences scrolledwindow { background-color: #e8e5e3; }
 
 button.list-button:not(:active):not(:checked):not(:hover) { background: none; border: 1px solid alpha(#828282, 0.5); box-shadow: none; }
 
@@ -2579,6 +2579,21 @@ headerbar entry, .titlebar entry {
   box-shadow: none;
 }
 headerbar separator, .titlebar separator { background-color: transparent; }
+/* a hidden search bar under the headerbar drew its bottom border as a
+ * dark line between the headerbar and the window: no border */
+searchbar, searchbar > revealer > box { border-width: 0; box-shadow: none; }
+/* the selected place in a sidebar: GNOME's flat grey row with dark text
+ * (the generic white selected text was unreadable on the grey row) */
+placessidebar row:selected, .sidebar row:selected {
+  background-image: none;
+  background-color: rgba(0, 0, 0, 0.16);
+  border-color: transparent;
+}
+placessidebar row:selected, placessidebar row:selected label,
+placessidebar row:selected image, .sidebar row:selected label,
+.sidebar row:selected image { color: #2e3436; -gtk-icon-shadow: none; }
+placessidebar row:selected:backdrop label, placessidebar row:selected:backdrop image,
+.sidebar row:selected:backdrop label, .sidebar row:selected:backdrop image { color: #929595; }
 headerbar button.titlebutton, .titlebar button.titlebutton {
   min-width: 24px;
   min-height: 24px;

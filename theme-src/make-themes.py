@@ -136,6 +136,9 @@ class Recolor:
 # the title bars with it: one surface, as GNOME's headerbars (#dedad8,
 # the warm grey of GNOME's terminal)
 WINDOW_BG_LIGHT = ('#cecece', '#dedad8')
+# Greybird's blue-grey sidebars come out of the recolouring green-grey:
+# a neutral warm grey instead, a step lighter than the window
+SIDEBAR_LIGHT = ('#c9d4ca', '#e8e5e3')
 TB_LIGHT = {
     'top': '#dedad8', 'bottom': '#dedad8',          # active
     'itop': '#dedad8', 'ibottom': '#dedad8',        # inactive: the grey text tells
@@ -350,6 +353,21 @@ headerbar entry, .titlebar entry {{
   box-shadow: none;
 }}
 headerbar separator, .titlebar separator {{ background-color: transparent; }}
+/* a hidden search bar under the headerbar drew its bottom border as a
+ * dark line between the headerbar and the window: no border */
+searchbar, searchbar > revealer > box {{ border-width: 0; box-shadow: none; }}
+/* the selected place in a sidebar: GNOME's flat grey row with dark text
+ * (the generic white selected text was unreadable on the grey row) */
+placessidebar row:selected, .sidebar row:selected {{
+  background-image: none;
+  background-color: {t['active_bg']};
+  border-color: transparent;
+}}
+placessidebar row:selected, placessidebar row:selected label,
+placessidebar row:selected image, .sidebar row:selected label,
+.sidebar row:selected image {{ color: {t['text']}; -gtk-icon-shadow: none; }}
+placessidebar row:selected:backdrop label, placessidebar row:selected:backdrop image,
+.sidebar row:selected:backdrop label, .sidebar row:selected:backdrop image {{ color: {t['itext']}; }}
 headerbar button.titlebutton, .titlebar button.titlebutton {{
   min-width: 24px;
   min-height: 24px;
@@ -437,6 +455,7 @@ def build(src_root, src, name, main, shade):
                 s = rc.text(s)
                 if name == 'Gooseberry':
                     s = s.replace(WINDOW_BG_LIGHT[0], WINDOW_BG_LIGHT[1])
+                    s = s.replace(SIDEBAR_LIGHT[0], SIDEBAR_LIGHT[1])
                 with open(path, 'w', encoding='utf-8') as fh:
                     fh.write(s)
             elif f.endswith('.png'):

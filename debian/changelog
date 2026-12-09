@@ -1,3 +1,14 @@
+gooseberry-desktop (0.5.2) unstable; urgency=medium
+
+  * Light theme sidebars (Files, Trash) use neutral grey #e8e5e3 instead of
+    Greybird's green-tinted #c9d4ca.
+  * No dark line between the header bar and the content: hidden search
+    bars draw no border or shadow.
+  * The selected sidebar place is a flat grey row with dark text, readable
+    like GNOME's, instead of white text on light grey.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Wed, 09 Dec 2026 14:54:17 +0530
+
 gooseberry-desktop (0.5.1) unstable; urgency=medium
 
   * Title bars and windows share one colour, GNOME's warm grey #dedad8 in
