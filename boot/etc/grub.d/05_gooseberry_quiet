@@ -4,7 +4,9 @@
 # prints these lines (the quiet_boot switch of Ubuntu is off in Debian).
 # Every entry calls load_video (from 00_header) before them, so this
 # script defines load_video again, with the same video modules, and
-# makes the terminal text black on black from there on.
+# makes the terminal text black on black from there on. It also clears
+# the screen: when the menu times out, GRUB prints "Booting `...'" before
+# the entry runs, and Debian's GRUB has no switch to leave it out.
 #
 # Only when the kernel command line has "splash" (gooseberry-boot adds
 # it). Remove the gooseberry-boot package, or this file's executable
@@ -36,5 +38,6 @@ EOF
 fi
 cat <<'EOF'
   set color_normal=black/black
+  clear
 }
 EOF
