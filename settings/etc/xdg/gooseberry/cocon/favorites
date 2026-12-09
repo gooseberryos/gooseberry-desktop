@@ -1,0 +1,10 @@
+# Gooseberry OS default dock favorites (cocon-dock and cocon-dash): one
+# desktop id per line, top first. Read when the user has no
+# ~/.config/cocon/favorites yet. x-cocon-web-browser.desktop is the
+# default web browser, x-cocon-terminal.desktop the default terminal.
+x-cocon-web-browser.desktop
+cocon-files.desktop
+cocon-prefs.desktop
+gooseberry-features.desktop
+x-cocon-terminal.desktop
+cocon-trash.desktop

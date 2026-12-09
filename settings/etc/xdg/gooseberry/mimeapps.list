@@ -1,0 +1,8 @@
+# Gooseberry OS default applications. GIO takes the first installed entry
+# of each list: Firefox once it is added (Welcome > Features), else
+# GNOME Web, the browser of the base system.
+[Default Applications]
+x-scheme-handler/http=firefox-esr.desktop;org.gnome.Epiphany.desktop;
+x-scheme-handler/https=firefox-esr.desktop;org.gnome.Epiphany.desktop;
+text/html=firefox-esr.desktop;org.gnome.Epiphany.desktop;
+application/xhtml+xml=firefox-esr.desktop;org.gnome.Epiphany.desktop;
