@@ -8,4 +8,4 @@ Encoding=UTF-8
 GtkTheme=Gooseberry
 IconTheme=Adwaita
 CursorTheme=Adwaita
-ButtonLayout=:minimize,maximize,close
+ButtonLayout=appmenu:close

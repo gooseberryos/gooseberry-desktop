@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Folder tile: a white folder with a SliTaz orange tab.
-       Same dark tile as the other Cocon tiles, flat shapes
-       only, readable at 22-24 px. -->
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#22252b"/>
-  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="13"
-        fill="none" stroke="#3a3e46" stroke-width="1.6"/>
-  <path d="M11 20 A3 3 0 0 1 14 17 H26 L30 21 H50 A3 3 0 0 1 53 24 V27 H11 Z"
-        fill="#55a845"/>
-  <rect x="11" y="25" width="42" height="24" rx="3" fill="#ffffff"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg fill="#77767b" height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#77767b">
+        <path d="m 1 4 v 1 h 8 v -1 z m 0 0"/>
+        <path d="m 3 1 c -1.644531 0 -3 1.355469 -3 3 v 8 c 0 1.644531 1.355469 3 3 3 h 10 c 1.644531 0 3 -1.355469 3 -3 v -6 c 0 -1.644531 -1.355469 -3 -3 -3 h -3.585938 l -1.707031 -1.707031 c -0.1875 -0.1875 -0.441406 -0.292969 -0.707031 -0.292969 z m 0 2 h 3.585938 l 1.707031 1.707031 c 0.1875 0.1875 0.441406 0.292969 0.707031 0.292969 h 4 c 0.5625 0 1 0.4375 1 1 v 6 c 0 0.566406 -0.4375 1 -1 1 h -10 c -0.5625 0 -1 -0.433594 -1 -1 v -8 c 0 -0.5625 0.4375 -1 1 -1 z m 0 0"/>
+    </g>
 </svg>

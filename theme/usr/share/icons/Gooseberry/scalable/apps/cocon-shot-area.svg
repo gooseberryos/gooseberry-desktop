@@ -1,15 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Cocon Shot, area mode: the white monitor, SliTaz orange selection
-       corners on it, as in the cocon-shot icon (only the area is taken).
-       Dark Cocon tile, flat shapes only, readable at 22-24 px. -->
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#22252b"/>
-  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="13"
-        fill="none" stroke="#3a3e46" stroke-width="1.6"/>
-  <rect x="11" y="14" width="42" height="29" rx="4" fill="none"
-        stroke="#ffffff" stroke-width="4"/>
-  <rect x="29" y="43" width="6" height="6" fill="#ffffff"/>
-  <rect x="21" y="48" width="22" height="4" rx="2" fill="#ffffff"/>
-  <path d="M19 26 V21 H24 M40 21 H45 V26 M45 31 V36 H40 M24 36 H19 V31"
-        fill="none" stroke="#55a845" stroke-width="3"
-        stroke-linecap="round" stroke-linejoin="round"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg fill="#77767b" height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#77767b">
+        <path d="m 11.453125 5.414062 c 0.789063 0.050782 1.144531 1.007813 0.585937 1.566407 l -3.988281 4.121093 c -0.359375 0.359376 -0.941406 0.359376 -1.300781 0 l -2.382812 -2.300781 c -0.867188 -0.867187 0.433593 -2.167969 1.300781 -1.300781 l 1.730469 1.652344 l 3.339843 -3.472656 c 0.1875 -0.191407 0.449219 -0.285157 0.714844 -0.265626 z m 0 0"/>
+        <path d="m 7.996094 0 c -4.402344 0 -7.996094 3.59375 -7.996094 8 s 3.59375 8 7.996094 8 c 4.40625 0 7.996094 -3.59375 7.996094 -8 s -3.589844 -8 -7.996094 -8 z m 0 2 c 3.324218 0 5.996094 2.675781 5.996094 6 s -2.671876 6 -5.996094 6 c -3.324219 0 -5.996094 -2.675781 -5.996094 -6 s 2.671875 -6 5.996094 -6 z m 0 0"/>
+    </g>
 </svg>

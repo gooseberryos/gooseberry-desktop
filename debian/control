@@ -11,7 +11,7 @@ Rules-Requires-Root: no
 
 Package: gooseberry-desktop
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-20),
+Depends: cocon (>= 0~hg20261205.r232-21),
          gooseberry-settings (= ${source:Version}),
          gooseberry-theme (= ${source:Version}),
          pipewire-pulse,
@@ -29,7 +29,7 @@ Description: Gooseberry OS desktop
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-20),
+Depends: cocon (>= 0~hg20261205.r232-21),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,
@@ -103,7 +103,7 @@ Depends: python3,
          polkitd,
          apt,
          ${misc:Depends}
-Recommends: cocon (>= 0~hg20261205.r232-20)
+Recommends: cocon (>= 0~hg20261205.r232-21)
 Description: Gooseberry OS welcome tour and optional features
  A short tour shown once at the first login: light, mixed or dark mode,
  the accent colour, the optional features and the gestures and keys

@@ -1,3 +1,18 @@
+gooseberry-desktop (0.5.0) unstable; urgency=medium
+
+  * GNOME look:
+    - window title bars in GNOME's colours: flat light grey with dark
+      text in the light theme (also mixed mode), dark grey in the dark
+      theme; only a close button, as in GNOME (Openbox and GTK);
+    - the Gooseberry icon theme answers Cocon's icon names with GNOME's
+      icons: the GNOME application icons (Files, Settings, Text Editor,
+      Console, ...) and Adwaita's symbolic icons, no green drawings;
+    - Optional Features uses the GNOME Software icon.
+  * Depend on cocon -21 (GNOME look for the quick settings, wallpaper in
+    the empty overview).
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Wed, 09 Dec 2026 15:40:00 +0530
+
 gooseberry-desktop (0.4.3) unstable; urgency=medium
 
   * gooseberry-boot: clear the screen when a boot entry starts, so the

@@ -1,15 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Cocon Shot, window mode: the white monitor, one SliTaz orange
-       window on it with a white title bar (only that window is taken).
-       Dark Cocon tile, flat shapes only, readable at 22-24 px. -->
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#22252b"/>
-  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="13"
-        fill="none" stroke="#3a3e46" stroke-width="1.6"/>
-  <rect x="11" y="14" width="42" height="29" rx="4" fill="none"
-        stroke="#ffffff" stroke-width="4"/>
-  <rect x="29" y="43" width="6" height="6" fill="#ffffff"/>
-  <rect x="21" y="48" width="22" height="4" rx="2" fill="#ffffff"/>
-  <rect x="20" y="21" width="24" height="15" rx="2" fill="#55a845"/>
-  <path d="M20 26 V23 A2 2 0 0 1 22 21 H42 A2 2 0 0 1 44 23 V26 Z"
-        fill="#ffffff"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg fill="#77767b" height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
+    <path d="m 3 0 c -1.644531 0 -3 1.355469 -3 3 v 8 c 0 1.644531 1.355469 3 3 3 h 3 c 0.550781 0 1 -0.449219 1 -1 s -0.449219 -1 -1 -1 h -3 c -0.570312 0 -1 -0.429688 -1 -1 v -6 c 0 -0.554688 0.445312 -1 1 -1 h 10 c 0.554688 0 1 0.445312 1 1 v 3 c 0 0.550781 0.449219 1 1 1 s 1 -0.449219 1 -1 v -5 c 0 -1.644531 -1.355469 -3 -3 -3 z m 0 0" fill="#77767b"/>
+    <path d="m 11 8 v 3 h -3 v 2 h 3 v 3 h 2 v -3 h 3 v -2 h -3 v -3 z m 0 0" fill="#77767b"/>
 </svg>

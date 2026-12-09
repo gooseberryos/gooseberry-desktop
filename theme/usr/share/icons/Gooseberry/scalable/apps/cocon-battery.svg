@@ -1,12 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Battery tile: a white battery charged in SliTaz orange, on the dark
-       tile shared with spk, cocon-dash, cocon-ctrl and trame. Flat shapes
-       only, readable at 22-24 px. -->
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#22252b"/>
-  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="13"
-        fill="none" stroke="#3a3e46" stroke-width="1.6"/>
-  <rect x="11" y="20" width="37" height="24" rx="5"
-        fill="none" stroke="#ffffff" stroke-width="4"/>
-  <rect x="49" y="27" width="5" height="10" rx="2" fill="#ffffff"/>
-  <rect x="16.5" y="25.5" width="21" height="13" rx="2" fill="#55a845"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg fill="#77767b" height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
+    <path d="m 7 0 c -1 0 -1 1 -1 1 v 1 h -1 s -0.707031 -0.015625 -1.445312 0.355469 c -0.742188 0.371093 -1.554688 1.3125 -1.554688 2.644531 v 8 s -0.015625 0.707031 0.355469 1.449219 c 0.371093 0.738281 1.3125 1.550781 2.644531 1.550781 h 6 s 0.707031 0.015625 1.449219 -0.355469 c 0.738281 -0.371093 1.550781 -1.3125 1.550781 -2.644531 v -8 c 0 -1.332031 -0.8125 -2.273438 -1.550781 -2.644531 c -0.742188 -0.371094 -1.449219 -0.355469 -1.449219 -0.355469 h -1 v -1 c 0 -1 -1 -1 -1 -1 z m 1 4 h 3 c 0.554688 0 1 0.445312 1 1 v 8 c 0 0.554688 -0.445312 1 -1 1 h -6 c -0.554688 0 -1 -0.445312 -1 -1 v -8 c 0 -0.554688 0.445312 -1 1 -1 z m -3 3 v 6 h 6 v -6 z m 0 0" fill="#77767b"/>
 </svg>

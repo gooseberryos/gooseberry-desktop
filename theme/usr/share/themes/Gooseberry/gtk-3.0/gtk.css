@@ -2522,60 +2522,61 @@ tabbar .tab-indicator:not(.clickable) { background: none; box-shadow: none; bord
 .windowhandle, .windowhandle *, .windowhandle headerbar.selection-mode .subtitle:link, headerbar.selection-mode .windowhandle .subtitle:link, .windowhandle .selection-mode.titlebar:not(headerbar) .subtitle:link, .selection-mode.titlebar:not(headerbar) .windowhandle .subtitle:link { -GtkWidget-window-dragging: true; }
 
 /* ---------- Title bars (theme-src/make-themes.py) ----------
- * Warm dark grey headerbars and window titles, the
- * colours of the Openbox frames of the Gooseberry themes; the title
- * buttons are bare symbols, as the Openbox ones. */
+ * Flat headerbars and window titles in GNOME's colours, the same as the
+ * Openbox frames of the Gooseberry themes; flat buttons, round title
+ * buttons. */
 .titlebar:not(.selection-mode), headerbar:not(.selection-mode) {
-  background-color: #3c3b37;
-  background-image: linear-gradient(to bottom, #5b5a54, #3c3b37);
-  border-color: #2b2a27;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
-  color: #dfdbd2;
-  text-shadow: 0 -1px rgba(0, 0, 0, 0.4);
+  background-color: #ebebeb;
+  background-image: none;
+  border-color: #c8c4c0;
+  box-shadow: none;
+  color: #2e3436;
+  text-shadow: none;
   -gtk-icon-shadow: none;
 }
 .titlebar:backdrop:not(.selection-mode), headerbar:backdrop:not(.selection-mode) {
-  background-image: linear-gradient(to bottom, #4a4945, #3c3b37);
-  color: #8f8b82;
+  background-color: #f6f5f4;
+  background-image: none;
+  color: #929595;
   text-shadow: none;
 }
-headerbar .title, .titlebar .title { color: #dfdbd2; font-weight: bold; }
-headerbar .subtitle, .titlebar .subtitle { color: #a8a49b; }
+headerbar .title, .titlebar .title { color: #2e3436; font-weight: bold; }
+headerbar .subtitle, .titlebar .subtitle { color: #5e6366; }
 headerbar:backdrop .title, .titlebar:backdrop .title,
-headerbar:backdrop .subtitle, .titlebar:backdrop .subtitle { color: #8f8b82; }
+headerbar:backdrop .subtitle, .titlebar:backdrop .subtitle { color: #929595; }
 headerbar label, .titlebar label { color: inherit; }
 headerbar button:not(.titlebutton), .titlebar button:not(.titlebutton) {
-  color: #dfdbd2;
-  background-color: #4a4945;
-  background-image: linear-gradient(to bottom, #625f59, #4a4945);
-  border-color: #2b2a27;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+  color: #2e3436;
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
 headerbar button:not(.titlebutton):hover, .titlebar button:not(.titlebutton):hover {
-  background-image: linear-gradient(to bottom, #6e6b64, #55534e);
+  background-color: rgba(0, 0, 0, 0.08);
 }
 headerbar button:not(.titlebutton):active, headerbar button:not(.titlebutton):checked,
 .titlebar button:not(.titlebutton):active, .titlebar button:not(.titlebutton):checked {
   background-image: none;
-  background-color: #33322f;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.16);
+  box-shadow: none;
 }
 headerbar button:not(.titlebutton):backdrop, .titlebar button:not(.titlebutton):backdrop {
   background-image: none;
   background-color: transparent;
   border-color: transparent;
   box-shadow: none;
-  color: #8f8b82;
+  color: #929595;
 }
-headerbar button:disabled, .titlebar button:disabled { color: #6e6c65; }
+headerbar button:disabled, .titlebar button:disabled { color: #a6a8a8; }
 headerbar entry, .titlebar entry {
-  background-color: #2f2e2b;
+  background-color: rgba(0, 0, 0, 0.06);
   background-image: none;
-  color: #eeeeec;
-  border-color: #2b2a27;
-  box-shadow: inset 0 1px rgba(0, 0, 0, 0.3);
+  color: #2e3436;
+  border-color: transparent;
+  box-shadow: none;
 }
 headerbar separator, .titlebar separator { background-color: transparent; }
 headerbar button.titlebutton, .titlebar button.titlebutton {
@@ -2586,8 +2587,8 @@ headerbar button.titlebutton, .titlebar button.titlebutton {
   border: none;
   border-radius: 50%;
   background-image: none;
-  background-color: transparent;
-  color: #c9c5bc;
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #2e3436;
   box-shadow: none;
   text-shadow: none;
   -gtk-icon-shadow: none;
@@ -2597,20 +2598,18 @@ headerbar button.titlebutton image, .titlebar button.titlebutton image {
   opacity: 1;
 }
 .titlebar button.titlebutton:hover, headerbar button.titlebutton:hover {
-  background-color: rgba(255, 255, 255, 0.10);
-  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.16);
+  color: #000000;
 }
 .titlebar button.titlebutton:active, headerbar button.titlebutton:active {
-  background-color: rgba(0, 0, 0, 0.25);
-  color: #9e9a91;
+  background-color: rgba(0, 0, 0, 0.16);
+  color: #555753;
 }
-.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover { color: #6cbf5a; }
-.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active { color: #3d8b3a; }
 .titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop {
   background-color: transparent;
-  color: #7a7770;
+  color: #a6a8a8;
 }
-.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover { color: #ffffff; }
+.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover { color: #000000; }
 
 /* Gooseberry: rounded menus */
 .csd.popup decoration { border-radius: 8px; }

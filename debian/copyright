@@ -23,6 +23,34 @@ Comment: Greybird and Greybird-dark (Debian package greybird-gtk-theme)
  with the blue accent recoloured to the Gooseberry green by
  theme-src/make-themes.py, the way openSUSE's Greybird-Geeko does.
 
+Files: theme/usr/share/icons/Gooseberry/*
+Copyright: 2002-2025 The GNOME Project (Adwaita icon theme)
+License: CC-BY-SA-3.0 or LGPL-3, and CC-BY-SA-4.0
+Comment: Adwaita symbolic icons (Debian package adwaita-icon-theme) in
+ GNOME's grey, by theme-src/make-icons.py.
+
+Files: theme/usr/share/icons/Gooseberry/scalable/apps/cocon-files.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-prefs.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-edit.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-image.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-mon.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-player.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-remote.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-shot.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/cocon-terminal.svg
+       theme/usr/share/icons/Gooseberry/scalable/apps/system-software-install.svg
+Copyright: The GNOME Project and the authors of the applications
+License: GPL-2+ or GPL-3+ or CC-BY-SA-4.0
+Comment: The application icons of GNOME applications, unchanged, copied by
+ theme-src/make-icons.py from their Debian packages, each under the
+ license given there: Files (nautilus-data, GPL-3+), Settings
+ (gnome-control-center-data, GPL-2+), Text Editor (gnome-text-editor,
+ GPL-3+), Image Viewer (loupe, GPL-3+), System Monitor
+ (gnome-system-monitor, CC-BY-SA-4.0), Videos (totem-common, GPL-2+),
+ Connections (gnome-connections, CC-BY-SA-4.0), Screenshot
+ (gnome-screenshot, GPL-2+), Console (gnome-console, CC-BY-SA-4.0),
+ Software (gnome-software-common, GPL-2+).
+
 License: BSD-3-clause
  Redistribution and use in source and binary forms, with or without
  modification, are permitted provided that the following conditions
@@ -61,3 +89,30 @@ License: CC-BY-SA-3.0+
  This work is licensed under the Creative Commons Attribution-ShareAlike
  3.0 Unported License, or (at your option) any later version. To view a
  copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/
+
+License: GPL-3+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 3 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: LGPL-3
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License version 3 as
+ published by the Free Software Foundation.
+ .
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 3 can be found in "/usr/share/common-licenses/LGPL-3".
+
+License: CC-BY-SA-3.0
+ This work is licensed under the Creative Commons Attribution-ShareAlike
+ 3.0 Unported License. To view a copy of this license, visit
+ https://creativecommons.org/licenses/by-sa/3.0/
+
+License: CC-BY-SA-4.0
+ This work is licensed under the Creative Commons Attribution-ShareAlike
+ 4.0 International License. To view a copy of this license, visit
+ https://creativecommons.org/licenses/by-sa/4.0/
