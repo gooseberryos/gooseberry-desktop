@@ -1,0 +1,53 @@
+#!/bin/sh
+# Gooseberry OS: the laptop keys for brightness and volume, bound in the
+# Openbox setup (/etc/xdg/gooseberry/openbox/rc.xml). Openbox has no
+# daemon for them, as GNOME has.
+#
+#   keys brightness-up | brightness-down    5 % of the backlight
+#   keys volume-up | volume-down | volume-mute | mic-mute
+#
+# Brightness goes through logind (SetBrightness on the caller's session),
+# as gnome-settings-daemon does: the sysfs file is root's, and logind
+# lets the user of the active session set it, no password, no group.
+# The backlight is picked as GNOME does: firmware, then platform, then raw.
+# GOOSEBERRY_KEYS_DRY=1 prints the logind call instead (tests).
+set -u
+BL=${GOOSEBERRY_BACKLIGHT_DIR:-/sys/class/backlight}
+
+backlight() {
+	for type in firmware platform raw; do
+		for d in "$BL"/*; do
+			[ -e "$d/max_brightness" ] || continue
+			[ "$(cat "$d/type" 2>/dev/null)" = "$type" ] && { basename "$d"; return 0; }
+		done
+	done
+	return 1
+}
+
+brightness() {
+	dev=$(backlight) || exit 0
+	max=$(cat "$BL/$dev/max_brightness")
+	cur=$(cat "$BL/$dev/actual_brightness" 2>/dev/null || cat "$BL/$dev/brightness")
+	step=$(( max / 20 )); [ "$step" -lt 1 ] && step=1
+	new=$(( cur + $1 * step ))
+	# never 0: a black screen on most panels
+	[ "$new" -lt 1 ] && new=1
+	[ "$new" -gt "$max" ] && new=$max
+	if [ "${GOOSEBERRY_KEYS_DRY:-0}" = 1 ]; then
+		echo "SetBrightness backlight $dev $new"
+		return
+	fi
+	busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
+		org.freedesktop.login1.Session SetBrightness ssu backlight "$dev" "$new"
+}
+
+case "${1:-}" in
+	brightness-up) brightness 1 ;;
+	brightness-down) brightness -1 ;;
+	# wpctl (WirePlumber): 5 % steps, at most 100 %
+	volume-up) wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+	volume-down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+	volume-mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+	mic-mute) wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle ;;
+	*) echo "usage: keys brightness-up|brightness-down|volume-up|volume-down|volume-mute|mic-mute" >&2; exit 2 ;;
+esac

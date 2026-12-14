@@ -328,10 +328,41 @@
       <command>cocon-dash --show</command>
     </action>
   </keybind>
-  <!-- Super+A: the app grid (Super alone: the overview) -->
+  <!-- laptop keys: brightness (through logind) and volume (WirePlumber) -->
+  <keybind key="XF86MonBrightnessUp">
+    <action name="Execute">
+      <command>/usr/libexec/gooseberry/keys brightness-up</command>
+    </action>
+  </keybind>
+  <keybind key="XF86MonBrightnessDown">
+    <action name="Execute">
+      <command>/usr/libexec/gooseberry/keys brightness-down</command>
+    </action>
+  </keybind>
+  <keybind key="XF86AudioRaiseVolume">
+    <action name="Execute">
+      <command>/usr/libexec/gooseberry/keys volume-up</command>
+    </action>
+  </keybind>
+  <keybind key="XF86AudioLowerVolume">
+    <action name="Execute">
+      <command>/usr/libexec/gooseberry/keys volume-down</command>
+    </action>
+  </keybind>
+  <keybind key="XF86AudioMute">
+    <action name="Execute">
+      <command>/usr/libexec/gooseberry/keys volume-mute</command>
+    </action>
+  </keybind>
+  <keybind key="XF86AudioMicMute">
+    <action name="Execute">
+      <command>/usr/libexec/gooseberry/keys mic-mute</command>
+    </action>
+  </keybind>
+  <!-- Super+A: the app grid, again to close it (Super alone: the overview) -->
   <keybind key="W-a">
     <action name="Execute">
-      <command>cocon-dash --show</command>
+      <command>cocon-dash --toggle-apps</command>
     </action>
   </keybind>
   <keybind key="C-A-t">

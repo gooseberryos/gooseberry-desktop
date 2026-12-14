@@ -1,3 +1,15 @@
+gooseberry-desktop (0.5.5) unstable; urgency=medium
+
+  * gooseberry-settings: the laptop keys work: brightness up and down
+    (through logind, /usr/libexec/gooseberry/keys), volume up, down and
+    mute, microphone mute (WirePlumber). Openbox had no binding for them.
+  * gooseberry-settings: Super+A toggles the app grid, as in GNOME.
+  * gooseberry-theme: no 8 px padding beside the 1 px line between panes.
+  * Needs cocon -24: the Leave dialog, its button in the top bar's corner,
+    a 1 px sidebar line in Files.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Mon, 14 Dec 2026 11:00:00 +0530
+
 gooseberry-desktop (0.5.4) unstable; urgency=medium
 
   * Dock order: Files, web browser, Terminal, Trash, Optional Features.

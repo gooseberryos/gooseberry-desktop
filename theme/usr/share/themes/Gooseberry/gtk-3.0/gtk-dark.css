@@ -2565,11 +2565,12 @@ headerbar separator, .titlebar separator { background-color: transparent; }
  * dark line between the headerbar and the window: no border */
 searchbar, searchbar > revealer > box { border-width: 0; box-shadow: none; }
 /* a 1px line between panes (Files' sidebar and content), as in GNOME,
- * not Greybird's wide grip */
+ * not Greybird's wide grip (nor its 8 px padding beside the line) */
 paned > separator {
   min-width: 1px;
   min-height: 1px;
   margin: 0;
+  padding: 0;
   border: none;
   background-image: none;
   background-color: #c8c4c0;
