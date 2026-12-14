@@ -19,10 +19,11 @@ mixed mode (patch 0019).
 `theme/usr/share/themes/Gooseberry` and `Gooseberry-Dark` are made from Debian's Greybird and
 Greybird-dark (package `greybird-gtk-theme`) by `theme-src/make-themes.py`, the way openSUSE
 makes Greybird-Geeko: Greybird's widgets, with every blue (CSS, gtkrc, Openbox, PNG and SVG
-assets) turned into the Gooseberry green. The title bars are Gooseberry's own, in the style of
-the classic GNOME 2 era desktops: a warm dark grey gradient with light bold titles and round
-buttons (the close button in green), the same for Openbox frames and the headerbars of GTK
-applications (client-side decorations), in light, mixed and dark mode. The main accent and
+assets) turned into the Gooseberry green. The title bars are Gooseberry's own, flat in
+GNOME's colours, with window buttons in the style of Linux Mint's Mint-Y: the plain symbol at
+rest, the symbol in a filled circle on hover (red for close). Openbox frames (XBM buttons: the
+symbol cut out of a disc) and the headerbars of GTK applications (client-side decorations)
+look the same, in light, mixed and dark mode. The main accent and
 its shade map to exactly `#2f7432` and `#25602a`, which cocon-ctrl replaces for another accent.
 Regenerate after a Greybird update:
 
@@ -64,7 +65,10 @@ No file of another package is changed.
   and `/usr/lib/environment.d/60-gooseberry.conf` for systemd user services). It holds:
   - `openbox/rc.xml`: Debian's file with the Gooseberry theme, Cantarell, and the Cocon keys
     (Super+E Files, Alt+F2 search, Ctrl+Alt+T terminal, Super+L lock);
-  - `picom.conf`: shadows, 10 px corners, blur, short fades;
+  - `picom.conf`: shadows, 10 px corners, blur, short fades; GTK 4 popovers (transparent
+    menu windows that draw their own shadow) get none of them;
+  - `cocon/favorites`: the dock, top first: Files, the web browser, Terminal, Trash,
+    Optional Features;
   - `autostart/picom.desktop`: hides the picom package's own autostart entry;
   - `xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml`: xfce4-terminal colours from the GTK
     theme (light or dark with the windows), Monospace 11, no menu bar.

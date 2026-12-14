@@ -148,6 +148,9 @@ TB_LIGHT = {
     'btn': '#2e3436', 'btn_hover': '#000000', 'btn_pressed': '#555753',
     'ibtn': '#a6a8a8',
     'close': '#2e3436', 'close_hover': '#000000', 'close_pressed': '#555753',
+    # Mint-Y style hover: the symbol cut out of a filled circle
+    'circle': '#8f8b88', 'circle_pressed': '#6f6b68',
+    'close_circle': '#e01b24', 'close_circle_pressed': '#a51d2d',
     'hover_bg': 'rgba(0, 0, 0, 0.08)', 'active_bg': 'rgba(0, 0, 0, 0.16)',
     'entry_bg': 'rgba(0, 0, 0, 0.06)', 'entry_fg': '#2e3436',
     'sb': 'rgba(0, 0, 0, 0.30)', 'sb_hover': 'rgba(0, 0, 0, 0.50)',
@@ -162,6 +165,8 @@ TB_DARK = {                                          # Greybird-dark's window gr
     'btn': '#ffffff', 'btn_hover': '#ffffff', 'btn_pressed': '#c0bfbc',
     'ibtn': '#7a7a7a',
     'close': '#ffffff', 'close_hover': '#ffffff', 'close_pressed': '#c0bfbc',
+    'circle': '#a3a6a7', 'circle_pressed': '#c0c3c4',
+    'close_circle': '#e01b24', 'close_circle_pressed': '#a51d2d',
     'hover_bg': 'rgba(255, 255, 255, 0.10)', 'active_bg': 'rgba(255, 255, 255, 0.18)',
     'entry_bg': 'rgba(255, 255, 255, 0.08)', 'entry_fg': '#ffffff',
     'sb': 'rgba(255, 255, 255, 0.30)', 'sb_hover': 'rgba(255, 255, 255, 0.50)',
@@ -171,10 +176,26 @@ TB_BY_THEME = {'Gooseberry': TB_LIGHT, 'Gooseberry-Dark': TB_DARK}
 BTN = 16          # button image size (px)
 
 
-def button_mask(kind, toggled=False):
+def button_mask(kind, toggled=False, circle=False):
     """1-bit symbol drawn on the pixel grid (Openbox paints the set
-    pixels): Debian's Openbox loads XBM buttons only, and a 1-bit disc
-    has jagged edges, so the buttons are plain symbols like GNOME's."""
+    pixels): Debian's Openbox loads XBM buttons only. The buttons are
+    plain symbols like GNOME's; with circle=True (hover and pressed, as
+    Linux Mint's Mint-Y) the symbol is cut out of a filled circle, so it
+    shows in the title bar colour inside a disc of the hover colour."""
+    sym = _symbol(kind, toggled)
+    if not circle:
+        return sym
+    im = Image.new('1', (BTN, BTN), 0)
+    px, sp = im.load(), sym.load()
+    c, r = (BTN - 1) / 2, BTN / 2 - 0.35
+    for y in range(BTN):
+        for x in range(BTN):
+            if (x - c) ** 2 + (y - c) ** 2 <= r * r and not sp[x, y]:
+                px[x, y] = 1
+    return im
+
+
+def _symbol(kind, toggled=False):
     im = Image.new('1', (BTN, BTN), 0)
     px = im.load()
     lo, hi = 4, BTN - 5                     # the symbol's box: 4..11
@@ -229,7 +250,12 @@ def openbox_titlebar(dst, t):
             p = os.path.join(ob, '%s_%s.xbm' % (kind, v))
             if os.path.exists(p):
                 os.remove(p)
+    for kind in ('close', 'iconify', 'max'):
+        for v in ('hover', 'pressed'):
+            button_mask(kind, circle=True).save(os.path.join(ob, '%s_%s.xbm' % (kind, v)))
     button_mask('max', True).save(os.path.join(ob, 'max_toggled.xbm'))
+    for v in ('hover', 'pressed'):
+        button_mask('max', True, circle=True).save(os.path.join(ob, 'max_toggled_%s.xbm' % v))
     for kind in ('desk', 'shade'):
         button_mask(kind).save(os.path.join(ob, kind + '_toggled.xbm'))
     tr = os.path.join(ob, 'themerc')
@@ -273,23 +299,23 @@ window.inactive.button.disabled.bg: Parentrelative
 window.inactive.button.toggled.bg: Parentrelative
 window.inactive.button.toggled.hover.bg: Parentrelative
 window.active.button.unpressed.image.color: {t['btn']}
-window.active.button.hover.image.color: {t['btn_hover']}
-window.active.button.pressed.image.color: {t['btn_pressed']}
+window.active.button.hover.image.color: {t['circle']}
+window.active.button.pressed.image.color: {t['circle_pressed']}
 window.active.button.disabled.image.color: {t['ibtn']}
 window.active.button.toggled.image.color: {t['btn']}
-window.active.button.toggled.hover.image.color: {t['btn_hover']}
-window.active.button.toggled.pressed.image.color: {t['btn_pressed']}
+window.active.button.toggled.hover.image.color: {t['circle']}
+window.active.button.toggled.pressed.image.color: {t['circle_pressed']}
 window.inactive.button.unpressed.image.color: {t['ibtn']}
-window.inactive.button.hover.image.color: {t['btn_hover']}
-window.inactive.button.pressed.image.color: {t['btn_pressed']}
+window.inactive.button.hover.image.color: {t['circle']}
+window.inactive.button.pressed.image.color: {t['circle_pressed']}
 window.inactive.button.disabled.image.color: {t['ibtn']}
 window.inactive.button.toggled.image.color: {t['ibtn']}
-window.inactive.button.toggled.hover.image.color: {t['btn_hover']}
+window.inactive.button.toggled.hover.image.color: {t['circle']}
 window.active.button.close.unpressed.image.color: {t['close']}
-window.active.button.close.hover.image.color: {t['close_hover']}
-window.active.button.close.pressed.image.color: {t['close_pressed']}
-window.inactive.button.close.hover.image.color: {t['close_hover']}
-window.inactive.button.close.pressed.image.color: {t['close_pressed']}
+window.active.button.close.hover.image.color: {t['close_circle']}
+window.active.button.close.pressed.image.color: {t['close_circle_pressed']}
+window.inactive.button.close.hover.image.color: {t['close_circle']}
+window.inactive.button.close.pressed.image.color: {t['close_circle_pressed']}
 """
     with open(tr, 'w') as fh:
         fh.write('\n'.join(lines).rstrip() + '\n' + new)
@@ -408,7 +434,7 @@ headerbar button.titlebutton, .titlebar button.titlebutton {{
   border: none;
   border-radius: 50%;
   background-image: none;
-  background-color: {t['hover_bg']};
+  background-color: transparent;
   color: {t['btn']};
   box-shadow: none;
   text-shadow: none;
@@ -419,18 +445,44 @@ headerbar button.titlebutton image, .titlebar button.titlebutton image {{
   opacity: 1;
 }}
 .titlebar button.titlebutton:hover, headerbar button.titlebutton:hover {{
-  background-color: {t['active_bg']};
-  color: {t['btn_hover']};
+  background-color: {t['circle']};
+  color: {t['top']};
+}}
+/* Greybird's close button is a picture (button.titlebutton.close, more
+ * specific than the rules above): the plain symbol instead */
+.titlebar button.titlebutton.close, headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close:backdrop, headerbar button.titlebutton.close:backdrop {{
+  background-image: none;
+  background-color: transparent;
+}}
+.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active {{
+  background-image: none;
+}}
+.titlebar button.titlebutton.close:hover, headerbar button.titlebutton.close:hover {{
+  background-color: {t['close_circle']};
+  color: #ffffff;
+}}
+.titlebar button.titlebutton.close:active, headerbar button.titlebutton.close:active {{
+  background-color: {t['close_circle_pressed']};
+  color: #ffffff;
 }}
 .titlebar button.titlebutton:active, headerbar button.titlebutton:active {{
-  background-color: {t['active_bg']};
-  color: {t['btn_pressed']};
+  background-color: {t['circle_pressed']};
+  color: {t['top']};
 }}
 .titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop {{
   background-color: transparent;
   color: {t['ibtn']};
 }}
-.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover {{ color: {t['btn_hover']}; }}
+.titlebar button.titlebutton:backdrop:hover, headerbar button.titlebutton:backdrop:hover {{
+  background-color: {t['circle']};
+  color: {t['top']};
+}}
+.titlebar button.titlebutton.close:backdrop:hover, headerbar button.titlebutton.close:backdrop:hover {{
+  background-color: {t['close_circle']};
+  color: #ffffff;
+}}
 headerbar button.titlebutton image {{ -gtk-icon-size: 12px; }}
 """
 

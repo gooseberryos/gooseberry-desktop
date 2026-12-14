@@ -1,3 +1,17 @@
+gooseberry-desktop (0.5.4) unstable; urgency=medium
+
+  * Dock order: Files, web browser, Terminal, Trash, Optional Features.
+  * gooseberry-theme: window buttons in the style of Linux Mint's Mint-Y:
+    the plain symbol at rest, the symbol in a filled circle on hover
+    (red for close), in Openbox title bars and GTK header bars alike.
+  * gooseberry-settings: picom leaves GTK 4 popovers alone (no blur,
+    shadow or corners on their transparent window): GNOME Web's address
+    bar suggestions sat on a frosted block that hid the page.
+  * Needs cocon -23: Activities button with the desktop dots, the power
+    dialog, working Shut Down, Restart and brightness on real hardware.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Mon, 14 Dec 2026 09:00:00 +0530
+
 gooseberry-desktop (0.5.3) unstable; urgency=medium
 
   * gooseberry-boot: the GRUB theme's terminal covers the whole screen, so
