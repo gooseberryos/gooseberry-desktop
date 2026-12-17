@@ -2,7 +2,8 @@
 # Tells the user when package updates are available: one notification
 # per new count, with an "Install Updates" button. Started by
 # gooseberry-update-check.timer (a systemd user timer, no daemon);
-# apt-daily.timer refreshes the package lists.
+# apt-daily.timer refreshes the package lists once a day
+# (/etc/apt/apt.conf.d/20gooseberry-periodic: Debian leaves it off).
 #
 # GOOSEBERRY_UPDATES=<n> replaces the apt count (tests).
 # update-check --notify BODY: the notification itself (it waits for its

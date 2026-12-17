@@ -1,0 +1,24 @@
+#!/bin/sh
+# Puts the Gooseberry apt source in /etc/apt/sources.list.d. The file is
+# not a conffile: the install steps on the home page and older images
+# create the same file by hand, and dpkg would ask about it. A source that
+# points at the Gooseberry repository is kept in step with this package;
+# one that points elsewhere (a mirror, a test repository) is left alone.
+set -e
+
+src=/usr/lib/gooseberry/gooseberry.sources
+dst=/etc/apt/sources.list.d/gooseberry.sources
+
+if [ "$1" = configure ]; then
+	if [ ! -e "$dst" ] || grep -q 'gooseberryos\.github\.io/apt' "$dst"; then
+		if ! cmp -s "$src" "$dst"; then
+			cp "$src" "$dst.gooseberry-tmp"
+			chmod 644 "$dst.gooseberry-tmp"
+			mv "$dst.gooseberry-tmp" "$dst"
+		fi
+	fi
+fi
+
+#DEBHELPER#
+
+exit 0

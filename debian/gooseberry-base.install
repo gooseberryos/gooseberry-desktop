@@ -1,0 +1,4 @@
+debian/generated/os-release usr/lib/gooseberry
+debian/generated/issue usr/lib/gooseberry
+debian/generated/issue.net usr/lib/gooseberry
+base/etc /

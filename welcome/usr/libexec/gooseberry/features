@@ -1,26 +1,41 @@
 #!/usr/bin/python3 -I
-"""Install or remove a Gooseberry OS optional feature, as root.
+"""Install or remove Gooseberry OS optional features, as root.
 
-  pkexec /usr/libexec/gooseberry/features install|remove FEATURE
+  pkexec /usr/libexec/gooseberry/features install|remove FEATURE...
 
-FEATURE is a group of /usr/share/gooseberry/features.conf; nothing else
-is accepted, so the caller (Welcome, through pkexec and polkit) can only
-ask for the packages that file lists. Progress goes to standard output,
-one line each, for Welcome's progress bar:
+Each FEATURE is a group of /usr/share/gooseberry/features.conf (not a
+profile: group); nothing else is accepted, so the caller (Welcome, through
+pkexec and polkit) can only ask for what that file lists. Several features
+are installed in one apt run, after one password. Progress goes to
+standard output, one line each, for Welcome's progress bar:
 
   progress PERCENT TEXT
   done
   error TEXT
+
+Besides packages, a feature may have (see features.conf):
+  apt-source=NAME   /usr/share/gooseberry/apt/NAME.sources is copied to
+                    /etc/apt/sources.list.d/gooseberry-NAME.sources before
+                    the install and removed with the feature
+  components=contrib  Debian components the packages come from; added for
+                    the mirrors already in use when no source has them
+                    (kept on removal)
+  multiarch=i386    a foreign architecture (kept on removal)
+  debconf=LINE;...  debconf-set-selections lines, set before the install
 """
 import configparser
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import time
 
 CONF = "/usr/share/gooseberry/features.conf"
 LISTS = "/var/lib/apt/lists"
+SOURCES_IN = "/usr/share/gooseberry/apt"
+SOURCES_OUT = "/etc/apt/sources.list.d"
+DEBIAN_KEYRING = "/usr/share/keyrings/debian-archive-keyring.gpg"
 
 
 def say(*words):
@@ -32,13 +47,17 @@ def fail(text, code=1):
     sys.exit(code)
 
 
+def listing(value):
+    return [v.strip() for v in (value or "").split(";") if v.strip()]
+
+
 def lists_age():
     """Seconds since the last apt-get update (a big number if never)."""
     try:
         return time.time() - max(
             os.path.getmtime(os.path.join(LISTS, f))
-            for f in os.listdir(LISTS) if f.endswith("Packages") or "Packages" in f)
-    except ValueError:
+            for f in os.listdir(LISTS) if "Packages" in f)
+    except (ValueError, OSError):
         return 1e9
 
 
@@ -78,30 +97,108 @@ def run(cmd):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def debian_targets():
+    """(uri, suite, component) of the configured Debian package indexes:
+    those whose Release file names Debian as its origin (Debian, Debian
+    Backports), not the Gooseberry, VS Code or other third-party ones."""
+    out = subprocess.run(
+        ["apt-get", "indextargets", "--format",
+         "$(IDENTIFIER) $(REPO_URI) $(RELEASE) $(COMPONENT) $(ORIGIN)"],
+        capture_output=True, text=True).stdout
+    seen = []
+    for line in out.splitlines():
+        w = line.split(None, 4)
+        if (len(w) == 5 and w[0] == "Packages" and w[4].split()[0] == "Debian"
+                and (w[1], w[2], w[3]) not in seen):
+            seen.append((w[1], w[2], w[3]))
+    return seen
+
+
+def add_component(comp):
+    """Add a Debian component (contrib) for every Debian mirror and suite
+    that has main, unless one has it already. Returns True if added."""
+    targets = debian_targets()
+    if any(c == comp for _u, _s, c in targets):
+        return False
+    pairs = [(u, s) for u, s, c in targets if c == "main" and "security" not in u]
+    if not pairs:
+        fail("no Debian source with main to add %s to" % comp)
+    stanzas = ["# Added by Gooseberry OS Optional Features: Debian %s for the\n"
+               "# mirrors already in use.\n" % comp]
+    for u, s in pairs:
+        stanzas.append("Types: deb\nURIs: %s\nSuites: %s\nComponents: %s\n"
+                       "Signed-By: %s\n" % (u, s, comp, DEBIAN_KEYRING))
+    with open(os.path.join(SOURCES_OUT, "gooseberry-%s.sources" % comp), "w") as f:
+        f.write("\n".join(stanzas))
+    return True
+
+
+def add_source(name):
+    src = os.path.join(SOURCES_IN, name + ".sources")
+    if not os.path.isfile(src):
+        fail("missing apt source: " + src)
+    shutil.copyfile(src, os.path.join(SOURCES_OUT, "gooseberry-%s.sources" % name))
+    os.chmod(os.path.join(SOURCES_OUT, "gooseberry-%s.sources" % name), 0o644)
+
+
+def install(feats):
+    sources_changed = False
+    for _n, f in feats:
+        for line in listing(f.get("debconf")):
+            subprocess.run(["debconf-set-selections"], input=line + "\n", text=True,
+                           check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for arch in listing(f.get("multiarch")):
+            have = subprocess.run(["dpkg", "--print-foreign-architectures"],
+                                  capture_output=True, text=True).stdout.split()
+            if arch not in have:
+                subprocess.run(["dpkg", "--add-architecture", arch], check=True)
+                sources_changed = True
+        for comp in listing(f.get("components")):
+            sources_changed |= add_component(comp)
+        if f.get("apt-source"):
+            add_source(f.get("apt-source").strip())
+            sources_changed = True
+    pkgs = [p for _n, f in feats for p in listing(f.get("packages"))]
+    if sources_changed or lists_age() > 6 * 3600:
+        say("progress", 2, "Updating the package lists")
+        apt(["update"], 2, 15)
+    apt(["install", "--no-install-recommends"] + pkgs, 15, 97)
+    for _n, f in feats:
+        run(f.get("after-install"))
+
+
+def remove(feats):
+    for _n, f in feats:
+        run(f.get("before-remove"))
+    pkgs = [p for _n, f in feats for p in listing(f.get("packages"))]
+    apt(["remove", "--autoremove"] + pkgs, 5, 95)
+    for _n, f in feats:
+        if f.get("apt-source"):
+            try:
+                os.unlink(os.path.join(SOURCES_OUT,
+                                       "gooseberry-%s.sources" % f.get("apt-source").strip()))
+            except FileNotFoundError:
+                pass
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ("install", "remove"):
-        fail("usage: features install|remove FEATURE", 2)
+    if len(sys.argv) < 3 or sys.argv[1] not in ("install", "remove"):
+        fail("usage: features install|remove FEATURE...", 2)
     if os.geteuid() != 0:
         fail("must run as root (pkexec)", 2)
-    action, name = sys.argv[1], sys.argv[2]
+    action, names = sys.argv[1], sys.argv[2:]
     cp = configparser.ConfigParser(interpolation=None)
     cp.read(CONF)
-    if not cp.has_section(name):
-        fail("unknown feature: " + name, 2)
-    f = cp[name]
-    pkgs = [p.strip() for p in f.get("packages", "").split(";") if p.strip()]
-    if not pkgs:
-        fail("feature without packages: " + name, 2)
+    feats = []
+    for name in names:
+        if name.startswith("profile:") or not cp.has_section(name):
+            fail("unknown feature: " + name, 2)
+        if not listing(cp[name].get("packages")):
+            fail("feature without packages: " + name, 2)
+        if name not in [n for n, _f in feats]:
+            feats.append((name, cp[name]))
     os.environ["PATH"] = "/usr/sbin:/usr/bin:/sbin:/bin"
-    if action == "install":
-        if lists_age() > 6 * 3600:
-            say("progress", 2, "Updating the package lists")
-            apt(["update"], 2, 15)
-        apt(["install", "--no-install-recommends"] + pkgs, 15, 97)
-        run(f.get("after-install"))
-    else:
-        run(f.get("before-remove"))
-        apt(["remove", "--autoremove"] + pkgs, 5, 99)
+    (install if action == "install" else remove)(feats)
     say("progress", 100, "Done")
     say("done")
 

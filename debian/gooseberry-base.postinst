@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+# The Gooseberry files from /usr/lib/gooseberry, each put in place with one
+# rename (never missing). The paths are diverted (preinst) and not shipped
+# in the package, so dpkg does not delete them on removal: the postrm puts
+# Debian's back the same way. /etc/issue and /etc/issue.net are left alone
+# when the administrator wrote their own (a text that does not start with
+# "Gooseberry OS" and differs from Debian's).
+place() {
+	cp "$1" "$2.gooseberry-tmp"
+	chmod 644 "$2.gooseberry-tmp"
+	mv "$2.gooseberry-tmp" "$2"
+}
+
+if [ "$1" = configure ]; then
+	place /usr/lib/gooseberry/os-release /usr/lib/os-release
+	for f in issue issue.net; do
+		if [ ! -e "/etc/$f" ] || head -n1 "/etc/$f" | grep -q '^Gooseberry OS' ||
+		   cmp -s "/etc/$f" "/etc/$f.debian"; then
+			place "/usr/lib/gooseberry/$f" "/etc/$f"
+		fi
+	done
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
-"""Build the Gooseberry GTK and Openbox themes from Greybird.
+"""Build the Gooseberry GTK and Openbox themes.
 
-  theme-src/make-themes.py GREYBIRD_THEMES_DIR
+  theme-src/make-themes.py GREYBIRD_THEMES_DIR ADW_GTK3_DIR
 
 GREYBIRD_THEMES_DIR holds Greybird and Greybird-dark, as installed by
 Debian's greybird-gtk-theme package (/usr/share/themes) or unpacked from
 it (`apt-get download greybird-gtk-theme; dpkg-deb -x ...`).
+ADW_GTK3_DIR holds adw-gtk3 and adw-gtk3-dark, unpacked from a release of
+https://github.com/lassekongo83/adw-gtk3 (adw-gtk3vX.Y.tar.xz).
 
-The result replaces theme/usr/share/themes/Gooseberry (from Greybird) and
-Gooseberry-Dark (from Greybird-dark): the same title bars, headerbars and
-widgets as Greybird, the look openSUSE uses for Xfce (Greybird-Geeko),
-with Greybird's blue turned into the Gooseberry green. Every blue colour
-(in CSS, gtkrc, the Openbox themerc, SVG and PNG assets) keeps its
-lightness steps around the main accent but gets the green hue. The main
-accent and its shade map to exact values, which cocon-ctrl replaces when
-the user picks another accent (theme.conf: accent-light, accent-shade-light,
-accent-dark, accent-shade-dark).
+The result replaces theme/usr/share/themes/Gooseberry and Gooseberry-Dark:
+- GTK 3 and GTK 4 (gtk-3.0, gtk-4.0) from adw-gtk3: the widgets and the
+  greys of GNOME's libadwaita (window #fafafb, views #ffffff, headerbars
+  and sidebars #ebebed; dark: #222226, #1d1d20, #2e2e32), so GTK 3 apps
+  look like the GTK 4 / libadwaita ones next to them. The accent
+  (accent_bg_color, --accent-bg-color) is the Gooseberry green.
+- GTK 2 and Openbox (gtk-2.0, openbox-3) from Greybird, with Greybird's
+  blue turned into the Gooseberry green (every blue keeps its lightness
+  steps around the main accent) and its window greys turned into GNOME's.
+- Title bars (Openbox frames and GTK headerbars alike) in GNOME's headerbar
+  colours, with round title buttons.
+The main accent and its shade map to exact values, which cocon-ctrl
+replaces when the user picks another accent (theme.conf: accent-light,
+accent-shade-light, accent-dark, accent-shade-dark).
 
 Greybird: Copyright 2009-2019 Simon Steinbeiss, Satyajit Sahoo, Pasi
 Lallinaho, Carson Black, Maurizio Galli; GPL-2+ or CC-BY-SA-3.0+.
+adw-gtk3: Copyright 2021-2026 Lasse Kongo and contributors; LGPL-2.1.
 Needs python3-pil.
 """
 import colorsys
@@ -35,12 +43,13 @@ OUT = os.path.join(os.path.dirname(HERE), 'theme', 'usr', 'share', 'themes')
 ACCENT = '#2f7432'        # theme.conf accent-light / accent-dark
 SHADE = '#25602a'         # theme.conf accent-shade-light / accent-shade-dark
 
-# source theme -> (our name, Greybird's main blue, Greybird's darker shade)
+# our name -> (Greybird theme, its main blue, its darker shade, adw-gtk3 theme)
 THEMES = {
-    'Greybird': ('Gooseberry', '#398ee7', '#1a74d3'),
-    'Greybird-dark': ('Gooseberry-Dark', '#145ba6', '#0f4278'),
+    'Gooseberry': ('Greybird', '#398ee7', '#1a74d3', 'adw-gtk3'),
+    'Gooseberry-Dark': ('Greybird-dark', '#145ba6', '#0f4278', 'adw-gtk3-dark'),
 }
-PARTS = ('gtk-2.0', 'gtk-3.0', 'gtk-4.0', 'openbox-3')
+GREYBIRD_PARTS = ('gtk-2.0', 'openbox-3')
+ADW_PARTS = ('gtk-3.0', 'gtk-4.0')
 TEXT = ('.css', '.rc', 'gtkrc', 'themerc', '.svg')
 
 
@@ -132,40 +141,41 @@ class Recolor:
 # dark text in the light theme (also mixed mode: light windows, dark top
 # bar), dark grey with white text in the dark theme. Openbox frames and
 # GTK headerbars (client-side decorations) look the same.
-# The window background of the light theme (Greybird's #cecece), and
-# the title bars with it: one surface, as GNOME's headerbars (#dedad8,
-# the warm grey of GNOME's terminal)
-WINDOW_BG_LIGHT = ('#cecece', '#dedad8')
-# Greybird's blue-grey sidebars come out of the recolouring green-grey:
-# a neutral warm grey instead, a step lighter than the window
-SIDEBAR_LIGHT = ('#c9d4ca', '#e8e5e3')
+# Greybird's window greys (GTK 2, Openbox menus) -> GNOME's: the window
+# background and the sidebars of libadwaita
+GREYS = {
+    'Gooseberry': {'#cecece': '#fafafb', '#c9d4ca': '#ebebed'},
+    'Gooseberry-Dark': {'#3b3e3f': '#222226'},
+}
+# GNOME's headerbars (libadwaita, adw-gtk3): #ebebed with #2f2f30 text,
+# the window colour when the window is not focused
 TB_LIGHT = {
-    'top': '#dedad8', 'bottom': '#dedad8',          # active
-    'itop': '#dedad8', 'ibottom': '#dedad8',        # inactive: the grey text tells
-    'sep': '#dedad8',
-    'border': '#c8c4c0', 'text': '#2e3436', 'itext': '#929595',
-    'sub': '#5e6366',
-    'btn': '#2e3436', 'btn_hover': '#000000', 'btn_pressed': '#555753',
-    'ibtn': '#a6a8a8',
-    'close': '#2e3436', 'close_hover': '#000000', 'close_pressed': '#555753',
+    'top': '#ebebed', 'bottom': '#ebebed',          # active
+    'itop': '#fafafb', 'ibottom': '#fafafb',        # inactive
+    'sep': '#ebebed',
+    'border': '#cfcfd2', 'text': '#2f2f30', 'itext': '#949496',
+    'sub': '#5e5e62',
+    'btn': '#2f2f30', 'btn_hover': '#000000', 'btn_pressed': '#555557',
+    'ibtn': '#a8a8ab',
+    'close': '#2f2f30', 'close_hover': '#000000', 'close_pressed': '#555557',
     # Mint-Y style hover: the symbol cut out of a filled circle
-    'circle': '#8f8b88', 'circle_pressed': '#6f6b68',
+    'circle': '#8e8e92', 'circle_pressed': '#6e6e72',
     'close_circle': '#e01b24', 'close_circle_pressed': '#a51d2d',
     'hover_bg': 'rgba(0, 0, 0, 0.08)', 'active_bg': 'rgba(0, 0, 0, 0.16)',
     'entry_bg': 'rgba(0, 0, 0, 0.06)', 'entry_fg': '#2e3436',
     'sb': 'rgba(0, 0, 0, 0.30)', 'sb_hover': 'rgba(0, 0, 0, 0.50)',
     'disabled': '#a6a8a8',
 }
-TB_DARK = {                                          # Greybird-dark's window grey
-    'top': '#3b3e3f', 'bottom': '#3b3e3f',
-    'itop': '#3b3e3f', 'ibottom': '#3b3e3f',
-    'sep': '#3b3e3f',
-    'border': '#1b1b1b', 'text': '#ffffff', 'itext': '#919191',
-    'sub': '#c0bfbc',
-    'btn': '#ffffff', 'btn_hover': '#ffffff', 'btn_pressed': '#c0bfbc',
-    'ibtn': '#7a7a7a',
-    'close': '#ffffff', 'close_hover': '#ffffff', 'close_pressed': '#c0bfbc',
-    'circle': '#a3a6a7', 'circle_pressed': '#c0c3c4',
+TB_DARK = {                                          # GNOME's dark headerbar
+    'top': '#2e2e32', 'bottom': '#2e2e32',
+    'itop': '#222226', 'ibottom': '#222226',
+    'sep': '#2e2e32',
+    'border': '#0e0e10', 'text': '#ffffff', 'itext': '#909093',
+    'sub': '#c0c0c4',
+    'btn': '#ffffff', 'btn_hover': '#ffffff', 'btn_pressed': '#c0c0c4',
+    'ibtn': '#7a7a7e',
+    'close': '#ffffff', 'close_hover': '#ffffff', 'close_pressed': '#c0c0c4',
+    'circle': '#a0a0a4', 'circle_pressed': '#c0c0c4',
     'close_circle': '#e01b24', 'close_circle_pressed': '#a51d2d',
     'hover_bg': 'rgba(255, 255, 255, 0.10)', 'active_bg': 'rgba(255, 255, 255, 0.18)',
     'entry_bg': 'rgba(255, 255, 255, 0.08)', 'entry_fg': '#ffffff',
@@ -489,7 +499,12 @@ headerbar button.titlebutton image {{ -gtk-icon-size: 12px; }}
 
 
 def gtk_titlebar(dst, t):
+    # adw-gtk3 draws GNOME's headerbars, buttons, panes, scrollbars and
+    # sidebars already: only the round title buttons are ours (the same
+    # as the Openbox frames)
     css = gtk_titlebar_css(t)
+    css = '\n/* ---------- Title buttons (theme-src/make-themes.py) ---------- */\n' + \
+        css[css.index('headerbar button.titlebutton, .titlebar button.titlebutton {'):]
     for part in ('gtk-3.0', 'gtk-4.0'):
         for f in ('gtk.css', 'gtk-dark.css'):
             p = os.path.join(dst, part, f)
@@ -501,32 +516,26 @@ def gtk_titlebar(dst, t):
                     fh.write(c)
 
 
-# Menus with rounded corners, as GNOME's: the menu window is a GTK
-# client-side popup (the session lists _GTK_FRAME_EXTENTS), so GTK draws
-# the corners, the border and the shadow itself, picom leaves it alone.
-MENU_CSS = """
-/* Gooseberry: rounded menus */
-.csd.popup decoration { border-radius: 8px; }
-.csd menu, .csd .menu, .csd .context-menu { border-radius: 8px; padding: 4px 0; }
-.csd menu menuitem, .csd .menu menuitem, .csd .context-menu menuitem { border-radius: 5px; margin: 0 4px; }
-"""
+def adw_accent(path):
+    """adw-gtk3's blue accent -> the Gooseberry green, as a plain value
+    that cocon-ctrl can swap for the user's accent"""
+    with open(path, encoding='utf-8') as fh:
+        s = fh.read()
+    s = s.replace('@define-color accent_bg_color @blue_3;',
+                  '@define-color accent_bg_color %s;' % ACCENT)
+    s = s.replace('--accent-bg-color: var(--accent-blue);',
+                  '--accent-bg-color: %s;' % ACCENT)
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(s)
 
 
-def gtk_menu(dst):
-    for f in ('gtk.css', 'gtk-dark.css'):
-        p = os.path.join(dst, 'gtk-3.0', f)
-        if os.path.isfile(p) and not os.path.islink(p):
-            with open(p, 'a', encoding='utf-8') as fh:
-                fh.write(MENU_CSS)
-
-
-def build(src_root, src, name, main, shade):
+def build(greybird_root, adw_root, name, src, main, shade, adw):
     rc = Recolor(main, shade)
     dst = os.path.join(OUT, name)
     shutil.rmtree(dst, ignore_errors=True)
     os.makedirs(dst)
-    for part in PARTS:
-        p = os.path.join(src_root, src, part)
+    for part in GREYBIRD_PARTS:
+        p = os.path.join(greybird_root, src, part)
         if os.path.isdir(p):
             shutil.copytree(p, os.path.join(dst, part), symlinks=True)
     for d, _, files in os.walk(dst):
@@ -538,13 +547,18 @@ def build(src_root, src, name, main, shade):
                 with open(path, encoding='utf-8') as fh:
                     s = fh.read()
                 s = rc.text(s)
-                if name == 'Gooseberry':
-                    s = s.replace(WINDOW_BG_LIGHT[0], WINDOW_BG_LIGHT[1])
-                    s = s.replace(SIDEBAR_LIGHT[0], SIDEBAR_LIGHT[1])
+                for old, new in GREYS[name].items():
+                    s = s.replace(old, new)
                 with open(path, 'w', encoding='utf-8') as fh:
                     fh.write(s)
             elif f.endswith('.png'):
                 rc.png(path)
+    for part in ADW_PARTS:
+        shutil.copytree(os.path.join(adw_root, adw, part), os.path.join(dst, part), symlinks=True)
+        for d, _, files in os.walk(os.path.join(dst, part)):
+            for f in files:
+                if f.endswith('.css'):
+                    adw_accent(os.path.join(d, f))
     # Openbox menus: the selected item in the plain accent (Greybird has a
     # gradient of two blues), so cocon-ctrl recolours it with the accent
     tr = os.path.join(dst, 'openbox-3', 'themerc')
@@ -561,20 +575,20 @@ def build(src_root, src, name, main, shade):
     t = TB_BY_THEME[name]
     openbox_titlebar(dst, t)
     gtk_titlebar(dst, t)
-    gtk_menu(dst)
     with open(os.path.join(dst, 'index.theme'), 'w') as fh:
         fh.write('[Desktop Entry]\nType=X-GNOME-Metatheme\nName=%s\n'
-                 'Comment=Gooseberry OS theme: Greybird with the Gooseberry green\n'
+                 'Comment=Gooseberry OS theme: GNOME\'s look (adw-gtk3) with the Gooseberry green\n'
                  'Encoding=UTF-8\n\n[X-GNOME-Metatheme]\nGtkTheme=%s\n'
                  'IconTheme=Adwaita\nCursorTheme=Adwaita\n'
                  'ButtonLayout=appmenu:close\n' % (name, name))
-    print(name, 'from', src, '(%d blues recoloured)' % len(rc.cache))
+    print(name, 'from', adw, 'and', src, '(%d blues recoloured)' % len(rc.cache))
 
 
 def main():
-    root = sys.argv[1] if len(sys.argv) > 1 else '/usr/share/themes'
-    for src, (name, main_c, shade) in THEMES.items():
-        build(root, src, name, main_c, shade)
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    for name, (src, main_c, shade, adw) in THEMES.items():
+        build(sys.argv[1], sys.argv[2], name, src, main_c, shade, adw)
 
 
 if __name__ == '__main__':

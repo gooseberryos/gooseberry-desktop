@@ -1,3 +1,55 @@
+gooseberry-desktop (0.6.0) unstable; urgency=medium
+
+  * New package gooseberry-base: the system is named Gooseberry OS in
+    /usr/lib/os-release (ID=gooseberry, ID_LIKE=debian, codename trixie
+    kept), /etc/issue and /etc/issue.net; Debian's copies diverted.
+    GRUB_DISTRIBUTOR still comes from Debian's os-release, so the EFI
+    directory of Debian's signed GRUB does not change.
+  * gooseberry-settings: fastfetch draws the Gooseberry logo
+    (/etc/xdg/gooseberry/fastfetch); gooseberry-desktop recommends
+    fastfetch.
+  * gooseberry-welcome: new page "What will you use it for?" with four
+    profiles (Developer, Office and study, Creator, Gamer). The features
+    of the chosen profiles are marked on the features page, grouped by
+    profile, and installed together after one password.
+  * gooseberry-welcome: new features Git, Build tools, Visual Studio Code
+    (Microsoft's apt repository, key shipped), Containers (Podman),
+    Graphics, Video editing, Audio editing, Photo workflow, Steam
+    (contrib, i386) and Gaming tools.
+  * features helper: several features in one run; apt-source, components,
+    multiarch and debconf keys in features.conf.
+  * gooseberry-boot: the splash uses the script plugin; the logo breathes
+    (opacity 100 % to 35 % and back, 2.6 s sine), the progress bar eases;
+    disk password and questions below the logo, which then stays still.
+  * New package gooseberry-archive-keyring: the Gooseberry apt source and
+    signing key, so the repository can change through an update. The
+    source is written by the postinst (not a conffile: the home page steps
+    and older images create the same file); one that points elsewhere is
+    kept. gooseberry-desktop depends on it.
+  * gooseberry-settings: APT::Periodic::Update-Package-Lists "1", so
+    apt-daily.timer refreshes the package lists and the update
+    notification sees new packages (Debian leaves it off; the lists were
+    never refreshed).
+  * gooseberry-desktop: depends on cocon r259 (upstream snapshot of
+    2026-12-15).
+  * gooseberry-theme: GTK 3 and GTK 4 from adw-gtk3 6.5 (GNOME's
+    libadwaita look and greys: window #fafafb, views white, headerbars
+    and sidebars #ebebed; dark #222226, #1d1d20, #2e2e32) with the
+    Gooseberry green accent, so GTK 3 apps match the GTK 4 ones next to
+    them. Openbox title bars in GNOME's headerbar colours; GTK 2 and
+    Openbox keep Greybird's shapes with GNOME's greys.
+  * gooseberry-welcome: the mode previews draw GNOME's window and
+    headerbar greys.
+  * gooseberry-settings: the polkit password prompt is cocon's new
+    cocon-polkit (the cocon-su card look) instead of lxpolkit's plain
+    dialog; lxpolkit's autostart entry is hidden for systems that still
+    have it. Depends on cocon r259 for it.
+  * gooseberry-settings: the app grid says "Terminal" (Xfce Terminal's
+    entry, renamed) and no longer lists Advanced Network Configuration
+    (Network Settings… in the quick settings opens it).
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Wed, 16 Dec 2026 10:00:00 +0530
+
 gooseberry-desktop (0.5.5) unstable; urgency=medium
 
   * gooseberry-settings: the laptop keys work: brightness up and down

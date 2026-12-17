@@ -1,7 +1,19 @@
 #!/usr/bin/make -f
+include /usr/share/dpkg/pkg-info.mk
 
 %:
 	dh $@
+
+# gooseberry-base: the system's name and version, from debian/changelog
+GEN := debian/generated
+execute_before_dh_install:
+	mkdir -p $(GEN)
+	for f in os-release issue issue.net; do \
+		sed 's/@VERSION@/$(DEB_VERSION)/g' base/usr/lib/gooseberry/$$f.in > $(GEN)/$$f; \
+	done
+
+execute_after_dh_clean:
+	rm -rf $(GEN)
 
 override_dh_installsystemduser:
 	dh_installsystemduser --name=gooseberry-update-check

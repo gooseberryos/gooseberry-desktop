@@ -1,0 +1,181 @@
+# Gooseberry OS boot splash (Plymouth script plugin).
+#
+# The logo on black, a little above the centre, "breathing": its opacity
+# eases from 100 % down to 35 % and back on a 2.6 s sine, starting at full
+# opacity so the hand-over from the firmware and GRUB shows no jump. A thin
+# progress bar below it while the system starts (not at shutdown). The
+# logo stays at full opacity while a disk password or a question is asked.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+REFRESH_HZ = 50;            # Plymouth calls refresh() about 50 times a second
+PERIOD = 2.6;               # seconds for one fade down and back up
+LOW = 0.35;                 # lowest opacity
+BAR_W = 160;
+BAR_H = 4;
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+X0 = Window.GetX();
+Y0 = Window.GetY();
+
+logo.image = Image("watermark.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetPosition(X0 + Math.Int((W - logo.image.GetWidth()) / 2),
+                        Y0 + Math.Int(H * 0.45 - logo.image.GetHeight() / 2), 10);
+
+global.ticks = 0;
+global.breathing = 1;
+global.opacity = 1;
+
+# ---------- progress bar (boot only) ----------
+bar.show = (Plymouth.GetMode() == "boot" || Plymouth.GetMode() == "updates" ||
+            Plymouth.GetMode() == "system-upgrade" || Plymouth.GetMode() == "firmware-upgrade");
+bar.x = X0 + Math.Int((W - BAR_W) / 2);
+bar.y = Y0 + Math.Int(H * 0.56);
+bar.bg = Sprite(Image("progress-bg.png").Scale(BAR_W, BAR_H));
+bar.bg.SetPosition(bar.x, bar.y, 10);
+bar.fg_image = Image("progress-fg.png");
+bar.fg = Sprite();
+bar.fg.SetPosition(bar.x, bar.y, 11);
+global.bar_target = 0;
+global.bar_shown = 0;
+global.bar_px = -1;
+if (!bar.show) {
+  bar.bg.SetOpacity(0);
+}
+
+fun progress_callback(duration, progress) {
+  if (progress > global.bar_target)
+    global.bar_target = progress;
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+fun draw_bar() {
+  if (!bar.show)
+    return;
+  # ease towards the reported progress: no jumps
+  global.bar_shown = global.bar_shown + (global.bar_target - global.bar_shown) * 0.08;
+  px = Math.Int(BAR_W * global.bar_shown);
+  if (px < 1)
+    px = 1;
+  if (px != global.bar_px) {
+    bar.fg.SetImage(bar.fg_image.Scale(px, BAR_H));
+    global.bar_px = px;
+  }
+}
+
+# ---------- breathing logo ----------
+fun refresh_callback() {
+  global.ticks++;
+  if (global.breathing) {
+    phase = global.ticks / (REFRESH_HZ * PERIOD) * 2 * Math.Pi;
+    target = (1 + LOW) / 2 + (1 - LOW) / 2 * Math.Cos(phase);
+  } else {
+    target = 1;
+  }
+  # follow the target smoothly, also when breathing stops or starts
+  global.opacity = global.opacity + (target - global.opacity) * 0.25;
+  logo.sprite.SetOpacity(global.opacity);
+  draw_bar();
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# ---------- password and questions (disk encryption) ----------
+prompt.y = Y0 + Math.Int(H * 0.66);
+entry.image = Image("entry.png");
+entry.sprite = Sprite();
+entry.x = X0 + Math.Int((W - entry.image.GetWidth()) / 2);
+entry.y = prompt.y + 28;
+lock.image = Image("lock.png");
+lock.sprite = Sprite();
+bullet.image = Image("bullet.png");
+prompt.sprite = Sprite();
+answer.sprite = Sprite();
+
+fun hide_dialog() {
+  entry.sprite.SetOpacity(0);
+  lock.sprite.SetOpacity(0);
+  prompt.sprite.SetOpacity(0);
+  answer.sprite.SetOpacity(0);
+  for (i = 0; global.bullets[i]; i++)
+    global.bullets[i].SetOpacity(0);
+}
+
+fun show_dialog(text) {
+  global.breathing = 0;
+  if (bar.show) {
+    bar.bg.SetOpacity(0);
+    bar.fg.SetOpacity(0);
+  }
+  img = Image.Text(text, 0.84, 0.86, 0.88, 1, "Cantarell 11");
+  prompt.sprite.SetImage(img);
+  prompt.sprite.SetPosition(X0 + Math.Int((W - img.GetWidth()) / 2), prompt.y, 20);
+  prompt.sprite.SetOpacity(1);
+  entry.sprite.SetImage(entry.image);
+  entry.sprite.SetPosition(entry.x, entry.y, 20);
+  entry.sprite.SetOpacity(1);
+  lock.sprite.SetImage(lock.image);
+  lock.sprite.SetPosition(entry.x - lock.image.GetWidth() - 10,
+                          entry.y + Math.Int((entry.image.GetHeight() - lock.image.GetHeight()) / 2), 20);
+  lock.sprite.SetOpacity(1);
+}
+
+fun display_password_callback(text, count) {
+  if (text == "")
+    text = "Password";
+  show_dialog(text);
+  answer.sprite.SetOpacity(0);
+  step = bullet.image.GetWidth() + 4;
+  maxb = Math.Int((entry.image.GetWidth() - 24) / step);
+  for (i = 0; global.bullets[i] || i < count; i++) {
+    if (!global.bullets[i])
+      global.bullets[i] = Sprite(bullet.image);
+    global.bullets[i].SetPosition(entry.x + 12 + i * step,
+                           entry.y + Math.Int((entry.image.GetHeight() - bullet.image.GetHeight()) / 2), 21);
+    if (i < count && i < maxb)
+      global.bullets[i].SetOpacity(1);
+    else
+      global.bullets[i].SetOpacity(0);
+  }
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_question_callback(text, value) {
+  show_dialog(text);
+  for (i = 0; global.bullets[i]; i++)
+    global.bullets[i].SetOpacity(0);
+  img = Image.Text(value, 0.84, 0.86, 0.88, 1, "Cantarell 11");
+  answer.sprite.SetImage(img);
+  answer.sprite.SetPosition(entry.x + 12,
+                            entry.y + Math.Int((entry.image.GetHeight() - img.GetHeight()) / 2), 21);
+  answer.sprite.SetOpacity(1);
+}
+Plymouth.SetDisplayQuestionFunction(display_question_callback);
+
+fun display_normal_callback() {
+  hide_dialog();
+  global.breathing = 1;
+  if (bar.show) {
+    bar.bg.SetOpacity(1);
+    bar.fg.SetOpacity(1);
+  }
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+# ---------- messages (for example "Checking disks") ----------
+message.sprite = Sprite();
+message.sprite.SetPosition(0, 0, 20);
+fun message_callback(text) {
+  img = Image.Text(text, 0.6, 0.64, 0.68, 1, "Cantarell 11");
+  message.sprite.SetImage(img);
+  message.sprite.SetPosition(X0 + Math.Int((W - img.GetWidth()) / 2), Y0 + Math.Int(H * 0.75), 20);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+fun quit_callback() {
+  global.breathing = 0;
+  logo.sprite.SetOpacity(1);
+}
+Plymouth.SetQuitFunction(quit_callback);

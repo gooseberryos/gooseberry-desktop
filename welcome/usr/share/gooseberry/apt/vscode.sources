@@ -1,0 +1,9 @@
+# Visual Studio Code, from Microsoft's apt repository. Added by
+# Gooseberry OS Optional Features (Developer) and removed with the feature.
+# Key: Microsoft (Release signing), BC52 8686 B50D 79E3 39D3  721C EB3E 94AD BE12 29CF
+Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/gooseberry-microsoft.gpg

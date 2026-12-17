@@ -11,7 +11,9 @@ Rules-Requires-Root: no
 
 Package: gooseberry-desktop
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-24),
+Depends: cocon (>= 0~hg20261215.r259-1),
+         gooseberry-base (= ${source:Version}),
+         gooseberry-archive-keyring,
          gooseberry-settings (= ${source:Version}),
          gooseberry-theme (= ${source:Version}),
          pipewire-pulse,
@@ -21,15 +23,31 @@ Depends: cocon (>= 0~hg20261205.r232-24),
          ${misc:Depends}
 Recommends: gooseberry-boot (= ${source:Version}),
             gooseberry-welcome (= ${source:Version}),
+            fastfetch,
             libgl1-mesa-dri
 Description: Gooseberry OS desktop
  Gooseberry OS is a light, modern desktop on a Debian base. This
  metapackage installs the Cocon desktop with the Gooseberry settings
  and theme.
 
+Package: gooseberry-base
+Architecture: all
+Depends: base-files, ${misc:Depends}
+Recommends: gooseberry-theme (= ${source:Version})
+Description: Gooseberry OS system identity
+ Names the system Gooseberry OS: /usr/lib/os-release (read through
+ /etc/os-release by hostnamectl, fastfetch, the installer and many other
+ programs), /etc/issue and /etc/issue.net. Debian's copies are set aside
+ with dpkg-divert and come back when this package is removed.
+ .
+ The os-release keeps ID_LIKE=debian and VERSION_CODENAME=trixie, so
+ programs and install scripts that look for a Debian system still find
+ one; /etc/debian_version is not changed. GRUB keeps its name, and with it
+ the EFI directory that Debian's signed boot loader needs.
+
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261205.r232-24),
+Depends: cocon (>= 0~hg20261215.r259-1),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,
@@ -106,10 +124,25 @@ Depends: python3,
 Recommends: cocon (>= 0~hg20261205.r232-24)
 Description: Gooseberry OS welcome tour and optional features
  A short tour shown once at the first login: light, mixed or dark mode,
- the accent colour, the optional features and the gestures and keys
- worth knowing. "Optional Features" in the app grid opens the features
+ the accent colour, what the computer is for (Developer, Office and
+ study, Creator, Gamer: their apps are marked and installed together),
+ the optional features and the gestures and keys worth knowing. "Optional Features" in the app grid opens the features
  page later: printing, Bluetooth, scanner, office, multimedia codecs,
  Flatpak, firewall, low-memory guard, snapshots, spell checking, fonts,
- input methods and the screen reader, installed and removed on demand
+ input methods, the screen reader, Git, build tools, Visual Studio Code
+ (from Microsoft's apt repository), containers, graphics, video, audio and
+ photo apps, Steam and gaming tools, installed and removed on demand
  (pkexec and a polkit action limited to the packages of
  /usr/share/gooseberry/features.conf).
+
+Package: gooseberry-archive-keyring
+Architecture: all
+Depends: ${misc:Depends}
+Description: Gooseberry OS apt repository and signing key
+ Adds the Gooseberry OS package repository
+ (https://gooseberryos.github.io/apt) to apt, with the key its packages are
+ signed with (fingerprint 1199 C23A D5B7 8F80 5390 7EA0 91F5 0419 C0C5 8D3F).
+ New Gooseberry packages then come with the system updates.
+ .
+ A source file that points at another repository is left alone; the
+ source is taken away when the package is removed.

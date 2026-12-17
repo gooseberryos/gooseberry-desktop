@@ -6,9 +6,11 @@
   gooseberry-welcome --features    straight to the optional features
 
 Pages: welcome, look (light, mixed or dark mode and the accent colour,
-applied at once through cocon-ctrl), optional features (installed and
-removed by /usr/libexec/gooseberry/features through pkexec), and the
-gestures and keys worth knowing. Nothing stays in memory afterwards.
+applied at once through cocon-ctrl), what the computer is for (profiles:
+Developer, Office and study, Creator, Gamer), optional features (installed
+and removed by /usr/libexec/gooseberry/features through pkexec; the
+features of the chosen profiles are marked and installed together), and
+the gestures and keys worth knowing. Nothing stays in memory afterwards.
 """
 import configparser
 import math
@@ -27,6 +29,7 @@ FEATURES_CONF = "/usr/share/gooseberry/features.conf"
 HELPER = "/usr/libexec/gooseberry/features"
 CONFIG_DIR = os.path.join(GLib.get_user_config_dir(), "gooseberry")
 SEEN = os.path.join(CONFIG_DIR, "welcome-done")
+PROFILES_SAVED = os.path.join(CONFIG_DIR, "profiles")
 WALL_DARK = "/usr/share/backgrounds/gooseberry/gooseberry-dark.jpg"
 WALL_LIGHT = "/usr/share/backgrounds/gooseberry/gooseberry-light.jpg"
 
@@ -56,6 +59,11 @@ CSS = b"""
 .gb-list row { padding: 8px 12px; }
 .gb-list row:not(:last-child) { border-bottom: 1px solid alpha(currentColor, 0.08); }
 .gb-tag { font-size: 11px; font-weight: 700; color: @theme_selected_bg_color; }
+.gb-profile { border-radius: 12px; padding: 14px 16px; border: 2px solid alpha(currentColor, 0.12); }
+.gb-profile:checked { border-color: @theme_selected_bg_color;
+                      background-color: alpha(@theme_selected_bg_color, 0.10); }
+.gb-profile:checked image { color: @theme_selected_bg_color; }
+.gb-section { font-size: 12px; font-weight: 700; opacity: 0.6; padding: 10px 12px 4px 12px; }
 .gb-key { font-family: monospace; font-weight: 700; padding: 2px 8px; border-radius: 6px;
           background-color: alpha(currentColor, 0.10); }
 """
@@ -142,7 +150,9 @@ class ModePreview(Gtk.DrawingArea):
             cr.set_source_rgb(*(hex_rgb("#f7f9f6") if self.mode == "light" else hex_rgb("#0f1316")))
         cr.paint()
         bars_dark = self.mode != "light"
-        bar = (0.13, 0.13, 0.14) if bars_dark else (0.96, 0.96, 0.95)
+        # GNOME's greys (libadwaita): window #fafafb / #222226, headerbar
+        # #ebebed / #2e2e32; the bars as the panel draws them
+        bar = hex_rgb("#1d1d20") if bars_dark else hex_rgb("#fafafb")
         ink = (0.92, 0.92, 0.92) if bars_dark else (0.2, 0.2, 0.2)
         # top bar with a centred clock
         cr.set_source_rgba(*bar, 0.92)
@@ -165,10 +175,10 @@ class ModePreview(Gtk.DrawingArea):
         cr.set_source_rgba(0, 0, 0, 0.25)
         rounded(cr, x + 1, y + 2, ww, wh, 5)
         cr.fill()
-        cr.set_source_rgb(*((0.19, 0.19, 0.2) if win_dark else (0.98, 0.98, 0.97)))
+        cr.set_source_rgb(*hex_rgb("#222226" if win_dark else "#fafafb"))
         rounded(cr, x, y, ww, wh, 5)
         cr.fill()
-        cr.set_source_rgb(0.24, 0.23, 0.22)          # the title bar
+        cr.set_source_rgb(*hex_rgb("#2e2e32" if win_dark else "#ebebed"))  # the title bar
         cr.rectangle(x, y + 4, ww, 8)
         cr.fill()
         rounded(cr, x, y, ww, 12, 5)
@@ -225,14 +235,41 @@ class Feature:
         return bool(os.listdir(self.detect))
 
 
-def load_features():
+class Profile:
+    def __init__(self, pid, sec):
+        self.id = pid
+        self.name = sec.get("name", pid)
+        self.description = sec.get("description", "")
+        self.icon = sec.get("icon", "application-x-addon-symbolic")
+        self.features = [f.strip() for f in sec.get("features", "").split(";") if f.strip()]
+
+
+def read_conf():
     cp = configparser.ConfigParser(interpolation=None)
     cp.read(FEATURES_CONF)
-    return [Feature(s, cp[s]) for s in cp.sections()]
+    return cp
+
+
+def load_features(cp=None):
+    cp = cp or read_conf()
+    return [Feature(s, cp[s]) for s in cp.sections() if not s.startswith("profile:")]
+
+
+def load_profiles(cp=None):
+    cp = cp or read_conf()
+    return [Profile(s.split(":", 1)[1], cp[s]) for s in cp.sections() if s.startswith("profile:")]
+
+
+def saved_profiles():
+    try:
+        with open(PROFILES_SAVED) as f:
+            return {l.strip() for l in f if l.strip()}
+    except OSError:
+        return set()
 
 
 class Welcome(Gtk.ApplicationWindow):
-    PAGES = ["hello", "look", "features", "tips"]
+    PAGES = ["hello", "look", "profiles", "features", "tips"]
 
     def __init__(self, app, start):
         super().__init__(application=app, title="Welcome to Gooseberry OS")
@@ -240,6 +277,10 @@ class Welcome(Gtk.ApplicationWindow):
         self.set_position(Gtk.WindowPosition.CENTER)
         self.set_icon_name("gooseberry")
         self.busy = False
+        conf = read_conf()
+        self.features = load_features(conf)
+        self.profiles = load_profiles(conf)
+        self.picked = saved_profiles()
         self.connect("destroy", self.mark_seen)
         self.connect("key-press-event", self.on_key)
 
@@ -251,6 +292,7 @@ class Welcome(Gtk.ApplicationWindow):
                                transition_duration=220)
         self.stack.add_named(self.page_hello(), "hello")
         self.stack.add_named(self.page_look(), "look")
+        self.stack.add_named(self.page_profiles(), "profiles")
         self.stack.add_named(self.page_features(), "features")
         self.stack.add_named(self.page_tips(), "tips")
 
@@ -276,6 +318,7 @@ class Welcome(Gtk.ApplicationWindow):
         box.pack_end(Gtk.Separator(), False, False, 0)
         self.add(box)
         self.show_all()
+        self.sync_picks()
         self.stack.set_visible_child_name(start)
         self.sync_nav()
 
@@ -410,41 +453,109 @@ class Welcome(Gtk.ApplicationWindow):
         run_quiet(["cocon-ctrl", "--accent", "default" if col == ACCENTS[0][1] else col])
         self.sync_look()
 
+    def page_profiles(self):
+        b = self.page()
+        b.pack_start(label("What will you use it for?", "gb-heading"), False, False, 0)
+        b.pack_start(label("Pick any that fit. The apps for them are marked on the next "
+                           "page, ready to install together. You can skip this.",
+                           "gb-dim", wrap=True), False, False, 0)
+        g = Gtk.Grid(column_spacing=14, row_spacing=14, column_homogeneous=True,
+                     row_homogeneous=True, margin_top=18)
+        self.profile_btns = {}
+        for i, pr in enumerate(self.profiles):
+            btn = Gtk.ToggleButton(relief=Gtk.ReliefStyle.NONE)
+            btn.get_style_context().add_class("gb-profile")
+            h = Gtk.Box(spacing=14)
+            img = Gtk.Image.new_from_icon_name(pr.icon, Gtk.IconSize.DIALOG)
+            img.set_pixel_size(36)
+            h.pack_start(img, False, False, 0)
+            v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, valign=Gtk.Align.CENTER)
+            v.pack_start(label("<b>%s</b>" % GLib.markup_escape_text(pr.name), xalign=0,
+                               markup=True), False, False, 0)
+            d = label(pr.description, "gb-dim", xalign=0)
+            d.set_line_wrap(True)
+            d.set_max_width_chars(30)
+            v.pack_start(d, False, False, 0)
+            h.pack_start(v, True, True, 0)
+            btn.add(h)
+            btn.set_active(pr.id in self.picked)
+            btn.connect("toggled", self.on_profile, pr)
+            self.profile_btns[pr.id] = btn
+            g.attach(btn, i % 2, i // 2, 1, 1)
+        b.pack_start(g, False, False, 0)
+        return b
+
+    def on_profile(self, btn, pr):
+        (self.picked.add if btn.get_active() else self.picked.discard)(pr.id)
+        os.makedirs(CONFIG_DIR, exist_ok=True)
+        with open(PROFILES_SAVED, "w") as f:
+            f.write("".join(p.id + "\n" for p in self.profiles if p.id in self.picked))
+        self.sync_picks()
+
+    def picked_features(self):
+        """Ids of the features of the chosen profiles, in profile order."""
+        out = []
+        for pr in self.profiles:
+            if pr.id in self.picked:
+                out += [f for f in pr.features if f not in out]
+        return out
+
+    def sync_picks(self):
+        """Mark the features of the chosen profiles; offer to install the
+        ones still missing in one go."""
+        want = self.picked_features()
+        missing = [f for f in self.features if f.id in want and not f.installed()]
+        for f in self.features:
+            self.pick_tags[f.id].set_visible(f.id in want and not f.installed())
+        if missing and not self.busy:
+            names = ", ".join(f.name for f in missing)
+            self.picks_text.set_text("For you: %s." % names)
+            self.picks_btn.set_label("Install %d" % len(missing) if len(missing) > 1
+                                     else "Install")
+            self.picks_bar.show()
+        else:
+            self.picks_bar.hide()
+
     def page_features(self):
         b = self.page()
         b.pack_start(label("Add what you need", "gb-heading"), False, False, 0)
         b.pack_start(label("Gooseberry starts small. Turn on the features you want: they "
                            "are downloaded and installed for you. Your password is asked "
                            "once.", "gb-dim", wrap=True), False, False, 0)
+        # the picks of the profiles page, installed together
+        self.picks_bar = Gtk.Box(spacing=12, margin_top=4, no_show_all=True)
+        self.picks_text = label("", xalign=0)
+        self.picks_text.set_line_wrap(True)
+        self.picks_bar.pack_start(self.picks_text, True, True, 0)
+        self.picks_btn = Gtk.Button(label="Install", valign=Gtk.Align.CENTER)
+        self.picks_btn.get_style_context().add_class("suggested-action")
+        self.picks_btn.connect("clicked", self.on_install_picks)
+        self.picks_bar.pack_end(self.picks_btn, False, False, 0)
+        self.picks_text.show()
+        self.picks_btn.show()
+        b.pack_start(self.picks_bar, False, False, 0)
+
         lb = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         lb.get_style_context().add_class("gb-list")
         self.switches = {}
-        self.features = load_features()
-        for f in self.features:
-            row = Gtk.ListBoxRow(activatable=False)
-            h = Gtk.Box(spacing=14)
-            img = Gtk.Image.new_from_icon_name(f.icon, Gtk.IconSize.DND)
-            h.pack_start(img, False, False, 0)
-            v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, valign=Gtk.Align.CENTER)
-            t = Gtk.Box(spacing=8)
-            t.pack_start(label("<b>%s</b>" % GLib.markup_escape_text(f.name), xalign=0,
-                               markup=True), False, False, 0)
-            if f.suggested():
-                t.pack_start(label("FOUND ON THIS COMPUTER", "gb-tag"), False, False, 0)
-            v.pack_start(t, False, False, 0)
-            d = label(f.description, "gb-dim", xalign=0)
-            d.set_line_wrap(True)
-            d.set_max_width_chars(58)
-            v.pack_start(d, False, False, 0)
-            h.pack_start(v, True, True, 0)
-            sw = Gtk.Switch(valign=Gtk.Align.CENTER)
-            sw.set_active(f.installed())
-            sw.feature = f
-            sw.handler = sw.connect("notify::active", self.on_feature)
-            h.pack_end(sw, False, False, 0)
-            row.add(h)
-            lb.add(row)
-            self.switches[f.id] = sw
+        self.pick_tags = {}
+        byid = {f.id: f for f in self.features}
+        # one section per profile, then the rest; each feature once
+        sections, shown = [], set()
+        for pr in self.profiles:
+            ids = [i for i in pr.features if i in byid and i not in shown]
+            shown.update(ids)
+            if ids:
+                sections.append((pr.name, ids))
+        rest = [f.id for f in self.features if f.id not in shown]
+        if rest:
+            sections.append(("More features", rest))
+        for title, ids in sections:
+            head = Gtk.ListBoxRow(activatable=False, selectable=False)
+            head.add(label(title.upper(), "gb-section", xalign=0))
+            lb.add(head)
+            for fid in ids:
+                lb.add(self.feature_row(byid[fid]))
         sc = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         sc.add(lb)
         b.pack_start(sc, True, True, 8)
@@ -462,6 +573,36 @@ class Welcome(Gtk.ApplicationWindow):
         b.pack_start(self.status, False, False, 0)
         return b
 
+    def feature_row(self, f):
+        row = Gtk.ListBoxRow(activatable=False)
+        h = Gtk.Box(spacing=14)
+        img = Gtk.Image.new_from_icon_name(f.icon, Gtk.IconSize.DND)
+        h.pack_start(img, False, False, 0)
+        v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, valign=Gtk.Align.CENTER)
+        t = Gtk.Box(spacing=8)
+        t.pack_start(label("<b>%s</b>" % GLib.markup_escape_text(f.name), xalign=0,
+                           markup=True), False, False, 0)
+        if f.suggested():
+            t.pack_start(label("FOUND ON THIS COMPUTER", "gb-tag"), False, False, 0)
+        tag = label("PICKED FOR YOU", "gb-tag")
+        tag.set_no_show_all(True)
+        t.pack_start(tag, False, False, 0)
+        self.pick_tags[f.id] = tag
+        v.pack_start(t, False, False, 0)
+        d = label(f.description, "gb-dim", xalign=0)
+        d.set_line_wrap(True)
+        d.set_max_width_chars(58)
+        v.pack_start(d, False, False, 0)
+        h.pack_start(v, True, True, 0)
+        sw = Gtk.Switch(valign=Gtk.Align.CENTER)
+        sw.set_active(f.installed())
+        sw.feature = f
+        sw.handler = sw.connect("notify::active", self.on_feature)
+        h.pack_end(sw, False, False, 0)
+        row.add(h)
+        self.switches[f.id] = sw
+        return row
+
     def set_switch(self, sw, on):
         sw.handler_block(sw.handler)
         sw.set_active(on)
@@ -470,22 +611,37 @@ class Welcome(Gtk.ApplicationWindow):
     def on_feature(self, sw, _ps):
         if self.busy:
             return
-        f = sw.feature
-        action = "install" if sw.get_active() else "remove"
+        self.run_helper("install" if sw.get_active() else "remove", [sw.feature])
+
+    def on_install_picks(self, _btn):
+        if self.busy:
+            return
+        want = self.picked_features()
+        feats = [f for f in self.features if f.id in want and not f.installed()]
+        if feats:
+            for f in feats:
+                self.set_switch(self.switches[f.id], True)
+            self.run_helper("install", feats)
+
+    def run_helper(self, action, feats):
+        """Install or remove features in one pkexec call (one password)."""
+        what = feats[0].name if len(feats) == 1 else "%d features" % len(feats)
         self.busy = True
         for s in self.switches.values():
             s.set_sensitive(False)
+        self.picks_bar.hide()
         self.sync_nav()
         self.status.hide()
         self.progress.set_fraction(0)
-        self.progress_text.set_text(("Installing %s…" if action == "install" else "Removing %s…") % f.name)
+        self.progress_text.set_text(("Installing %s…" if action == "install" else "Removing %s…") % what)
         self.progress_text.show()
         self.progress.show()
         try:
-            p = subprocess.Popen(["pkexec", HELPER, action, f.id], stdout=subprocess.PIPE,
-                                 stderr=subprocess.DEVNULL, text=True, bufsize=1)
+            p = subprocess.Popen(["pkexec", HELPER, action] + [f.id for f in feats],
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                 text=True, bufsize=1)
         except OSError as e:
-            self.feature_done(sw, f, action, str(e))
+            self.helper_done(feats, what, action, str(e))
             return
         err = []
         ch = GLib.IOChannel.unix_new(p.stdout.fileno())
@@ -497,7 +653,7 @@ class Welcome(Gtk.ApplicationWindow):
                     words = line.split(" ", 2)
                     if words[0] == "progress" and len(words) == 3:
                         self.progress.set_fraction(min(1.0, int(words[1]) / 100))
-                        self.progress_text.set_text("%s: %s" % (f.name, words[2].strip()))
+                        self.progress_text.set_text("%s: %s" % (what, words[2].strip()))
                     elif words[0] == "error":
                         err.append(line[6:].strip())
                     return True
@@ -506,22 +662,24 @@ class Welcome(Gtk.ApplicationWindow):
                 err.append("Not authorised" if rc == 126 else "Could not run the installer")
             elif rc and not err:
                 err.append("The installer stopped (code %d)" % rc)
-            self.feature_done(sw, f, action, err[0] if err else None)
+            self.helper_done(feats, what, action, err[0] if err else None)
             return False
         GLib.io_add_watch(ch, GLib.PRIORITY_DEFAULT, GLib.IO_IN | GLib.IO_HUP | GLib.IO_ERR, on_line)
 
-    def feature_done(self, sw, f, action, error):
+    def helper_done(self, feats, what, action, error):
         self.busy = False
         for s in self.switches.values():
             s.set_sensitive(True)
         self.progress.hide()
         self.progress_text.hide()
-        self.set_switch(sw, f.installed())
+        for f in feats:
+            self.set_switch(self.switches[f.id], f.installed())
         if error:
-            self.status.set_text("%s: %s" % (f.name, error))
+            self.status.set_text("%s: %s" % (what, error))
         else:
-            self.status.set_text(("%s is ready." if action == "install" else "%s was removed.") % f.name)
+            self.status.set_text(("%s: ready." if action == "install" else "%s: removed.") % what)
         self.status.show()
+        self.sync_picks()
         self.sync_nav()
 
     def page_tips(self):

@@ -1,0 +1,7 @@
+# Gooseberry OS packages (desktop, theme, settings), signed with the key
+# in /usr/share/keyrings/gooseberry-archive-keyring.asc
+Types: deb
+URIs: https://gooseberryos.github.io/apt
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/gooseberry-archive-keyring.asc

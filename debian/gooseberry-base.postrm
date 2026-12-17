@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Debian's files back in place (mv replaces in one step: never missing).
+if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+	for f in /usr/lib/os-release /etc/issue /etc/issue.net; do
+		if dpkg-divert --list "$f" | grep -q 'by gooseberry-base$'; then
+			dpkg-divert --package gooseberry-base --no-rename \
+				--divert "$f.debian" --remove "$f"
+			[ -e "$f.debian" ] && mv "$f.debian" "$f"
+		fi
+	done
+fi
+
+#DEBHELPER#
+
+exit 0

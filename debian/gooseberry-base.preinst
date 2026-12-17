@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+# The system's name: Debian's os-release, issue and issue.net (base-files,
+# an Essential package) are diverted, and base-files updates go to the
+# .debian copies. No --rename: the files must never be missing, so each is
+# copied first; the postinst then puts the Gooseberry copy in place with
+# one rename. /etc/os-release is base-files' link to /usr/lib/os-release.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	for f in /usr/lib/os-release /etc/issue /etc/issue.net; do
+		if ! dpkg-divert --list "$f" | grep -q 'by gooseberry-base$'; then
+			[ -e "$f" ] && cp -a "$f" "$f.debian"
+			dpkg-divert --package gooseberry-base --no-rename \
+				--divert "$f.debian" --add "$f"
+		fi
+	done
+fi
+
+#DEBHELPER#
+
+exit 0

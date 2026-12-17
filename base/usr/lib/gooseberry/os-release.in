@@ -1,0 +1,12 @@
+PRETTY_NAME="Gooseberry OS @VERSION@"
+NAME="Gooseberry OS"
+VERSION_ID="@VERSION@"
+VERSION="@VERSION@"
+VERSION_CODENAME=trixie
+ID=gooseberry
+ID_LIKE=debian
+HOME_URL="https://gooseberryos.github.io/"
+SUPPORT_URL="https://gooseberryos.github.io/"
+BUG_REPORT_URL="https://github.com/gooseberryos/gooseberry-desktop/issues"
+LOGO=gooseberry
+ANSI_COLOR="38;2;85;168;69"

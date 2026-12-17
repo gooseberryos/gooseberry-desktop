@@ -13,15 +13,28 @@ Copyright: 2003-2013 Dana Jansens and the Openbox authors
 License: GPL-2+
 Comment: The rc.xml of the Debian openbox package, with Gooseberry changes.
 
+Files: theme/usr/share/themes/Gooseberry/gtk-3.0/*
+       theme/usr/share/themes/Gooseberry/gtk-4.0/*
+       theme/usr/share/themes/Gooseberry-Dark/gtk-3.0/*
+       theme/usr/share/themes/Gooseberry-Dark/gtk-4.0/*
+Copyright: 2021-2026 Lasse Kongo and the adw-gtk3 contributors
+           2026 Niyas C <contact.opensourcefeed@gmail.com>
+License: LGPL-2.1
+Comment: adw-gtk3 and adw-gtk3-dark 6.5
+ (https://github.com/lassekongo83/adw-gtk3), the libadwaita look for GTK 3,
+ with the Gooseberry green accent and round title buttons added by
+ theme-src/make-themes.py.
+
 Files: theme/usr/share/themes/Gooseberry/*
        theme/usr/share/themes/Gooseberry-Dark/*
 Copyright: 2009-2019 Simon Steinbeiß, Satyajit Sahoo, Pasi Lallinaho,
            Carson Black, Maurizio Galli (Greybird)
            2026 Niyas C <contact.opensourcefeed@gmail.com>
 License: GPL-2+ or CC-BY-SA-3.0+
-Comment: Greybird and Greybird-dark (Debian package greybird-gtk-theme)
- with the blue accent recoloured to the Gooseberry green by
- theme-src/make-themes.py, the way openSUSE's Greybird-Geeko does.
+Comment: GTK 2 and Openbox parts of Greybird and Greybird-dark (Debian
+ package greybird-gtk-theme), with the blue accent recoloured to the
+ Gooseberry green and the window greys changed to GNOME's by
+ theme-src/make-themes.py.
 
 Files: theme/usr/share/icons/Gooseberry/*
 Copyright: 2002-2025 The GNOME Project (Adwaita icon theme)
@@ -119,3 +132,11 @@ License: CC-BY-SA-4.0
  This work is licensed under the Creative Commons Attribution-ShareAlike
  4.0 International License. To view a copy of this license, visit
  https://creativecommons.org/licenses/by-sa/4.0/
+
+License: LGPL-2.1
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License as published by
+ the Free Software Foundation; version 2.1 of the License.
+ .
+ On Debian systems, the full text of the GNU Lesser General Public License
+ version 2.1 can be found in /usr/share/common-licenses/LGPL-2.1.

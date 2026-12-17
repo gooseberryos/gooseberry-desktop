@@ -1,0 +1,19 @@
+#!/bin/sh
+# Takes the Gooseberry apt source away with the key it needs: a source
+# whose Signed-By key is gone makes every apt update fail.
+set -e
+
+dst=/etc/apt/sources.list.d/gooseberry.sources
+
+case "$1" in
+remove|purge)
+	if [ -e "$dst" ] && grep -q 'gooseberry-archive-keyring\.asc' "$dst" &&
+	   [ ! -e /usr/share/keyrings/gooseberry-archive-keyring.asc ]; then
+		rm -f "$dst"
+	fi
+	;;
+esac
+
+#DEBHELPER#
+
+exit 0
