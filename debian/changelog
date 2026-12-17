@@ -1,3 +1,42 @@
+gooseberry-desktop (0.6.1) unstable; urgency=medium
+
+  * gooseberry-welcome: features are picked with check boxes and applied
+    together (installs and removals, one password, one apt run); the
+    chosen profiles tick their apps, tags show what will be installed or
+    removed, Undo clears the picks; leaving with picks asks first.
+  * features helper: new "apply" action (+FEATURE installs, -FEATURE
+    removes, removals first); packages another installed or picked
+    feature needs are not removed; waits up to 5 minutes for another
+    package manager (apt-daily after the first boot made Build tools fail
+    at once); new before-install key.
+  * gooseberry-welcome: new features Google Chrome (Google's apt
+    repository, key shipped, the package's own source is kept off),
+    ImageMagick and Ruby (with Bundler); Git brings the SSH client (with
+    --no-install-recommends git could not push over SSH); Multimedia
+    codecs in every profile.
+  * gooseberry-settings: Chrome is the default browser after Firefox ESR
+    when installed.
+  * Gooseberry moves to gooseberryos.org: the apt source, os-release URLs,
+    Homepage, polkit vendor URL. The archive keyring postinst also moves a
+    source from gooseberryos.github.io.
+  * gooseberry-desktop: depends on wireless-regdb (Wi-Fi used the world
+    regulatory defaults: "Missing firmware file: regulatory.db").
+  * gooseberry-settings: Super+T opens a terminal; Super+arrows maximize,
+    tile to a half and restore, as in GNOME, and windows dragged to the
+    top or a side snap (cocon-gestures --snap, cocon r259-2); no desktop
+    switching when a dragged window touches a screen edge.
+  * gooseberry-settings: maximized windows have square corners (light
+    corner pixels showed around VS Code).
+  * gooseberry-settings: a coloured terminal: ~/.bash_aliases with colour
+    for grep, diff and ip in /etc/skel; homes kept from another system
+    get the default .bashrc, .bash_aliases and .profile at login when
+    missing (never overwritten).
+  * gooseberry-boot: the splash logo breathes more gently (100 % to 75 %).
+  * gooseberry-boot: GRUB menu entries no longer shift when selected
+    (normal entries get a transparent box as wide as the highlight).
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Thu, 17 Dec 2026 20:30:00 +0530
+
 gooseberry-desktop (0.6.0) unstable; urgency=medium
 
   * New package gooseberry-base: the system is named Gooseberry OS in

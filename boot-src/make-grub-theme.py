@@ -39,6 +39,14 @@ def highlight(r=8, alpha=235):
         big.crop((x * r, y * r, x * r + r, y * r + r)).save(os.path.join(OUT, 'select_%s.png' % name))
 
 
+def item_box(r=8):
+    """item_{nw,...,se}.png: transparent pieces as big as the highlight's.
+    GRUB indents an entry's text by its box's border; with a box of the same
+    size on every entry the text stays put when the selection moves."""
+    for name in ('nw', 'n', 'ne', 'w', 'c', 'e', 'sw', 's', 'se'):
+        Image.new('RGBA', (r, r), (0, 0, 0, 0)).save(os.path.join(OUT, 'item_%s.png' % name))
+
+
 def mkfont(src, size, name):
     subprocess.run(['grub-mkfont', '-s', str(size), '-r', RANGES, '-o',
                     os.path.join(OUT, name), os.path.join(FONTS, src)], check=True)
@@ -82,6 +90,7 @@ terminal-border: "0"
     item_height = 24
     item_padding = 12
     item_spacing = 14
+    item_pixmap_style = "item_*.png"
     selected_item_pixmap_style = "select_*.png"
     scrollbar = false
 }
@@ -119,6 +128,7 @@ def main():
         os.path.join(OUT, 'background.jpg'), quality=88, progressive=False, optimize=True)
     Image.open(LOGO).convert('RGBA').resize((96, 96), Image.LANCZOS).save(os.path.join(OUT, 'logo.png'))
     highlight()
+    item_box()
     mkfont('DejaVuSans.ttf', 18, 'dejavu_sans_18.pf2')
     mkfont('DejaVuSans.ttf', 14, 'dejavu_sans_14.pf2')
     mkfont('DejaVuSansMono.ttf', 16, 'dejavu_sans_mono_16.pf2')

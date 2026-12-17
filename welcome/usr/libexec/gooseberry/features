@@ -2,6 +2,12 @@
 """Install or remove Gooseberry OS optional features, as root.
 
   pkexec /usr/libexec/gooseberry/features install|remove FEATURE...
+  pkexec /usr/libexec/gooseberry/features apply [+]FEATURE... -FEATURE...
+
+apply installs the features named bare or with "+" and removes those
+named with "-", in one run after one password (removals first). Packages
+a removed feature shares with a feature that stays or is being installed
+are kept.
 
 Each FEATURE is a group of /usr/share/gooseberry/features.conf (not a
 profile: group); nothing else is accepted, so the caller (Welcome, through
@@ -22,8 +28,14 @@ Besides packages, a feature may have (see features.conf):
                     (kept on removal)
   multiarch=i386    a foreign architecture (kept on removal)
   debconf=LINE;...  debconf-set-selections lines, set before the install
+  before-install=CMD, after-install=CMD, before-remove=CMD   run as root
+                    (split like a shell line, but no shell)
+
+apt waits for another package manager (the daily apt update, an upgrade)
+to finish instead of failing at once; Welcome shows that it waits.
 """
 import configparser
+import fcntl
 import os
 import shlex
 import shutil
@@ -36,6 +48,8 @@ LISTS = "/var/lib/apt/lists"
 SOURCES_IN = "/usr/share/gooseberry/apt"
 SOURCES_OUT = "/etc/apt/sources.list.d"
 DEBIAN_KEYRING = "/usr/share/keyrings/debian-archive-keyring.gpg"
+LOCKS = ["/var/lib/dpkg/lock-frontend", "/var/lib/apt/lists/lock"]
+LOCK_WAIT = 300   # seconds to wait for another package manager
 
 
 def say(*words):
@@ -61,12 +75,45 @@ def lists_age():
         return 1e9
 
 
+def locked(path):
+    """True when another process holds this apt/dpkg lock (apt takes them
+    with fcntl locks; taking it here for a moment does not disturb it)."""
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o640)
+    except OSError:
+        return False
+    try:
+        fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.lockf(fd, fcntl.LOCK_UN)
+        return False
+    except OSError:
+        return True
+    finally:
+        os.close(fd)
+
+
+def wait_for_locks(pc):
+    """Wait while another package manager runs (after the first boot the
+    daily apt update often does): a feature failed at once before."""
+    start = time.time()
+    told = False
+    while any(locked(p) for p in LOCKS):
+        if time.time() - start > LOCK_WAIT:
+            fail("another software update is still running; try again later")
+        if not told:
+            say("progress", pc, "Waiting for another software update to finish")
+            told = True
+        time.sleep(2)
+
+
 def apt(args, lo, hi):
     """Run apt-get, turning its status lines into progress lo..hi."""
+    wait_for_locks(lo)
     r, w = os.pipe()
     env = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
     p = subprocess.Popen(
         ["apt-get", "-y", "-q", "-o", "APT::Status-Fd=%d" % w,
+         "-o", "DPkg::Lock::Timeout=%d" % LOCK_WAIT,
          "-o", "Dpkg::Options::=--force-confdef",
          "-o", "Dpkg::Options::=--force-confold"] + args,
         pass_fds=(w,), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=env)
@@ -141,7 +188,7 @@ def add_source(name):
     os.chmod(os.path.join(SOURCES_OUT, "gooseberry-%s.sources" % name), 0o644)
 
 
-def install(feats):
+def install(feats, lo=0, hi=100):
     sources_changed = False
     for _n, f in feats:
         for line in listing(f.get("debconf")):
@@ -159,19 +206,45 @@ def install(feats):
             add_source(f.get("apt-source").strip())
             sources_changed = True
     pkgs = [p for _n, f in feats for p in listing(f.get("packages"))]
+    at = lambda pc: lo + (hi - lo) * pc // 100
     if sources_changed or lists_age() > 6 * 3600:
-        say("progress", 2, "Updating the package lists")
-        apt(["update"], 2, 15)
-    apt(["install", "--no-install-recommends"] + pkgs, 15, 97)
+        say("progress", at(2), "Updating the package lists")
+        apt(["update"], at(2), at(15))
+    for _n, f in feats:
+        run(f.get("before-install"))
+    apt(["install", "--no-install-recommends"] + pkgs, at(15), at(97))
     for _n, f in feats:
         run(f.get("after-install"))
 
 
-def remove(feats):
+def installed(pkgs):
+    """True when every package is installed."""
+    out = subprocess.run(["dpkg-query", "-W", "-f", "${db:Status-Status}\n"] + pkgs,
+                         capture_output=True, text=True).stdout.split()
+    return len(out) == len(pkgs) and all(s == "installed" for s in out)
+
+
+def kept_packages(cp, removing, installing):
+    """Packages that must stay: those of the features being installed and
+    of the other installed features (a package can be in two features)."""
+    keep = set()
+    names = {n for n, _f in removing}
+    for n in cp.sections():
+        if n.startswith("profile:") or n in names:
+            continue
+        pk = listing(cp[n].get("packages"))
+        if n in {m for m, _f in installing} or (pk and installed(pk)):
+            keep.update(pk)
+    return keep
+
+
+def remove(feats, keep=frozenset(), lo=0, hi=100):
+    at = lambda pc: lo + (hi - lo) * pc // 100
     for _n, f in feats:
         run(f.get("before-remove"))
-    pkgs = [p for _n, f in feats for p in listing(f.get("packages"))]
-    apt(["remove", "--autoremove"] + pkgs, 5, 95)
+    pkgs = [p for _n, f in feats for p in listing(f.get("packages")) if p not in keep]
+    if pkgs:
+        apt(["remove", "--autoremove"] + pkgs, at(5), at(95))
     for _n, f in feats:
         if f.get("apt-source"):
             try:
@@ -181,24 +254,39 @@ def remove(feats):
                 pass
 
 
+def feature(cp, name):
+    if name.startswith("profile:") or not cp.has_section(name):
+        fail("unknown feature: " + name, 2)
+    if not listing(cp[name].get("packages")):
+        fail("feature without packages: " + name, 2)
+    return (name, cp[name])
+
+
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("install", "remove"):
-        fail("usage: features install|remove FEATURE...", 2)
+    if len(sys.argv) < 3 or sys.argv[1] not in ("install", "remove", "apply"):
+        fail("usage: features install|remove FEATURE... | apply [+]FEATURE... -FEATURE...", 2)
     if os.geteuid() != 0:
         fail("must run as root (pkexec)", 2)
     action, names = sys.argv[1], sys.argv[2:]
     cp = configparser.ConfigParser(interpolation=None)
     cp.read(CONF)
-    feats = []
+    add, drop = [], []
     for name in names:
-        if name.startswith("profile:") or not cp.has_section(name):
-            fail("unknown feature: " + name, 2)
-        if not listing(cp[name].get("packages")):
-            fail("feature without packages: " + name, 2)
-        if name not in [n for n, _f in feats]:
-            feats.append((name, cp[name]))
+        target = add
+        if action == "remove" or (action == "apply" and name.startswith("-")):
+            target = drop
+        if action == "apply" and name[:1] in "+-":
+            name = name[1:]
+        f = feature(cp, name)
+        if name not in [n for n, _f in add + drop]:
+            target.append(f)
     os.environ["PATH"] = "/usr/sbin:/usr/bin:/sbin:/bin"
-    (install if action == "install" else remove)(feats)
+    # removals first (they free space), as one share of the bar by count
+    split = 100 * len(drop) // max(1, len(add) + len(drop))
+    if drop:
+        remove(drop, kept_packages(cp, drop, add), 0, split)
+    if add:
+        install(add, split, 100)
     say("progress", 100, "Done")
     say("done")
 

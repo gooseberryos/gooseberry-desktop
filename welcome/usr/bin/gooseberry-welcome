@@ -7,10 +7,13 @@
 
 Pages: welcome, look (light, mixed or dark mode and the accent colour,
 applied at once through cocon-ctrl), what the computer is for (profiles:
-Developer, Office and study, Creator, Gamer), optional features (installed
-and removed by /usr/libexec/gooseberry/features through pkexec; the
-features of the chosen profiles are marked and installed together), and
-the gestures and keys worth knowing. Nothing stays in memory afterwards.
+Developer, Office and study, Creator, Gamer), optional features, and the
+gestures and keys worth knowing. Nothing stays in memory afterwards.
+
+Optional features: a check box each. Ticking or unticking only selects;
+the features of the chosen profiles come ticked. One button installs and
+removes everything selected in one run of /usr/libexec/gooseberry/features
+(pkexec, one password).
 """
 import configparser
 import math
@@ -59,6 +62,8 @@ CSS = b"""
 .gb-list row { padding: 8px 12px; }
 .gb-list row:not(:last-child) { border-bottom: 1px solid alpha(currentColor, 0.08); }
 .gb-tag { font-size: 11px; font-weight: 700; color: @theme_selected_bg_color; }
+.gb-tag.remove { color: #c01c28; }
+.gb-bar { padding: 8px 12px; border-radius: 10px; background-color: alpha(@theme_selected_bg_color, 0.10); }
 .gb-profile { border-radius: 12px; padding: 14px 16px; border: 2px solid alpha(currentColor, 0.12); }
 .gb-profile:checked { border-color: @theme_selected_bg_color;
                       background-color: alpha(@theme_selected_bg_color, 0.10); }
@@ -281,6 +286,9 @@ class Welcome(Gtk.ApplicationWindow):
         self.features = load_features(conf)
         self.profiles = load_profiles(conf)
         self.picked = saved_profiles()
+        self.manual = {}       # feature id -> ticked, for boxes changed by hand
+        self.inst = {}         # feature id -> installed (dpkg), see refresh_installed
+        self.refresh_installed()
         self.connect("destroy", self.mark_seen)
         self.connect("key-press-event", self.on_key)
 
@@ -320,7 +328,7 @@ class Welcome(Gtk.ApplicationWindow):
         self.show_all()
         self.sync_picks()
         self.stack.set_visible_child_name(start)
-        self.sync_nav()
+        self.sync_nav(focus=True)
 
     # ---------- navigation ----------
     def on_key(self, w, ev):
@@ -340,12 +348,14 @@ class Welcome(Gtk.ApplicationWindow):
     def go(self, step):
         i = self.PAGES.index(self.stack.get_visible_child_name()) + step
         if i >= len(self.PAGES):
+            if self.pending() != ([], []) and not self.ask_apply():
+                return
             self.finish()
             return
         self.stack.set_visible_child_name(self.PAGES[max(0, i)])
-        self.sync_nav()
+        self.sync_nav(focus=True)
 
-    def sync_nav(self):
+    def sync_nav(self, focus=False):
         i = self.PAGES.index(self.stack.get_visible_child_name())
         self.back.set_visible(i > 0)
         last = i == len(self.PAGES) - 1
@@ -354,13 +364,37 @@ class Welcome(Gtk.ApplicationWindow):
         for n, d in enumerate(self.dots.get_children()):
             ctx = d.get_style_context()
             (ctx.add_class if n == i else ctx.remove_class)("on")
+        ctx = self.next.get_style_context()
+        on_features = self.PAGES[i] == "features"
+        # on the features page with a selection, Install is the main button
+        (ctx.remove_class if on_features and self.pending() != ([], []) else ctx.add_class)("suggested-action")
         self.next.set_sensitive(not self.busy)
         self.back.set_sensitive(not self.busy)
-        if not self.busy:
+        if focus and not self.busy:
             self.next.grab_focus()     # Enter goes on
 
     def finish(self):
         self.destroy()
+
+    def ask_apply(self):
+        """Finishing with apps ticked but not installed: install them first?
+        True = go on and close."""
+        adds, drops = self.pending()
+        d = Gtk.MessageDialog(transient_for=self, modal=True,
+                              message_type=Gtk.MessageType.QUESTION,
+                              text="Install the apps you picked?" if adds else "Apply your changes?")
+        d.format_secondary_text(self.summary(adds, drops))
+        d.add_button("Don't Install" if adds else "Don't Apply", Gtk.ResponseType.NO)
+        d.add_button("Install" if adds else "Apply", Gtk.ResponseType.YES)
+        d.set_default_response(Gtk.ResponseType.YES)
+        r = d.run()
+        d.destroy()
+        if r == Gtk.ResponseType.YES:
+            self.stack.set_visible_child_name("features")
+            self.sync_nav()
+            self.on_apply(None)
+            return False
+        return r == Gtk.ResponseType.NO
 
     @staticmethod
     def mark_seen(*_a):
@@ -500,40 +534,80 @@ class Welcome(Gtk.ApplicationWindow):
                 out += [f for f in pr.features if f not in out]
         return out
 
+    def refresh_installed(self):
+        self.inst = {f.id: f.installed() for f in self.features}
+
+    def default(self, fid):
+        """Ticked unless changed by hand: installed, or picked by a profile."""
+        return self.inst.get(fid, False) or fid in self.picked_features()
+
+    def ticked(self, fid):
+        return self.manual.get(fid, self.default(fid))
+
+    def pending(self):
+        """(features to install, features to remove), in list order."""
+        adds = [f for f in self.features if self.ticked(f.id) and not self.inst.get(f.id)]
+        drops = [f for f in self.features if not self.ticked(f.id) and self.inst.get(f.id)]
+        return adds, drops
+
+    @staticmethod
+    def names(feats):
+        n = [f.name for f in feats]
+        return n[0] if len(n) == 1 else ", ".join(n[:-1]) + " and " + n[-1]
+
+    def summary(self, adds, drops):
+        parts = []
+        if adds:
+            parts.append("Install %s." % self.names(adds))
+        if drops:
+            parts.append("Remove %s." % self.names(drops))
+        return " ".join(parts)
+
     def sync_picks(self):
-        """Mark the features of the chosen profiles; offer to install the
-        ones still missing in one go."""
+        """Show the selection: boxes, the tag of each changed row, and the
+        bar with the Install button."""
+        # a box changed by hand back to its default is no longer "by hand"
+        self.manual = {k: v for k, v in self.manual.items() if v != self.default(k)}
         want = self.picked_features()
-        missing = [f for f in self.features if f.id in want and not f.installed()]
         for f in self.features:
-            self.pick_tags[f.id].set_visible(f.id in want and not f.installed())
-        if missing and not self.busy:
-            names = ", ".join(f.name for f in missing)
-            self.picks_text.set_text("For you: %s." % names)
-            self.picks_btn.set_label("Install %d" % len(missing) if len(missing) > 1
-                                     else "Install")
+            on = self.ticked(f.id)
+            self.set_switch(self.switches[f.id], on)
+            inst = self.inst.get(f.id, False)
+            tag = self.pick_tags[f.id]
+            ctx = tag.get_style_context()
+            ctx.remove_class("remove")
+            if on and not inst:
+                tag.set_text("PICKED FOR YOU" if f.id in want and f.id not in self.manual
+                             else "WILL BE INSTALLED")
+                tag.show()
+            elif inst and not on:
+                tag.set_text("WILL BE REMOVED")
+                ctx.add_class("remove")
+                tag.show()
+            else:
+                tag.hide()
+        adds, drops = self.pending()
+        if (adds or drops) and not self.busy:
+            self.picks_text.set_text(self.summary(adds, drops))
+            n = len(adds) + len(drops)
+            if not drops:
+                label_ = "Install %d" % n if n > 1 else "Install"
+            elif not adds:
+                label_ = "Remove %d" % n if n > 1 else "Remove"
+            else:
+                label_ = "Apply %d Changes" % n
+            self.picks_btn.set_label(label_)
             self.picks_bar.show()
         else:
             self.picks_bar.hide()
+        self.sync_nav()
 
     def page_features(self):
         b = self.page()
         b.pack_start(label("Add what you need", "gb-heading"), False, False, 0)
-        b.pack_start(label("Gooseberry starts small. Turn on the features you want: they "
-                           "are downloaded and installed for you. Your password is asked "
+        b.pack_start(label("Gooseberry starts small. Tick the features you want and install "
+                           "them together; untick one to remove it. Your password is asked "
                            "once.", "gb-dim", wrap=True), False, False, 0)
-        # the picks of the profiles page, installed together
-        self.picks_bar = Gtk.Box(spacing=12, margin_top=4, no_show_all=True)
-        self.picks_text = label("", xalign=0)
-        self.picks_text.set_line_wrap(True)
-        self.picks_bar.pack_start(self.picks_text, True, True, 0)
-        self.picks_btn = Gtk.Button(label="Install", valign=Gtk.Align.CENTER)
-        self.picks_btn.get_style_context().add_class("suggested-action")
-        self.picks_btn.connect("clicked", self.on_install_picks)
-        self.picks_bar.pack_end(self.picks_btn, False, False, 0)
-        self.picks_text.show()
-        self.picks_btn.show()
-        b.pack_start(self.picks_bar, False, False, 0)
 
         lb = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         lb.get_style_context().add_class("gb-list")
@@ -559,6 +633,22 @@ class Welcome(Gtk.ApplicationWindow):
         sc = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         sc.add(lb)
         b.pack_start(sc, True, True, 8)
+        # what will change, with Undo and the one Install button
+        self.picks_bar = Gtk.Box(spacing=10, no_show_all=True)
+        self.picks_bar.get_style_context().add_class("gb-bar")
+        self.picks_text = label("", xalign=0)
+        self.picks_text.set_line_wrap(True)
+        self.picks_bar.pack_start(self.picks_text, True, True, 0)
+        self.picks_btn = Gtk.Button(label="Install", valign=Gtk.Align.CENTER)
+        self.picks_btn.get_style_context().add_class("suggested-action")
+        self.picks_btn.connect("clicked", self.on_apply)
+        self.picks_bar.pack_end(self.picks_btn, False, False, 0)
+        undo = Gtk.Button(label="Undo", valign=Gtk.Align.CENTER)
+        undo.connect("clicked", self.on_undo)
+        self.picks_bar.pack_end(undo, False, False, 0)
+        for w in (self.picks_text, self.picks_btn, undo):
+            w.show()
+        b.pack_start(self.picks_bar, False, False, 0)
         # the step in a label above the bar: the theme draws a progress
         # bar's own text over the bar
         self.progress_text = label("", "gb-dim", xalign=0)
@@ -569,6 +659,8 @@ class Welcome(Gtk.ApplicationWindow):
         self.progress.set_no_show_all(True)
         b.pack_start(self.progress, False, False, 0)
         self.status = label("", "gb-dim", xalign=0)
+        self.status.set_line_wrap(True)
+        self.status.set_selectable(True)    # an error can be copied into a report
         self.status.set_no_show_all(True)
         b.pack_start(self.status, False, False, 0)
         return b
@@ -584,7 +676,7 @@ class Welcome(Gtk.ApplicationWindow):
                            markup=True), False, False, 0)
         if f.suggested():
             t.pack_start(label("FOUND ON THIS COMPUTER", "gb-tag"), False, False, 0)
-        tag = label("PICKED FOR YOU", "gb-tag")
+        tag = label("", "gb-tag")
         tag.set_no_show_all(True)
         t.pack_start(tag, False, False, 0)
         self.pick_tags[f.id] = tag
@@ -594,10 +686,11 @@ class Welcome(Gtk.ApplicationWindow):
         d.set_max_width_chars(58)
         v.pack_start(d, False, False, 0)
         h.pack_start(v, True, True, 0)
-        sw = Gtk.Switch(valign=Gtk.Align.CENTER)
-        sw.set_active(f.installed())
+        sw = Gtk.CheckButton(valign=Gtk.Align.CENTER)
+        sw.get_accessible().set_name(f.name)
+        sw.set_active(self.inst.get(f.id, False))
         sw.feature = f
-        sw.handler = sw.connect("notify::active", self.on_feature)
+        sw.handler = sw.connect("toggled", self.on_feature)
         h.pack_end(sw, False, False, 0)
         row.add(h)
         self.switches[f.id] = sw
@@ -608,24 +701,36 @@ class Welcome(Gtk.ApplicationWindow):
         sw.set_active(on)
         sw.handler_unblock(sw.handler)
 
-    def on_feature(self, sw, _ps):
+    def on_feature(self, sw):
         if self.busy:
             return
-        self.run_helper("install" if sw.get_active() else "remove", [sw.feature])
+        self.manual[sw.feature.id] = sw.get_active()
+        self.status.hide()
+        self.sync_picks()
 
-    def on_install_picks(self, _btn):
+    def on_undo(self, _btn):
+        self.manual = {}
+        self.sync_picks()
+
+    def on_apply(self, _btn):
         if self.busy:
             return
-        want = self.picked_features()
-        feats = [f for f in self.features if f.id in want and not f.installed()]
-        if feats:
-            for f in feats:
-                self.set_switch(self.switches[f.id], True)
-            self.run_helper("install", feats)
+        adds, drops = self.pending()
+        if adds or drops:
+            self.run_helper(adds, drops)
 
-    def run_helper(self, action, feats):
-        """Install or remove features in one pkexec call (one password)."""
-        what = feats[0].name if len(feats) == 1 else "%d features" % len(feats)
+    def run_helper(self, adds, drops):
+        """Install and remove features in one pkexec call (one password)."""
+        feats = adds + drops
+        if not drops:
+            what = adds[0].name if len(adds) == 1 else "%d features" % len(adds)
+            doing = "Installing %s…" % what
+        elif not adds:
+            what = drops[0].name if len(drops) == 1 else "%d features" % len(drops)
+            doing = "Removing %s…" % what
+        else:
+            what = "%d changes" % len(feats)
+            doing = "Applying %s…" % what
         self.busy = True
         for s in self.switches.values():
             s.set_sensitive(False)
@@ -633,15 +738,16 @@ class Welcome(Gtk.ApplicationWindow):
         self.sync_nav()
         self.status.hide()
         self.progress.set_fraction(0)
-        self.progress_text.set_text(("Installing %s…" if action == "install" else "Removing %s…") % what)
+        self.progress_text.set_text(doing)
         self.progress_text.show()
         self.progress.show()
+        argv = (["pkexec", HELPER, "apply"] + ["+" + f.id for f in adds]
+                + ["-" + f.id for f in drops])
         try:
-            p = subprocess.Popen(["pkexec", HELPER, action] + [f.id for f in feats],
-                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                  text=True, bufsize=1)
         except OSError as e:
-            self.helper_done(feats, what, action, str(e))
+            self.helper_done(feats, what, bool(drops and not adds), str(e))
             return
         err = []
         ch = GLib.IOChannel.unix_new(p.stdout.fileno())
@@ -662,25 +768,26 @@ class Welcome(Gtk.ApplicationWindow):
                 err.append("Not authorised" if rc == 126 else "Could not run the installer")
             elif rc and not err:
                 err.append("The installer stopped (code %d)" % rc)
-            self.helper_done(feats, what, action, err[0] if err else None)
+            self.helper_done(feats, what, bool(drops and not adds), err[0] if err else None)
             return False
         GLib.io_add_watch(ch, GLib.PRIORITY_DEFAULT, GLib.IO_IN | GLib.IO_HUP | GLib.IO_ERR, on_line)
 
-    def helper_done(self, feats, what, action, error):
+    def helper_done(self, feats, what, removing, error):
         self.busy = False
         for s in self.switches.values():
             s.set_sensitive(True)
         self.progress.hide()
         self.progress_text.hide()
-        for f in feats:
-            self.set_switch(self.switches[f.id], f.installed())
+        self.refresh_installed()
         if error:
+            # the selection stays, so Install can be pressed again
             self.status.set_text("%s: %s" % (what, error))
         else:
-            self.status.set_text(("%s: ready." if action == "install" else "%s: removed.") % what)
+            for f in feats:
+                self.manual.pop(f.id, None)
+            self.status.set_text(("%s: removed." if removing else "%s: ready.") % what)
         self.status.show()
         self.sync_picks()
-        self.sync_nav()
 
     def page_tips(self):
         b = self.page()
@@ -691,6 +798,8 @@ class Welcome(Gtk.ApplicationWindow):
         tips = [
             ("Super", "Overview: your windows, desktops and search. Just start typing."),
             ("Super + A", "All apps."),
+            ("Super + T", "Terminal."),
+            ("Super + ← → ↑ ↓", "Half screen, maximize, restore. Or drag a window to a side or the top."),
             ("3 fingers ↑", "Overview on the touchpad; again for all apps, ↓ to close."),
             ("3 fingers ← →", "Switch between desktops."),
             ("Super + L", "Lock the screen."),
@@ -704,7 +813,7 @@ class Welcome(Gtk.ApplicationWindow):
         b.pack_start(g, False, False, 0)
         more = Gtk.Box(spacing=10, halign=Gtk.Align.CENTER, margin_top=22)
         for text, argv in (("Open Settings", ["cocon-prefs"]),
-                           ("Website", ["xdg-open", "https://gooseberryos.github.io/"])):
+                           ("Website", ["xdg-open", "https://gooseberryos.org/"])):
             btn = Gtk.Button(label=text)
             btn.connect("clicked", lambda _b, a=argv: run_quiet(a))
             more.pack_start(btn, False, False, 0)

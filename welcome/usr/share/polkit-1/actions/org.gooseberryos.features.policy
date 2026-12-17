@@ -4,7 +4,7 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>Gooseberry OS</vendor>
-  <vendor_url>https://gooseberryos.github.io/</vendor_url>
+  <vendor_url>https://gooseberryos.org/</vendor_url>
   <action id="org.gooseberryos.features">
     <description>Install or remove an optional feature</description>
     <message>Authentication is required to install or remove software</message>

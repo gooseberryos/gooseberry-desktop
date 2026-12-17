@@ -10,7 +10,7 @@ src=/usr/lib/gooseberry/gooseberry.sources
 dst=/etc/apt/sources.list.d/gooseberry.sources
 
 if [ "$1" = configure ]; then
-	if [ ! -e "$dst" ] || grep -q 'gooseberryos\.github\.io/apt' "$dst"; then
+	if [ ! -e "$dst" ] || grep -qE 'gooseberryos\.(github\.io|org)/apt' "$dst"; then
 		if ! cmp -s "$src" "$dst"; then
 			cp "$src" "$dst.gooseberry-tmp"
 			chmod 644 "$dst.gooseberry-tmp"

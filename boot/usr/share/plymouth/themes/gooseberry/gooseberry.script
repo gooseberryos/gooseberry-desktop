@@ -1,7 +1,7 @@
 # Gooseberry OS boot splash (Plymouth script plugin).
 #
 # The logo on black, a little above the centre, "breathing": its opacity
-# eases from 100 % down to 35 % and back on a 2.6 s sine, starting at full
+# eases from 100 % down to 75 % and back on a 2.6 s sine, starting at full
 # opacity so the hand-over from the firmware and GRUB shows no jump. A thin
 # progress bar below it while the system starts (not at shutdown). The
 # logo stays at full opacity while a disk password or a question is asked.
@@ -11,7 +11,7 @@ Window.SetBackgroundBottomColor(0, 0, 0);
 
 REFRESH_HZ = 50;            # Plymouth calls refresh() about 50 times a second
 PERIOD = 2.6;               # seconds for one fade down and back up
-LOW = 0.35;                 # lowest opacity
+LOW = 0.75;                 # lowest opacity: a gentle breath
 BAR_W = 160;
 BAR_H = 4;
 

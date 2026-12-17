@@ -1,0 +1,10 @@
+#!/bin/sh
+# Gooseberry OS: at login, give a home folder the default shell files it
+# is missing. A home kept from another system (the installer reuses a
+# /home partition) has no ~/.bashrc, so the terminal showed the plain
+# prompt of /etc/bash.bashrc, without colours. A file that exists is never
+# changed.
+for f in .bashrc .bash_aliases .profile; do
+	[ -e "$HOME/$f" ] || [ ! -f "/etc/skel/$f" ] || cp "/etc/skel/$f" "$HOME/$f"
+done
+exit 0

@@ -1,0 +1,12 @@
+# Google Chrome, from Google's apt repository. Added by Gooseberry OS
+# Optional Features and removed with the feature. Chrome's own repository
+# setup is turned off (/etc/default/google-chrome), so this is the only
+# source for it.
+# Key: Google Inc. (Linux Packages Signing Authority),
+#      EB4C 1BFD 4F04 2F6D DDCC  EC91 7721 F63B D38B 4796
+Types: deb
+URIs: https://dl.google.com/linux/chrome/deb/
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/gooseberry-google.gpg

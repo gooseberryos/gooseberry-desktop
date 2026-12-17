@@ -1,0 +1,5 @@
+# Gooseberry OS: Google Chrome's repository is set up by Optional Features
+# (/etc/apt/sources.list.d/gooseberry-google-chrome.sources), so Chrome's
+# own setup must not add a second source for it.
+repo_add_once="false"
+repo_reenable_on_distupgrade="false"

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Gooseberry OS: the Openbox rc.xml of Debian (openbox 3.6.1) with the
      Gooseberry theme, Cantarell fonts, no window icon in the title bar and the Cocon keys
-     (Super+E Files, Super+A and Alt+F2 the app grid, Ctrl+Alt+T terminal,
-     Super+L lock).
+     (Super+E Files, Super+A and Alt+F2 the app grid, Super+T and Ctrl+Alt+T
+     terminal, Super+L lock) and GNOME's window keys: Super+Left/Right half
+     screen, Super+Up maximize, Super+Down restore (the snap option of
+     cocon-gestures, which also snaps a window dragged to the top or a side
+     of the screen; so the side edges no longer switch desktops:
+     screenEdgeWarpTime 0).
      It is found through XDG_CONFIG_DIRS (/etc/xdg/gooseberry comes first);
      ~/.config/openbox/rc.xml still wins. -->
 
@@ -374,6 +378,36 @@
       <command>x-terminal-emulator</command>
     </action>
   </keybind>
+  <keybind key="W-t">
+    <action name="Execute">
+      <startupnotify>
+        <enabled>true</enabled>
+        <name>Terminal</name>
+      </startupnotify>
+      <command>x-terminal-emulator</command>
+    </action>
+  </keybind>
+  <!-- GNOME's window keys: half screen, maximize, restore -->
+  <keybind key="W-Left">
+    <action name="Execute">
+      <command>cocon-gestures --snap left</command>
+    </action>
+  </keybind>
+  <keybind key="W-Right">
+    <action name="Execute">
+      <command>cocon-gestures --snap right</command>
+    </action>
+  </keybind>
+  <keybind key="W-Up">
+    <action name="Execute">
+      <command>cocon-gestures --snap up</command>
+    </action>
+  </keybind>
+  <keybind key="W-Down">
+    <action name="Execute">
+      <command>cocon-gestures --snap down</command>
+    </action>
+  </keybind>
   <keybind key="W-l">
     <action name="Execute">
       <command>cocon-lock</command>
@@ -386,7 +420,7 @@
   <!-- number of pixels the mouse must move before a drag begins -->
   <doubleClickTime>500</doubleClickTime>
   <!-- in milliseconds (1000 = 1 second) -->
-  <screenEdgeWarpTime>400</screenEdgeWarpTime>
+  <screenEdgeWarpTime>0</screenEdgeWarpTime>
   <!-- Time before changing desktops when the pointer touches the edge of the
        screen while moving a window, in milliseconds (1000 = 1 second).
        Set this to 0 to disable warping -->

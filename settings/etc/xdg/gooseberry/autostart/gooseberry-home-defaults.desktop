@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Default shell files
+Comment=Adds the default ~/.bashrc and ~/.bash_aliases to a home that has none
+Exec=/usr/libexec/gooseberry/home-defaults
+NoDisplay=true

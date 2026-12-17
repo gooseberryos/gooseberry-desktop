@@ -4,14 +4,14 @@ Priority: optional
 Maintainer: Niyas C <contact.opensourcefeed@gmail.com>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.7.2
-Homepage: https://gooseberryos.github.io/
+Homepage: https://gooseberryos.org/
 Vcs-Browser: https://github.com/gooseberryos/gooseberry-desktop
 Vcs-Git: https://github.com/gooseberryos/gooseberry-desktop.git
 Rules-Requires-Root: no
 
 Package: gooseberry-desktop
 Architecture: all
-Depends: cocon (>= 0~hg20261215.r259-1),
+Depends: cocon (>= 0~hg20261215.r259-2),
          gooseberry-base (= ${source:Version}),
          gooseberry-archive-keyring,
          gooseberry-settings (= ${source:Version}),
@@ -20,6 +20,7 @@ Depends: cocon (>= 0~hg20261215.r259-1),
          wireplumber,
          pulseaudio-utils,
          epiphany-browser,
+         wireless-regdb,
          ${misc:Depends}
 Recommends: gooseberry-boot (= ${source:Version}),
             gooseberry-welcome (= ${source:Version}),
@@ -47,7 +48,7 @@ Description: Gooseberry OS system identity
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261215.r259-1),
+Depends: cocon (>= 0~hg20261215.r259-2),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,
@@ -140,7 +141,7 @@ Architecture: all
 Depends: ${misc:Depends}
 Description: Gooseberry OS apt repository and signing key
  Adds the Gooseberry OS package repository
- (https://gooseberryos.github.io/apt) to apt, with the key its packages are
+ (https://gooseberryos.org/apt) to apt, with the key its packages are
  signed with (fingerprint 1199 C23A D5B7 8F80 5390 7EA0 91F5 0419 C0C5 8D3F).
  New Gooseberry packages then come with the system updates.
  .
