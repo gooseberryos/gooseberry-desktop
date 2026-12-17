@@ -8,7 +8,9 @@ gooseberry-desktop (0.6.1) unstable; urgency=medium
     removes, removals first); packages another installed or picked
     feature needs are not removed; waits up to 5 minutes for another
     package manager (apt-daily after the first boot made Build tools fail
-    at once); new before-install key.
+    at once); new before-install key. A package is only removed when no
+    other installed package depends on it (removing Git kept the SSH
+    client, but took the SSH server with it).
   * gooseberry-welcome: new features Google Chrome (Google's apt
     repository, key shipped, the package's own source is kept off),
     ImageMagick and Ruby (with Bundler); Git brings the SSH client (with

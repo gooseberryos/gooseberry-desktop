@@ -238,11 +238,41 @@ def kept_packages(cp, removing, installing):
     return keep
 
 
+def would_remove(pkgs):
+    """The packages apt would remove with pkgs (simulated, no autoremove):
+    pkgs themselves and the installed packages that depend on them."""
+    native = ":" + subprocess.run(["dpkg", "--print-architecture"],
+                                  capture_output=True, text=True).stdout.strip()
+    out = subprocess.run(["apt-get", "-s", "-q", "remove"] + pkgs,
+                         capture_output=True, text=True,
+                         env=dict(os.environ, LC_ALL="C")).stdout
+    names = set()
+    for line in out.splitlines():
+        if line.startswith("Remv "):
+            name = line.split()[1]
+            names.add(name[:-len(native)] if name.endswith(native) else name)
+    return names
+
+
+def not_needed(pkgs):
+    """pkgs without those other installed packages depend on: removing
+    Git must not take the SSH server with openssh-client."""
+    pkgs = list(pkgs)
+    while pkgs:
+        if not would_remove(pkgs) - set(pkgs):
+            break
+        held = [p for p in pkgs if would_remove([p]) - set(pkgs)]
+        if not held:
+            return []
+        pkgs = [p for p in pkgs if p not in held]
+    return pkgs
+
+
 def remove(feats, keep=frozenset(), lo=0, hi=100):
     at = lambda pc: lo + (hi - lo) * pc // 100
     for _n, f in feats:
         run(f.get("before-remove"))
-    pkgs = [p for _n, f in feats for p in listing(f.get("packages")) if p not in keep]
+    pkgs = not_needed(p for _n, f in feats for p in listing(f.get("packages")) if p not in keep)
     if pkgs:
         apt(["remove", "--autoremove"] + pkgs, at(5), at(95))
     for _n, f in feats:
