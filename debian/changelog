@@ -1,3 +1,14 @@
+gooseberry-desktop (0.6.3) unstable; urgency=medium
+
+  * gooseberry-settings: Blueman's ShowConnected plugin is off too in the
+    Cocon session. It depends on StatusIcon and loaded it again, so
+    0.6.2 still showed Blueman's tray icon (blueman-applet loads the
+    dependencies of every plugin it starts, whatever plugin-list says).
+    Pairing prompts (AuthAgent), receiving files (TransferService) and
+    AutoConnect are unchanged.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Sun, 20 Dec 2026 22:50:00 +0530
+
 gooseberry-desktop (0.6.2) unstable; urgency=medium
 
   * gooseberry-settings: Blueman keeps running (pairing prompts, receiving
