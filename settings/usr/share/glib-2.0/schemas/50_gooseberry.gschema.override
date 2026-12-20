@@ -1,0 +1,6 @@
+# Gooseberry OS: defaults for the Cocon session (XDG_CURRENT_DESKTOP=Cocon)
+
+# Cocon's panel has its own Bluetooth indicator: Blueman keeps running
+# (pairing prompts, receiving files, auto-connect) without its tray icon.
+[org.blueman.general:Cocon]
+plugin-list=['!StatusIcon']

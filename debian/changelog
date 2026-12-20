@@ -1,3 +1,15 @@
+gooseberry-desktop (0.6.2) unstable; urgency=medium
+
+  * gooseberry-settings: Blueman keeps running (pairing prompts, receiving
+    files, auto-connect) without its tray icon in the Cocon session, which
+    showed a second Bluetooth icon next to the panel's own
+    (50_gooseberry.gschema.override, [org.blueman.general:Cocon]).
+  * gooseberry-theme: an even, centred close button on Openbox title bars
+    (one stroke was 1 px, the cross off-centre); its red hover and pressed
+    discs are fixed with it.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Sun, 20 Dec 2026 15:00:00 +0530
+
 gooseberry-desktop (0.6.1) unstable; urgency=medium
 
   * gooseberry-welcome: features are picked with check boxes and applied

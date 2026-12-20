@@ -220,14 +220,13 @@ def _symbol(kind, toggled=False):
             px[x1, y] = 1
 
     if kind == 'close':
-        # two diagonals two pixels wide, crossing on a 2 x 2 centre
+        # two diagonals two pixels wide, crossing on a 2 x 2 centre;
+        # symmetric both ways (the pixel on the diagonal and its neighbour
+        # towards the vertical middle line)
+        c = (lo + hi) / 2
         for y in range(lo, hi + 1):
             for x in range(lo, hi + 1):
-                if abs(x - y) <= 1 and abs(x + y - (lo + hi)) <= 1:
-                    px[x, y] = 1            # the centre
-                elif x - y in (0, 1) if y < (lo + hi) / 2 else x - y in (0, -1):
-                    px[x, y] = 1
-                elif x + y - (lo + hi) in (0, 1) if y < (lo + hi) / 2 else x + y - (lo + hi) in (0, -1):
+                if abs(y - c) - abs(x - c) in (0, 1):
                     px[x, y] = 1
     elif kind == 'iconify':
         for x in range(lo, hi + 1):
