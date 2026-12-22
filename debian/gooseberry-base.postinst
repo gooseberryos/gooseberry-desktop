@@ -21,6 +21,11 @@ if [ "$1" = configure ]; then
 			place "/usr/lib/gooseberry/$f" "/etc/$f"
 		fi
 	done
+	# GRUB's menu entries take the name from os-release through
+	# /etc/default/grub.d/gooseberry-distributor.cfg: write them again
+	if command -v update-grub >/dev/null 2>&1 && [ -d /boot/grub ]; then
+		update-grub || true
+	fi
 fi
 
 #DEBHELPER#

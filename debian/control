@@ -43,8 +43,9 @@ Description: Gooseberry OS system identity
  .
  The os-release keeps ID_LIKE=debian and VERSION_CODENAME=trixie, so
  programs and install scripts that look for a Debian system still find
- one; /etc/debian_version is not changed. GRUB keeps its name, and with it
- the EFI directory that Debian's signed boot loader needs.
+ one; /etc/debian_version is not changed. The GRUB menu says Gooseberry
+ OS, while grub-install keeps Debian's name for the EFI directory
+ (/EFI/debian) that Debian's signed boot loader needs.
 
 Package: gooseberry-settings
 Architecture: all
@@ -103,14 +104,18 @@ Depends: plymouth,
          initramfs-tools,
          ${misc:Depends}
 Description: Gooseberry OS boot splash
- The Gooseberry OS logo with a thin progress bar on black while the
- system starts (Plymouth theme "gooseberry", two-step plugin), and the
- same logo without the bar at shutdown. Disk encryption passwords are
+ The Gooseberry OS logo on black while the system starts (Plymouth theme
+ "gooseberry", script plugin): it fades in from black, then breathes
+ gently, with a short segment gliding along a thin track below it. The
+ same logo without the track at shutdown. Disk encryption passwords are
  asked below the logo.
  .
  Adds "quiet splash" to the kernel command line through
- /etc/default/grub.d and makes the theme the Plymouth default. The
- initramfs and GRUB configuration are updated on install and removal.
+ /etc/default/grub.d, sets the GRUB theme and makes the splash the
+ Plymouth default. The initramfs leaves out the graphics drivers (and
+ their firmware) of graphics chips the computer does not have, so GRUB
+ has less to read at boot. The initramfs and GRUB configuration are
+ updated on install and removal.
 
 Package: gooseberry-welcome
 Architecture: all

@@ -1,8 +1,23 @@
 #!/bin/sh
-# Keep the Gooseberry logo in the initramfs. The plymouth hook copies the
-# Debian logo over watermark.png of two-step themes when desktop-base is
-# installed. The Gooseberry theme uses the script plugin now, which that
-# hook leaves alone; this hook stays as a guard and runs after it.
+# Gooseberry OS boot splash in the initramfs (gooseberry-boot).
+#
+# 1. Keep the Gooseberry logo. The plymouth hook copies the Debian logo
+#    over watermark.png of two-step themes when desktop-base is
+#    installed. The Gooseberry theme uses the script plugin now, which
+#    that hook leaves alone; this stays as a guard and runs after it.
+#
+# 2. No graphics drivers for graphics chips this computer does not have.
+#    For the splash, Debian's plymouth hook puts every DRM driver in the
+#    initramfs, and with each its firmware: about 80 MB for amdgpu alone,
+#    which GRUB reads (and decrypts, on an encrypted disk) on every boot,
+#    with a black screen. Drivers of the display controllers present stay
+#    (PCI class 03), with their firmware. A driver left out still loads
+#    from the root file system if the disk moves to another computer; the
+#    splash then starts a moment later. Nothing is left out for a live
+#    system (live-boot's scripts present), with MODULES other than "most",
+#    when no display controller is found (a container), or with
+#    GOOSEBERRY_INITRAMFS_GPU=all in the environment or in a file of
+#    /etc/initramfs-tools/conf.d (export GOOSEBERRY_INITRAMFS_GPU=all).
 set -e
 
 PREREQ="plymouth"
@@ -16,3 +31,66 @@ esac
 DIR=/usr/share/plymouth/themes/gooseberry
 [ -d "${DESTDIR}${DIR}" ] || exit 0
 cp "${DIR}/watermark.png" "${DESTDIR}${DIR}/watermark.png"
+
+# ---------- graphics drivers ----------
+[ "${GOOSEBERRY_INITRAMFS_GPU:-}" = all ] && exit 0
+[ "${MODULES:-most}" = most ] || exit 0
+[ -d /usr/share/initramfs-tools/scripts/live ] && exit 0
+
+# the drivers the display controllers of this computer use: the one bound
+# now, and every module whose alias matches the device
+needed=""
+found=0
+for dev in /sys/bus/pci/devices/*; do
+	[ -r "$dev/class" ] || continue
+	case "$(cat "$dev/class")" in 0x03*) ;; *) continue ;; esac
+	found=1
+	if [ -e "$dev/driver/module" ]; then
+		needed="$needed $(basename "$(readlink -f "$dev/driver/module")")"
+	fi
+	if [ -r "$dev/modalias" ]; then
+		needed="$needed $(modprobe -S "$version" -R "$(cat "$dev/modalias")" 2>/dev/null | tr '\n' ' ')"
+	fi
+done
+[ "$found" = 1 ] || exit 0
+needed=" $(echo "$needed" | tr '-' '_') "
+
+# firmware of the drivers that stay (two drivers can share a file)
+keep_fw=""
+for m in amdgpu radeon nouveau i915 xe; do
+	case "$needed" in *" $m "*) keep_fw="$keep_fw
+$(modinfo -k "$version" -F firmware "$m" 2>/dev/null)" ;; esac
+done
+
+for m in amdgpu radeon nouveau i915 xe; do
+	case "$needed" in *" $m "*) continue ;; esac
+	# Hooks only queue modules (manual_add_modules); mkinitramfs copies
+	# them, with their dependencies and firmware, after the last hook. Off
+	# the queue, with the modules that need it (kvmgt needs i915)...
+	if [ -n "${__MODULES_TO_ADD:-}" ] && [ -f "$__MODULES_TO_ADD" ] &&
+	   grep -qx "$m" "$__MODULES_TO_ADD"; then
+		users=$(sed -n "s|^[^:]*/\([^/:]*\)\.ko[^:]*:.*/$m\.ko.*|\1|p" \
+			"/usr/lib/modules/${version}/modules.dep" 2>/dev/null)
+		for u in $m $users; do
+			grep -vx "$u" "$__MODULES_TO_ADD" > "$__MODULES_TO_ADD.gb" || :
+			cat "$__MODULES_TO_ADD.gb" > "$__MODULES_TO_ADD"
+		done
+		rm -f "$__MODULES_TO_ADD.gb"
+		[ "${verbose:-n}" = y ] && echo "gooseberry-plymouth: left out $m $users (no such display controller)"
+	fi
+	# ...and out of the image, if a hook copied it already
+	ko=$(find "${DESTDIR}/usr/lib/modules/${version}" -name "$m.ko*" 2>/dev/null | head -1)
+	[ -n "$ko" ] || continue
+	rm -f "$ko"
+	modinfo -k "$version" -F firmware "$m" 2>/dev/null | while read -r fw; do
+		[ -n "$fw" ] || continue
+		if printf '%s\n' "$keep_fw" | grep -qxF "$fw"; then
+			continue
+		fi
+		rm -f "${DESTDIR}/usr/lib/firmware/$fw" "${DESTDIR}/usr/lib/firmware/$fw".zst \
+			"${DESTDIR}/usr/lib/firmware/$fw".xz
+	done
+done
+# folders the firmware removal emptied
+find "${DESTDIR}/usr/lib/firmware" -depth -type d -empty -delete 2>/dev/null || true
+exit 0

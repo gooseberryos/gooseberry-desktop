@@ -1,0 +1,12 @@
+[Desktop Entry]
+# Gooseberry OS: no print queue applet in the Cocon session. The Printing
+# feature (system-config-printer) brings /etc/xdg/autostart/print-applet.desktop,
+# a Python and GTK tray applet that stays in memory all session (25 MiB
+# measured, 0.6.3 VM) for job notices; GNOME, KDE, Cinnamon, LXDE and Unity
+# leave it out too (its NotShowIn). This entry of the same name hides it.
+# Printers are still set up and their queues shown with Print Settings
+# (system-config-printer), and applications report their own print jobs.
+Type=Application
+Name=Print Queue Applet
+Exec=system-config-printer-applet
+Hidden=true

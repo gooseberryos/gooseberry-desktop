@@ -1,10 +1,17 @@
 # Gooseberry OS boot splash (Plymouth script plugin).
 #
 # The logo on black, a little above the centre, "breathing": its opacity
-# eases from 100 % down to 75 % and back on a 2.6 s sine, starting at full
-# opacity so the hand-over from the firmware and GRUB shows no jump. A thin
-# progress bar below it while the system starts (not at shutdown). The
-# logo stays at full opacity while a disk password or a question is asked.
+# eases from 100 % down to 75 % and back on a 2.6 s sine. The screen
+# before the splash is black (the kernel's console clears GRUB's picture),
+# so logo and bar fade in from black over FADE seconds and the breath
+# starts at full opacity after that. Below the logo while the system
+# starts (not at shutdown), a thin track with a short segment gliding
+# back and forth in step with the breath: the system is busy. It shows no
+# percentage on purpose. Plymouth's own estimate knows nothing about the
+# time spent in the initramfs (no systemd messages there): a filling bar
+# crawled, then stopped at about two thirds when the login screen came.
+# The logo stays at full opacity while a disk password or a question is
+# asked.
 
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
@@ -12,82 +19,92 @@ Window.SetBackgroundBottomColor(0, 0, 0);
 REFRESH_HZ = 50;            # Plymouth calls refresh() about 50 times a second
 PERIOD = 2.6;               # seconds for one fade down and back up
 LOW = 0.75;                 # lowest opacity: a gentle breath
+FADE = 0.6;                 # seconds of the fade-in from black
 BAR_W = 160;
 BAR_H = 4;
-
-W = Window.GetWidth();
-H = Window.GetHeight();
-X0 = Window.GetX();
-Y0 = Window.GetY();
+SEG_W = 40;                 # the gliding segment
 
 logo.image = Image("watermark.png");
 logo.sprite = Sprite(logo.image);
-logo.sprite.SetPosition(X0 + Math.Int((W - logo.image.GetWidth()) / 2),
-                        Y0 + Math.Int(H * 0.45 - logo.image.GetHeight() / 2), 10);
+logo.sprite.SetOpacity(0);
 
-global.ticks = 0;
+global.ticks = 0;           # frames drawn on a screen (none before it is there)
 global.breathing = 1;
 global.opacity = 1;
+global.W = -1;
+global.H = -1;
 
 # ---------- progress bar (boot only) ----------
 bar.show = (Plymouth.GetMode() == "boot" || Plymouth.GetMode() == "updates" ||
             Plymouth.GetMode() == "system-upgrade" || Plymouth.GetMode() == "firmware-upgrade");
-bar.x = X0 + Math.Int((W - BAR_W) / 2);
-bar.y = Y0 + Math.Int(H * 0.56);
 bar.bg = Sprite(Image("progress-bg.png").Scale(BAR_W, BAR_H));
-bar.bg.SetPosition(bar.x, bar.y, 10);
-bar.fg_image = Image("progress-fg.png");
-bar.fg = Sprite();
-bar.fg.SetPosition(bar.x, bar.y, 11);
-global.bar_target = 0;
-global.bar_shown = 0;
-global.bar_px = -1;
-if (!bar.show) {
-  bar.bg.SetOpacity(0);
-}
+bar.bg.SetOpacity(0);
+bar.fg = Sprite(Image("progress-fg.png").Scale(SEG_W, BAR_H));
+bar.fg.SetOpacity(0);
 
-fun progress_callback(duration, progress) {
-  if (progress > global.bar_target)
-    global.bar_target = progress;
+# Positions follow the screen: Plymouth may start on the firmware's
+# frame buffer and move to the graphics driver's screen, in another size.
+fun layout() {
+  global.W = Window.GetWidth();
+  global.H = Window.GetHeight();
+  global.X0 = Window.GetX();
+  global.Y0 = Window.GetY();
+  logo.sprite.SetPosition(global.X0 + Math.Int((global.W - logo.image.GetWidth()) / 2),
+                          global.Y0 + Math.Int(global.H * 0.45 - logo.image.GetHeight() / 2), 10);
+  global.bar.x = global.X0 + Math.Int((global.W - BAR_W) / 2);
+  global.bar.y = global.Y0 + Math.Int(global.H * 0.56);
+  bar.bg.SetPosition(global.bar.x, global.bar.y, 10);
+  global.prompt.y = global.Y0 + Math.Int(global.H * 0.66);
+  global.entry.x = global.X0 + Math.Int((global.W - entry.image.GetWidth()) / 2);
+  global.entry.y = global.prompt.y + 28;
 }
-Plymouth.SetBootProgressFunction(progress_callback);
 
 fun draw_bar() {
   if (!bar.show)
     return;
-  # ease towards the reported progress: no jumps
-  global.bar_shown = global.bar_shown + (global.bar_target - global.bar_shown) * 0.08;
-  px = Math.Int(BAR_W * global.bar_shown);
-  if (px < 1)
-    px = 1;
-  if (px != global.bar_px) {
-    bar.fg.SetImage(bar.fg_image.Scale(px, BAR_H));
-    global.bar_px = px;
-  }
+  # one sweep across and back per breath, easing at both ends: at the
+  # left end when the logo is brightest
+  c = Math.Cos((global.ticks / (REFRESH_HZ * PERIOD) - FADE / PERIOD) * 2 * Math.Pi);
+  bar.fg.SetPosition(global.bar.x + Math.Int((BAR_W - SEG_W) * (1 - c) / 2), global.bar.y, 11);
 }
 
 # ---------- breathing logo ----------
+global.dialog = 0;
 fun refresh_callback() {
+  # nothing to draw on before the first screen shows up
+  if (Window.GetWidth() <= 0)
+    return;
+  if (Window.GetWidth() != global.W || Window.GetHeight() != global.H)
+    layout();
   global.ticks++;
+  # fade-in from black: smoothstep over FADE seconds
+  t = global.ticks / (REFRESH_HZ * FADE);
+  if (t > 1)
+    t = 1;
+  fade = t * t * (3 - 2 * t);
   if (global.breathing) {
-    phase = global.ticks / (REFRESH_HZ * PERIOD) * 2 * Math.Pi;
-    target = (1 + LOW) / 2 + (1 - LOW) / 2 * Math.Cos(phase);
+    # the breath starts after the fade-in, at full opacity
+    phase = global.ticks / (REFRESH_HZ * PERIOD) - FADE / PERIOD;
+    if (phase < 0)
+      phase = 0;
+    target = (1 + LOW) / 2 + (1 - LOW) / 2 * Math.Cos(phase * 2 * Math.Pi);
   } else {
     target = 1;
   }
   # follow the target smoothly, also when breathing stops or starts
   global.opacity = global.opacity + (target - global.opacity) * 0.25;
-  logo.sprite.SetOpacity(global.opacity);
+  logo.sprite.SetOpacity(global.opacity * fade);
+  if (bar.show && !global.dialog) {
+    bar.bg.SetOpacity(fade);
+    bar.fg.SetOpacity(fade);
+  }
   draw_bar();
 }
 Plymouth.SetRefreshFunction(refresh_callback);
 
 # ---------- password and questions (disk encryption) ----------
-prompt.y = Y0 + Math.Int(H * 0.66);
 entry.image = Image("entry.png");
 entry.sprite = Sprite();
-entry.x = X0 + Math.Int((W - entry.image.GetWidth()) / 2);
-entry.y = prompt.y + 28;
 lock.image = Image("lock.png");
 lock.sprite = Sprite();
 bullet.image = Image("bullet.png");
@@ -104,14 +121,17 @@ fun hide_dialog() {
 }
 
 fun show_dialog(text) {
+  if (Window.GetWidth() != global.W || Window.GetHeight() != global.H)
+    layout();
   global.breathing = 0;
+  global.dialog = 1;
   if (bar.show) {
     bar.bg.SetOpacity(0);
     bar.fg.SetOpacity(0);
   }
   img = Image.Text(text, 0.84, 0.86, 0.88, 1, "Cantarell 11");
   prompt.sprite.SetImage(img);
-  prompt.sprite.SetPosition(X0 + Math.Int((W - img.GetWidth()) / 2), prompt.y, 20);
+  prompt.sprite.SetPosition(global.X0 + Math.Int((global.W - img.GetWidth()) / 2), prompt.y, 20);
   prompt.sprite.SetOpacity(1);
   entry.sprite.SetImage(entry.image);
   entry.sprite.SetPosition(entry.x, entry.y, 20);
@@ -157,10 +177,7 @@ Plymouth.SetDisplayQuestionFunction(display_question_callback);
 fun display_normal_callback() {
   hide_dialog();
   global.breathing = 1;
-  if (bar.show) {
-    bar.bg.SetOpacity(1);
-    bar.fg.SetOpacity(1);
-  }
+  global.dialog = 0;     # the refresh shows the bar again
 }
 Plymouth.SetDisplayNormalFunction(display_normal_callback);
 
@@ -168,9 +185,12 @@ Plymouth.SetDisplayNormalFunction(display_normal_callback);
 message.sprite = Sprite();
 message.sprite.SetPosition(0, 0, 20);
 fun message_callback(text) {
+  if (Window.GetWidth() != global.W || Window.GetHeight() != global.H)
+    layout();
   img = Image.Text(text, 0.6, 0.64, 0.68, 1, "Cantarell 11");
   message.sprite.SetImage(img);
-  message.sprite.SetPosition(X0 + Math.Int((W - img.GetWidth()) / 2), Y0 + Math.Int(H * 0.75), 20);
+  message.sprite.SetPosition(global.X0 + Math.Int((global.W - img.GetWidth()) / 2),
+                            global.Y0 + Math.Int(global.H * 0.75), 20);
 }
 Plymouth.SetMessageFunction(message_callback);
 

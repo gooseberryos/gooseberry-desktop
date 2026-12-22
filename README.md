@@ -42,8 +42,10 @@ make everything light or dark.
 
 ## Boot
 
-- Plymouth theme `gooseberry` (logo and a thin progress bar on black), the Plymouth default
-  through a diversion of `plymouthd.defaults`.
+- Plymouth theme `gooseberry` (script plugin): the logo on black fades in, then breathes;
+  below it a short segment glides along a thin track (no percentage: Plymouth's estimate
+  knows nothing of the initramfs, so a filling bar crawled and stopped at about two thirds).
+  The Plymouth default through a diversion of `plymouthd.defaults`.
 - GRUB theme `gooseberry` (`boot-src/make-grub-theme.py`): the dark wallpaper, the logo and
   the menu with a green highlight. The postinst copies it to `/boot/grub/themes`, readable by
   GRUB even with an encrypted root, and `/etc/default/grub.d/gooseberry-splash.cfg` sets
@@ -51,6 +53,15 @@ make everything light or dark.
   way to the splash).
 - `/etc/grub.d/05_gooseberry_quiet` hides Debian's "Loading Linux ..." lines between the menu
   and the splash (black text from the start of the boot entry on).
+- The initramfs hook `gooseberry-plymouth` leaves out the drivers of graphics chips the
+  computer does not have (amdgpu, radeon, nouveau, i915, xe) and so their firmware, which
+  Debian's plymouth hook adds for the splash: 94 -> 65 MB on a machine without AMD graphics,
+  less for GRUB to read (and decrypt) on a black screen. Not for live systems, MODULES other
+  than `most`, or `GOOSEBERRY_INITRAMFS_GPU=all`.
+- The GRUB menu entries say "Gooseberry OS GNU/Linux" (gooseberry-base,
+  `/etc/default/grub.d/gooseberry-distributor.cfg`): only `grub-mkconfig` gets the name from
+  os-release; `grub-install` and the GRUB and shim postinsts keep Debian's, which picks the
+  EFI directory `/EFI/debian` that Debian's signed GRUB needs for Secure Boot.
 
 ## How the defaults are set
 
