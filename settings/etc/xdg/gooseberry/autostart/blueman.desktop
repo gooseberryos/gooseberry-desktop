@@ -1,0 +1,13 @@
+[Desktop Entry]
+# Gooseberry OS: no Blueman applet in the Cocon session. The Bluetooth
+# feature brings /etc/xdg/autostart/blueman.desktop, a Python and GTK
+# applet that stayed in memory all session (34 MiB, plus 10 MiB for the
+# obexd it starts; 0.6.3 VM) with its tray icon already off: the panel
+# has its own Bluetooth icon and cocon-ctrl answers pairing requests
+# (cocon r259-8). Blueman's manager (Devices in the quick settings) starts
+# the applet itself while it is open and stops it when it closes.
+# This entry of the same name hides the system one; other desktops keep it.
+Type=Application
+Name=Blueman Applet
+Exec=blueman-applet
+NotShowIn=Cocon;

@@ -114,6 +114,23 @@ one notification per new count. apt's own `apt-daily.timer` refreshes the packag
 
 zram-tools gives a compressed swap in RAM (Debian defaults: lz4, half of the RAM, at most 512 MiB).
 
+Nothing stays in memory that the Cocon session does not need:
+
+- `autostart/blueman.desktop` (`NotShowIn=Cocon`): no Blueman applet (34 MiB of Python). cocon-ctrl
+  is the Bluetooth pairing agent (cocon patch 0042). Blueman's manager starts the applet while it
+  is open; `/usr/lib/systemd/user/blueman-applet.service.d/gooseberry-obex.conf` stops obexd with
+  it (10.5 MiB), unless a file is being sent.
+- `autostart/print-applet.desktop`: no print queue applet (25 MiB) when Printing is installed.
+- `/usr/lib/systemd/system/ModemManager.service.d/gooseberry-on-demand.conf` and
+  `/usr/lib/udev/rules.d/80-gooseberry-modem.rules`: ModemManager (6.3 MiB) runs only when a modem
+  port is there, at boot or plugged in later.
+- `/usr/share/X11/xorg.conf.d/20-gooseberry-no-3d.conf`: no glamor on virtual graphics cards
+  without 3D (QEMU, VBoxVGA, Hyper-V, QXL). Xorg refused glamor on llvmpipe anyway; the attempt
+  left 27 MiB of LLVM and Mesa pages in Xorg.
+
+Language is not the lever: an empty GTK 3 window takes 8.4 MiB in C and 23.3 MiB in Python, and
+the Cocon tools are C already. The savings are in what runs at all.
+
 ## Tests
 
 `../gooseberry-tests/run.sh --desktop` installs these packages in a KVM virtual machine with 2 GB of

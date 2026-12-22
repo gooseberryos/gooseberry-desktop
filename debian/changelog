@@ -19,8 +19,21 @@ gooseberry-desktop (0.6.4) unstable; urgency=medium
   * gooseberry-settings: no print queue applet (system-config-printer-applet,
     25 MiB of Python) in the Cocon session when Printing is installed;
     GNOME, KDE, Cinnamon and LXDE leave it out too.
+  * gooseberry-settings: no Blueman applet in the Cocon session when
+    Bluetooth is installed (34 MiB of Python, plus 10 MiB for the obexd it
+    started). cocon-ctrl answers pairing requests (cocon r259-8, now
+    required); Blueman's manager (Devices) starts the applet while it is
+    open, and obexd stops with it. Receiving files works while Devices is
+    open.
+  * gooseberry-settings: ModemManager starts only when there is a modem
+    port (QMI/MBIM, USB serial, PCIe WWAN, Bluetooth dial-up), at boot or
+    when one is plugged in; 6.3 MiB less on computers without one.
+  * gooseberry-settings: no glamor on virtual graphics cards without 3D
+    (QEMU, VirtualBox VBoxVGA, Hyper-V, QXL): Xorg refused glamor on the
+    software renderer anyway, but loading it for the attempt cost
+    27 MiB (Xorg 67.5 -> 40.1 MiB at the login screen in the test VM).
 
- -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 22 Dec 2026 12:00:00 +0530
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 22 Dec 2026 15:00:00 +0530
 
 gooseberry-desktop (0.6.3) unstable; urgency=medium
 

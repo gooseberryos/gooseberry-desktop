@@ -1,0 +1,8 @@
+# Gooseberry OS: start ModemManager when a modem port appears (it starts
+# at boot only when one is there already, see
+# /usr/lib/systemd/system/ModemManager.service.d/gooseberry-on-demand.conf).
+ACTION!="add", GOTO="gooseberry_modem_end"
+SUBSYSTEM=="usbmisc", KERNEL=="cdc-wdm*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ModemManager.service"
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*|ttyACM*|rfcomm*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ModemManager.service"
+SUBSYSTEM=="wwan", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ModemManager.service"
+LABEL="gooseberry_modem_end"

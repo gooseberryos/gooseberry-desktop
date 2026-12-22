@@ -49,7 +49,7 @@ Description: Gooseberry OS system identity
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261215.r259-2),
+Depends: cocon (>= 0~hg20261215.r259-8),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,
@@ -81,7 +81,12 @@ Description: Gooseberry OS default settings
   - no drivers for obsolete hardware (floppy, parallel port, ISDN, ATM,
     ARCnet, FDDI, amateur radio, AppleTalk, X.25, gameport): left out of
     new kernel packages by a dpkg path-exclude and kept from loading in
-    the current one; no PC speaker beep.
+    the current one; no PC speaker beep;
+  - less memory: no Blueman applet in the session (cocon-ctrl answers
+    Bluetooth pairing requests; the applet and obexd run only while
+    Blueman's manager is open), no print queue applet, ModemManager only
+    when a mobile broadband modem is there, no glamor attempt on virtual
+    graphics cards without 3D.
  .
  Defaults of other packages live in /etc/xdg/gooseberry, which comes
  first in XDG_CONFIG_DIRS; no file of another package is changed.
