@@ -226,6 +226,12 @@ class Feature:
         self.detect = sec.get("detect", "")
 
     def installed(self):
+        """Installed through Optional Features (the helper's record, see
+        /usr/libexec/gooseberry/features) and its packages still there.
+        Packages that were there before are not the feature's: unticking
+        it never removes them."""
+        if not os.path.exists(os.path.join("/var/lib/gooseberry/features", self.id)):
+            return False
         try:
             out = subprocess.run(
                 ["dpkg-query", "-W", "-f", "${db:Status-Status}\n"] + self.packages,

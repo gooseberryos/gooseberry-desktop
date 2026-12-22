@@ -32,6 +32,13 @@ gooseberry-desktop (0.6.4) unstable; urgency=medium
     (QEMU, VirtualBox VBoxVGA, Hyper-V, QXL): Xorg refused glamor on the
     software renderer anyway, but loading it for the attempt cost
     27 MiB (Xorg 67.5 -> 40.1 MiB at the login screen in the test VM).
+  * gooseberry-welcome: unticking a feature removes only the packages that
+    feature installed. Each install records them in
+    /var/lib/gooseberry/features/NAME; packages installed before (Git
+    added by hand, then the Git feature ticked for openssh-client) stay.
+    Optional Features shows a feature as installed when it has a record.
+    Upgrades write the records of features installed earlier from apt's
+    history (the helper's own runs).
 
  -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 22 Dec 2026 15:00:00 +0530
 

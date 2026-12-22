@@ -3,11 +3,20 @@
 
   pkexec /usr/libexec/gooseberry/features install|remove FEATURE...
   pkexec /usr/libexec/gooseberry/features apply [+]FEATURE... -FEATURE...
+  /usr/libexec/gooseberry/features migrate     (gooseberry-welcome postinst)
 
 apply installs the features named bare or with "+" and removes those
 named with "-", in one run after one password (removals first). Packages
 a removed feature shares with a feature that stays or is being installed
 are kept.
+
+A feature removes only the packages it installed: each install writes the
+packages that were not there before to /var/lib/gooseberry/features/NAME
+(the record; Welcome shows a feature as installed when it has one), and
+the removal takes those and deletes the record. Git installed by hand
+stays when the Git feature, ticked to add openssh-client, is unticked.
+migrate writes the records of features installed before 0.6.4 from apt's
+history: the packages this helper's own apt runs asked for.
 
 Each FEATURE is a group of /usr/share/gooseberry/features.conf (not a
 profile: group); nothing else is accepted, so the caller (Welcome, through
@@ -36,6 +45,8 @@ to finish instead of failing at once; Welcome shows that it waits.
 """
 import configparser
 import fcntl
+import glob
+import gzip
 import os
 import shlex
 import shutil
@@ -50,6 +61,8 @@ SOURCES_OUT = "/etc/apt/sources.list.d"
 DEBIAN_KEYRING = "/usr/share/keyrings/debian-archive-keyring.gpg"
 LOCKS = ["/var/lib/dpkg/lock-frontend", "/var/lib/apt/lists/lock"]
 LOCK_WAIT = 300   # seconds to wait for another package manager
+RECORDS = "/var/lib/gooseberry/features"
+HISTORY = "/var/log/apt/history.log"
 
 
 def say(*words):
@@ -188,7 +201,38 @@ def add_source(name):
     os.chmod(os.path.join(SOURCES_OUT, "gooseberry-%s.sources" % name), 0o644)
 
 
-def install(feats, lo=0, hi=100):
+def record_path(name):
+    return os.path.join(RECORDS, name)
+
+
+def read_record(name):
+    """Packages the feature installed, or None without a record."""
+    try:
+        with open(record_path(name)) as f:
+            return [l.strip() for l in f if l.strip() and not l.startswith("#")]
+    except FileNotFoundError:
+        return None
+
+
+def write_record(name, pkgs):
+    os.makedirs(RECORDS, exist_ok=True)
+    tmp = record_path(name) + ".tmp"
+    with open(tmp, "w") as f:
+        f.write("# packages the %s feature installed (gooseberry features)\n" % name)
+        f.writelines(p + "\n" for p in sorted(set(pkgs)))
+    os.chmod(tmp, 0o644)
+    os.rename(tmp, record_path(name))
+
+
+def present(pkgs):
+    """The packages of pkgs that are installed now."""
+    out = subprocess.run(["dpkg-query", "-W", "-f", "${Package} ${db:Status-Status}\n"]
+                         + list(pkgs), capture_output=True, text=True).stdout
+    return {l.split()[0] for l in out.splitlines() if l.endswith(" installed")}
+
+
+def install(feats, lo=0, hi=100, handed=frozenset()):
+    """handed: packages a feature removed in the same run kept for these"""
     sources_changed = False
     for _n, f in feats:
         for line in listing(f.get("debconf")):
@@ -212,7 +256,11 @@ def install(feats, lo=0, hi=100):
         apt(["update"], at(2), at(15))
     for _n, f in feats:
         run(f.get("before-install"))
+    before = present(pkgs)
     apt(["install", "--no-install-recommends"] + pkgs, at(15), at(97))
+    for n, f in feats:
+        added = [p for p in listing(f.get("packages")) if p not in before or p in handed]
+        write_record(n, added + (read_record(n) or []))
     for _n, f in feats:
         run(f.get("after-install"))
 
@@ -268,13 +316,32 @@ def not_needed(pkgs):
     return pkgs
 
 
-def remove(feats, keep=frozenset(), lo=0, hi=100):
+def remove(cp, feats, keep=frozenset(), lo=0, hi=100):
     at = lambda pc: lo + (hi - lo) * pc // 100
     for _n, f in feats:
         run(f.get("before-remove"))
-    pkgs = not_needed(p for _n, f in feats for p in listing(f.get("packages")) if p not in keep)
+    # only what the features installed (all their packages for a record
+    # that could not be made: no history of the install)
+    ours = []
+    for n, f in feats:
+        rec = read_record(n)
+        ours += [p for p in (listing(f.get("packages")) if rec is None else rec)
+                 if p in listing(f.get("packages"))]
+    # a package kept for another installed feature now belongs to it
+    for n in cp.sections():
+        rec = read_record(n)
+        if rec is not None and n not in {m for m, _f in feats}:
+            took = [p for p in ours if p in keep and p in listing(cp[n].get("packages"))]
+            if took:
+                write_record(n, rec + took)
+    pkgs = not_needed(p for p in dict.fromkeys(ours) if p not in keep)
     if pkgs:
         apt(["remove", "--autoremove"] + pkgs, at(5), at(95))
+    for n, _f in feats:
+        try:
+            os.unlink(record_path(n))
+        except FileNotFoundError:
+            pass
     for _n, f in feats:
         if f.get("apt-source"):
             try:
@@ -282,6 +349,7 @@ def remove(feats, keep=frozenset(), lo=0, hi=100):
                                        "gooseberry-%s.sources" % f.get("apt-source").strip()))
             except FileNotFoundError:
                 pass
+    return set(ours) & set(keep)
 
 
 def feature(cp, name):
@@ -292,7 +360,51 @@ def feature(cp, name):
     return (name, cp[name])
 
 
+def helper_history():
+    """Packages this helper's apt runs asked for (not their dependencies),
+    from apt's history logs, newest rotated ones included."""
+    asked = set()
+    for path in sorted(glob.glob(HISTORY + "*")):
+        opener = gzip.open if path.endswith(".gz") else open
+        try:
+            with opener(path, "rt", errors="replace") as f:
+                ours = False
+                for line in f:
+                    if line.startswith("Commandline:"):
+                        ours = ("APT::Status-Fd" in line
+                                and " install --no-install-recommends " in line)
+                    elif ours and line.startswith("Install:"):
+                        # pkg:amd64 (1.0), dep:amd64 (2.0, automatic), ...
+                        for item in line[8:].split("), "):
+                            if "automatic" not in item:
+                                asked.add(item.strip().split(":")[0].split(" ")[0])
+        except OSError:
+            pass
+    return asked
+
+
+def migrate():
+    """Records for the features installed before 0.6.4 (no record yet):
+    their packages that this helper installed, by apt's history."""
+    cp = configparser.ConfigParser(interpolation=None)
+    cp.read(CONF)
+    asked = None
+    for n in cp.sections():
+        pk = listing(cp[n].get("packages"))
+        if n.startswith("profile:") or not pk or read_record(n) is not None:
+            continue
+        if installed(pk):
+            if asked is None:
+                asked = helper_history()
+            write_record(n, [p for p in pk if p in asked])
+
+
 def main():
+    if sys.argv[1:] == ["migrate"]:
+        if os.geteuid() != 0:
+            fail("must run as root", 2)
+        migrate()
+        return
     if len(sys.argv) < 3 or sys.argv[1] not in ("install", "remove", "apply"):
         fail("usage: features install|remove FEATURE... | apply [+]FEATURE... -FEATURE...", 2)
     if os.geteuid() != 0:
@@ -313,10 +425,11 @@ def main():
     os.environ["PATH"] = "/usr/sbin:/usr/bin:/sbin:/bin"
     # removals first (they free space), as one share of the bar by count
     split = 100 * len(drop) // max(1, len(add) + len(drop))
+    handed = set()
     if drop:
-        remove(drop, kept_packages(cp, drop, add), 0, split)
+        handed = remove(cp, drop, kept_packages(cp, drop, add), 0, split)
     if add:
-        install(add, split, 100)
+        install(add, split, 100, handed)
     say("progress", 100, "Done")
     say("done")
 
