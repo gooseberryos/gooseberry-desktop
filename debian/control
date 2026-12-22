@@ -49,7 +49,7 @@ Description: Gooseberry OS system identity
 
 Package: gooseberry-settings
 Architecture: all
-Depends: cocon (>= 0~hg20261215.r259-8),
+Depends: cocon (>= 0~hg20261215.r259-9),
          gooseberry-theme (= ${source:Version}),
          fonts-cantarell,
          adwaita-icon-theme,

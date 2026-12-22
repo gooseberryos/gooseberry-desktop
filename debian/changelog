@@ -1,3 +1,15 @@
+gooseberry-desktop (0.6.5) unstable; urgency=medium
+
+  * gooseberry-settings: Software Update in the app menu
+    (gooseberry-software-update.desktop) installs the available updates in
+    a terminal, as the notification's button did. The update notification
+    opens it when clicked, from the popup or later from the notification
+    history (cocon-panel hint x-cocon-open-entry, cocon r259-9); before,
+    its button worked only while the popup was on screen, about 5 seconds,
+    and nothing stays running for it now. Needs cocon r259-9.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 22 Dec 2026 20:45:00 +0530
+
 gooseberry-desktop (0.6.4) unstable; urgency=medium
 
   * gooseberry-base: the GRUB menu says "Gooseberry OS GNU/Linux" instead
