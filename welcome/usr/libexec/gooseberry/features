@@ -78,6 +78,14 @@ def listing(value):
     return [v.strip() for v in (value or "").split(";") if v.strip()]
 
 
+def core_packages(f):
+    """The packages a feature needs to count as installed: not those a
+    later version added (added-packages), which an install made before
+    does not have yet."""
+    later = listing(f.get("added-packages"))
+    return [p for p in listing(f.get("packages")) if p not in later]
+
+
 def lists_age():
     """Seconds since the last apt-get update (a big number if never)."""
     try:
@@ -281,7 +289,7 @@ def kept_packages(cp, removing, installing):
         if n.startswith("profile:") or n in names:
             continue
         pk = listing(cp[n].get("packages"))
-        if n in {m for m, _f in installing} or (pk and installed(pk)):
+        if n in {m for m, _f in installing} or (pk and installed(core_packages(cp[n]))):
             keep.update(pk)
     return keep
 
@@ -393,7 +401,7 @@ def migrate():
         pk = listing(cp[n].get("packages"))
         if n.startswith("profile:") or not pk or read_record(n) is not None:
             continue
-        if installed(pk):
+        if installed(core_packages(cp[n])):
             if asked is None:
                 asked = helper_history()
             write_record(n, [p for p in pk if p in asked])

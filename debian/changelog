@@ -1,3 +1,14 @@
+gooseberry-desktop (0.6.7) unstable; urgency=medium
+
+  * gooseberry-welcome: Printing and Scanner install ipp-usb, so USB
+    printers and scanners that need no driver (IPP over USB) work; only
+    network ones did before. It starts at once for a printer that is
+    already plugged in. Where Printing or Scanner is installed, Optional
+    Features keeps it ticked and offers the update (features.conf:
+    added-packages).
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Sat, 26 Dec 2026 21:00:00 +0530
+
 gooseberry-desktop (0.6.6) unstable; urgency=medium
 
   * gooseberry-theme: a smaller GTK 3 style sheet. Every GTK 3 program

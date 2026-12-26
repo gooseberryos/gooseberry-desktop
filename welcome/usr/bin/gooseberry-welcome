@@ -223,22 +223,33 @@ class Feature:
         self.description = sec.get("description", "")
         self.icon = sec.get("icon", "application-x-addon-symbolic")
         self.packages = [p.strip() for p in sec.get("packages", "").split(";") if p.strip()]
+        # packages a later version added to the feature (features.conf)
+        self.added = [p.strip() for p in sec.get("added-packages", "").split(";") if p.strip()]
         self.detect = sec.get("detect", "")
 
     def installed(self):
         """Installed through Optional Features (the helper's record, see
         /usr/libexec/gooseberry/features) and its packages still there.
         Packages that were there before are not the feature's: unticking
-        it never removes them."""
+        it never removes them. Packages a later version added do not
+        count: see incomplete."""
         if not os.path.exists(os.path.join("/var/lib/gooseberry/features", self.id)):
             return False
+        return self.have([p for p in self.packages if p not in self.added])
+
+    def incomplete(self):
+        """Installed before a later version added packages to it."""
+        return bool(self.added) and self.installed() and not self.have(self.added)
+
+    @staticmethod
+    def have(pkgs):
         try:
             out = subprocess.run(
-                ["dpkg-query", "-W", "-f", "${db:Status-Status}\n"] + self.packages,
+                ["dpkg-query", "-W", "-f", "${db:Status-Status}\n"] + pkgs,
                 capture_output=True, text=True).stdout.split()
         except OSError:
             return False
-        return len(out) == len(self.packages) and all(s == "installed" for s in out)
+        return len(out) == len(pkgs) and all(s == "installed" for s in out)
 
     def suggested(self):
         if not self.detect or not os.path.isdir(self.detect):
@@ -294,6 +305,7 @@ class Welcome(Gtk.ApplicationWindow):
         self.picked = saved_profiles()
         self.manual = {}       # feature id -> ticked, for boxes changed by hand
         self.inst = {}         # feature id -> installed (dpkg), see refresh_installed
+        self.incomplete = set()   # ids of installed features that lack new packages
         self.refresh_installed()
         self.connect("destroy", self.mark_seen)
         self.connect("key-press-event", self.on_key)
@@ -354,7 +366,7 @@ class Welcome(Gtk.ApplicationWindow):
     def go(self, step):
         i = self.PAGES.index(self.stack.get_visible_child_name()) + step
         if i >= len(self.PAGES):
-            if self.pending() != ([], []) and not self.ask_apply():
+            if self.changed() and not self.ask_apply():
                 return
             self.finish()
             return
@@ -542,6 +554,7 @@ class Welcome(Gtk.ApplicationWindow):
 
     def refresh_installed(self):
         self.inst = {f.id: f.installed() for f in self.features}
+        self.incomplete = {f.id for f in self.features if f.incomplete()}
 
     def default(self, fid):
         """Ticked unless changed by hand: installed, or picked by a profile."""
@@ -551,10 +564,16 @@ class Welcome(Gtk.ApplicationWindow):
         return self.manual.get(fid, self.default(fid))
 
     def pending(self):
-        """(features to install, features to remove), in list order."""
-        adds = [f for f in self.features if self.ticked(f.id) and not self.inst.get(f.id)]
+        """(features to install or complete, features to remove), in list order."""
+        adds = [f for f in self.features if self.ticked(f.id)
+                and (not self.inst.get(f.id) or f.id in self.incomplete)]
         drops = [f for f in self.features if not self.ticked(f.id) and self.inst.get(f.id)]
         return adds, drops
+
+    def changed(self):
+        """Something was picked or unticked; an offered update alone is not."""
+        adds, drops = self.pending()
+        return bool(drops) or any(f.id not in self.incomplete for f in adds)
 
     @staticmethod
     def names(feats):
@@ -563,8 +582,12 @@ class Welcome(Gtk.ApplicationWindow):
 
     def summary(self, adds, drops):
         parts = []
-        if adds:
-            parts.append("Install %s." % self.names(adds))
+        new = [f for f in adds if f.id not in self.incomplete]
+        more = [f for f in adds if f.id in self.incomplete]
+        if new:
+            parts.append("Install %s." % self.names(new))
+        if more:
+            parts.append("Update %s." % self.names(more))
         if drops:
             parts.append("Remove %s." % self.names(drops))
         return " ".join(parts)
@@ -585,6 +608,9 @@ class Welcome(Gtk.ApplicationWindow):
             if on and not inst:
                 tag.set_text("PICKED FOR YOU" if f.id in want and f.id not in self.manual
                              else "WILL BE INSTALLED")
+                tag.show()
+            elif on and f.id in self.incomplete:
+                tag.set_text("WILL BE UPDATED")
                 tag.show()
             elif inst and not on:
                 tag.set_text("WILL BE REMOVED")
