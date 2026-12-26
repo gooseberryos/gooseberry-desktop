@@ -1,5 +1,11 @@
 gooseberry-desktop (0.6.7) unstable; urgency=medium
 
+  * gooseberry-settings: Software Update is a window, not a terminal. It
+    lists the available updates, security first, with their size and
+    versions; the user ticks what to install and gives the password once.
+    Packages that need each other are updated together, nothing is removed,
+    and a package left out is offered again next time.
+  * The update notification counts the packages this window lists.
   * gooseberry-welcome: Printing and Scanner install ipp-usb, so USB
     printers and scanners that need no driver (IPP over USB) work; only
     network ones did before. It starts at once for a printer that is

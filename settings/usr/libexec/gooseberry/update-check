@@ -6,20 +6,23 @@
 # apt-daily.timer refreshes the package lists once a day
 # (/etc/apt/apt.conf.d/20gooseberry-periodic: Debian leaves it off).
 #
+# Counts installed packages, as Software Update lists them (one that comes
+# new with an update is not counted). Software Update writes the count it has
+# shown to the same file, so packages left out there are not told again.
+#
 # GOOSEBERRY_UPDATES=<n> replaces the apt count (tests).
 # With cocon-panel's x-cocon-open-entry hint (cocon patch 0044) the panel
 # opens Software Update itself, from the popup or the history, and nothing
 # stays running. Without it (another notification server):
-# update-check --notify BODY, which waits for its "Install Updates" button
+# update-check --notify BODY, which waits for its "Show Updates" button
 # apart from the short timer job.
 set -u
 
 if [ "${1:-}" = --notify ]; then
 	act=$(notify-send --app-name="Gooseberry OS" --icon=cocon-update \
-		--action=install="Install Updates" "Updates available" "${2:-}")
+		--action=install="Show Updates" "Updates available" "${2:-}")
 	if [ "$act" = install ]; then
-		exec x-terminal-emulator -T "Updating Gooseberry OS" \
-			-e /usr/libexec/gooseberry/install-updates
+		exec /usr/libexec/gooseberry/software-update
 	fi
 	exit 0
 fi
@@ -30,7 +33,7 @@ state=$state_dir/updates-notified
 if [ -n "${GOOSEBERRY_UPDATES:-}" ]; then
 	n=$GOOSEBERRY_UPDATES
 else
-	n=$(LC_ALL=C apt-get -s -o Debug::NoLocking=1 --with-new-pkgs upgrade 2>/dev/null | grep -c '^Inst ')
+	n=$(LC_ALL=C apt-get -s -o Debug::NoLocking=1 --with-new-pkgs upgrade 2>/dev/null | grep -c '^Inst [^ ]* \[')
 fi
 last=$(cat "$state" 2>/dev/null || echo 0)
 

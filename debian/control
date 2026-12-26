@@ -60,6 +60,11 @@ Depends: cocon (>= 0~hg20261215.r259-9),
          xfce4-terminal,
          network-manager,
          rfkill,
+         python3,
+         python3-gi,
+         gir1.2-gtk-3.0,
+         pkexec,
+         polkitd,
          ${misc:Depends}
 Recommends: nm-connection-editor,
             network-manager-config-connectivity-debian
@@ -77,7 +82,8 @@ Description: Gooseberry OS default settings
   - tap to click and natural scrolling on touchpads;
   - compressed swap in RAM (zram);
   - a notification when package updates are available (systemd user
-    timer, no daemon);
+    timer, no daemon), and Software Update, a window that lists them to
+    choose from;
   - no drivers for obsolete hardware (floppy, parallel port, ISDN, ATM,
     ARCnet, FDDI, amateur radio, AppleTalk, X.25, gameport): left out of
     new kernel packages by a dpkg path-exclude and kept from loading in

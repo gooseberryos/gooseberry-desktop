@@ -110,9 +110,16 @@ after picom starts may stay invisible. The backend in use is written to
 runs `/usr/libexec/gooseberry/update-check`. It counts what `apt upgrade` would install and shows
 one notification per new count. A click on it, on the popup or later in the notification history
 under the clock, opens **Software Update** (`gooseberry-software-update.desktop`, also in the app
-menu): a terminal that runs `/usr/libexec/gooseberry/install-updates` (`sudo apt-get update` and
-`upgrade`). The panel opens the app itself (cocon-panel hint `x-cocon-open-entry`), so no process
+menu). The panel opens the app itself (cocon-panel hint `x-cocon-open-entry`), so no process
 waits for the click. apt's own `apt-daily.timer` refreshes the package lists.
+
+**Software Update** (`/usr/libexec/gooseberry/software-update`, Python and GTK 3) lists the
+updates, security first, all ticked, without a password. Update runs
+`/usr/libexec/gooseberry/update-helper` as root (pkexec, action `org.gooseberryos.update`): it
+refreshes the lists, takes only packages apt itself would upgrade, brings what they need, never
+removes a package, and keeps the "installed automatically" marks. A package left out is offered
+again next time. The window cannot be closed while it installs, and the helper finishes even if
+the session ends.
 
 ## Memory
 

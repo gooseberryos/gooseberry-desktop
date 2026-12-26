@@ -2,9 +2,10 @@
 Type=Application
 Name=Software Update
 GenericName=Software Update
-Comment=Install the available updates of Gooseberry OS
-Exec=x-terminal-emulator -T "Updating Gooseberry OS" -e /usr/libexec/gooseberry/install-updates
+Comment=See and install the available updates
+Exec=/usr/libexec/gooseberry/software-update
 Icon=cocon-update
 Categories=System;PackageManager;
 Keywords=update;upgrade;apt;packages;security;
 StartupNotify=false
+StartupWMClass=gooseberry-software-update

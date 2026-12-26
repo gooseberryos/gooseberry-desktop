@@ -1,0 +1,181 @@
+#!/usr/bin/python3 -I
+"""Refresh the package lists or install chosen updates, as root.
+
+  pkexec /usr/libexec/gooseberry/update-helper refresh
+  pkexec /usr/libexec/gooseberry/update-helper install PACKAGE...
+
+For Software Update (/usr/libexec/gooseberry/software-update). install takes
+only packages that apt itself would upgrade now, so the caller cannot ask for
+anything else; what they need comes with them, and nothing is ever removed.
+A package that was installed automatically stays marked so.
+
+Progress goes to standard output, one line each:
+
+  progress PERCENT TEXT
+  done
+  error TEXT
+
+It waits for another package manager to finish, and goes on to the end when
+nobody reads its output any more (the window or the session went away).
+The apt part is the same as in the features helper of gooseberry-welcome.
+"""
+import fcntl
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+LOCKS = ["/var/lib/dpkg/lock-frontend", "/var/lib/apt/lists/lock"]
+LOCK_WAIT = 300   # seconds to wait for another package manager
+STAMP = "/var/lib/apt/periodic/update-stamp"   # apt-daily's, "last checked"
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LC_ALL": "C.UTF-8",
+       "DEBIAN_FRONTEND": "noninteractive", "APT_LISTCHANGES_FRONTEND": "none"}
+
+
+def say(*words):
+    try:
+        print(" ".join(str(w) for w in words), flush=True)
+    except OSError:     # nobody listens: finish the work all the same
+        os.dup2(os.open(os.devnull, os.O_WRONLY), 1)
+
+
+def fail(text, code=1):
+    say("error", text)
+    sys.exit(code)
+
+
+def locked(path):
+    """True when another process holds this apt/dpkg lock."""
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o640)
+    except OSError:
+        return False
+    try:
+        fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.lockf(fd, fcntl.LOCK_UN)
+        return False
+    except OSError:
+        return True
+    finally:
+        os.close(fd)
+
+
+def wait_for_locks(pc):
+    start = time.time()
+    told = False
+    while any(locked(p) for p in LOCKS):
+        if time.time() - start > LOCK_WAIT:
+            fail("Another software update is still running. Try again later.")
+        if not told:
+            say("progress", pc, "Waiting for another software update to finish")
+            told = True
+        time.sleep(1)
+
+
+def apt(args, lo, hi):
+    """Run apt-get, turning its status lines into progress lo..hi. Returns
+    None, or the reason it failed."""
+    wait_for_locks(lo)
+    r, w = os.pipe()
+    with tempfile.TemporaryFile() as errors:
+        p = subprocess.Popen(
+            ["apt-get", "-y", "-q", "-o", "APT::Status-Fd=%d" % w,
+             "-o", "DPkg::Lock::Timeout=%d" % LOCK_WAIT,
+             "-o", "Dpkg::Options::=--force-confdef",
+             "-o", "Dpkg::Options::=--force-confold"] + args,
+            pass_fds=(w,), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=errors, env=ENV)
+        os.close(w)
+        with os.fdopen(r, errors="replace") as status:
+            for line in status:
+                # dlstatus:1:12.5:Retrieving file 3 of 9 / pmstatus:pkg:40:Unpacking pkg
+                parts = line.rstrip("\n").split(":", 3)
+                if len(parts) != 4 or parts[0] not in ("dlstatus", "pmstatus"):
+                    continue
+                try:
+                    pc = float(parts[2])
+                except ValueError:
+                    continue
+                pc = pc * 0.4 if parts[0] == "dlstatus" else 40 + pc * 0.6
+                say("progress", int(lo + (hi - lo) * pc / 100), parts[3])
+        if p.wait() == 0:
+            return None
+        errors.seek(0)
+        lines = errors.read().decode("utf-8", "replace").splitlines()
+    told = [l[2:].strip() for l in lines if l.startswith("E:")]
+    return told[0] if told else "apt-get failed"
+
+
+def refresh(lo, hi):
+    err = apt(["-o", "APT::Update::Error-Mode=any", "update"], lo, hi)
+    if not err:
+        try:
+            os.makedirs(os.path.dirname(STAMP), exist_ok=True)
+            with open(STAMP, "a"):
+                os.utime(STAMP)
+        except OSError:
+            pass
+    return err
+
+
+def upgradable():
+    """The installed packages that apt would upgrade now."""
+    out = subprocess.run(
+        ["apt-get", "-s", "-o", "Debug::NoLocking=1", "--with-new-pkgs", "upgrade"],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=ENV, text=True).stdout
+    return set(re.findall(r"^Inst (\S+) \[", out, re.M))
+
+
+def install(names):
+    """Refresh the lists, then upgrade names and what they need."""
+    allowed = upgradable()
+    for n in names:
+        if n not in allowed:
+            fail("%s is not an available update" % n[:60], 2)
+    # an interrupted run before (power loss) stops apt until it is finished
+    if any(f.isdigit() for f in os.listdir("/var/lib/dpkg/updates")):
+        wait_for_locks(0)
+        say("progress", 0, "Finishing an interrupted update")
+        subprocess.run(["dpkg", "--force-confdef", "--force-confold", "--configure", "-a"],
+                       env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
+    # a source that cannot be reached must not hold back the others
+    refresh(0, 10)
+    now = upgradable()
+    names = [n for n in names if n in now]
+    if not names:
+        return None
+    auto = set(subprocess.run(["apt-mark", "showauto"], stdout=subprocess.PIPE,
+                              env=ENV, text=True).stdout.split())
+    try:
+        return apt(["--only-upgrade", "--no-remove", "install"] + names, 10, 99)
+    finally:
+        back = [n for n in names if n in auto]
+        if back:
+            subprocess.run(["apt-mark", "auto"] + back, env=ENV,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def main():
+    if os.geteuid() != 0:
+        fail("must run as root (pkexec)", 2)
+    args = sys.argv[1:]
+    if args == ["refresh"]:
+        err = refresh(0, 99)
+    elif len(args) > 1 and args[0] == "install":
+        for n in args[1:]:
+            if not re.fullmatch(r"[a-z0-9][a-z0-9+.-]*(:[a-z0-9]+)?", n):
+                fail("not a package name", 2)
+        err = install(args[1:])
+    else:
+        print(__doc__, file=sys.stderr)
+        sys.exit(2)
+    if err:
+        fail(err)
+    say("done")
+
+
+if __name__ == "__main__":
+    main()
