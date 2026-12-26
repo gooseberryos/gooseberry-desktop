@@ -76,7 +76,8 @@ No file of another package is changed.
   and `/usr/lib/environment.d/60-gooseberry.conf` for systemd user services). It holds:
   - `openbox/rc.xml`: Debian's file with the Gooseberry theme, Cantarell, and the Cocon keys
     (Super+E Files, Super+A app grid, Alt+F2 search, Ctrl+Alt+T terminal, Super+L lock, Super+H
-    minimize) and the
+    minimize, Super+Tab windows, Super+1…9 the dock, Super+Page Up/Down desktops, with Shift
+    for the window too, Print, Alt+Print and Shift+Print cocon-shot) and the
     laptop keys for brightness and volume (`/usr/libexec/gooseberry/keys`: brightness through
     logind, as GNOME does, volume through WirePlumber);
   - `picom.conf`: shadows, 10 px corners, blur, short fades; GTK 4 popovers (transparent

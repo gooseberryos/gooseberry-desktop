@@ -239,6 +239,20 @@
   <keybind key="W-F4">
     <action name="GoToDesktop"><to>4</to></action>
   </keybind>
+  <!-- Gooseberry, as in GNOME: Super+Page Up/Down goes to the desktop
+       beside, with Shift it takes the window along -->
+  <keybind key="W-Page_Up">
+    <action name="GoToDesktop"><to>left</to><wrap>no</wrap></action>
+  </keybind>
+  <keybind key="W-S-Page_Up">
+    <action name="SendToDesktop"><to>left</to><wrap>no</wrap><follow>yes</follow></action>
+  </keybind>
+  <keybind key="W-Page_Down">
+    <action name="GoToDesktop"><to>right</to><wrap>no</wrap></action>
+  </keybind>
+  <keybind key="W-S-Page_Down">
+    <action name="SendToDesktop"><to>right</to><wrap>no</wrap><follow>yes</follow></action>
+  </keybind>
   <keybind key="W-d">
     <action name="ToggleShowDesktop"/>
   </keybind>
@@ -259,9 +273,11 @@
   <keybind key="A-space">
     <action name="ShowMenu"><menu>client-menu</menu></action>
   </keybind>
-  <!-- Take a screenshot of the current window with scrot when Alt+Print are pressed -->
+  <!-- Gooseberry: Alt+Print takes a picture of the active window -->
   <keybind key="A-Print">
-    <action name="Execute"><command>scrot -s</command></action>
+    <action name="Execute">
+      <command>cocon-shot -w</command>
+    </action>
   </keybind>
 
   <!-- Keybindings for window switching -->
@@ -275,6 +291,25 @@
     </action>
   </keybind>
   <keybind key="A-S-Tab">
+    <action name="PreviousWindow">
+      <finalactions>
+        <action name="Focus"/>
+        <action name="Raise"/>
+        <action name="Unshade"/>
+      </finalactions>
+    </action>
+  </keybind>
+  <!-- Gooseberry: Super+Tab too, as in GNOME -->
+  <keybind key="W-Tab">
+    <action name="NextWindow">
+      <finalactions>
+        <action name="Focus"/>
+        <action name="Raise"/>
+        <action name="Unshade"/>
+      </finalactions>
+    </action>
+  </keybind>
+  <keybind key="W-S-Tab">
     <action name="PreviousWindow">
       <finalactions>
         <action name="Focus"/>
@@ -326,9 +361,17 @@
       <command>cocon-files</command>
     </action>
   </keybind>
-  <!-- Launch scrot when Print is pressed -->
+  <!-- Print opens the screenshot tool (screen, window, area, delay),
+       Shift+Print selects an area at once -->
   <keybind key="Print">
-    <action name="Execute"><command>scrot</command></action>
+    <action name="Execute">
+      <command>cocon-shot</command>
+    </action>
+  </keybind>
+  <keybind key="S-Print">
+    <action name="Execute">
+      <command>cocon-shot -a</command>
+    </action>
   </keybind>
   <!-- Gooseberry: the keys of the Cocon desktop -->
   <keybind key="A-F2">
@@ -389,6 +432,52 @@
         <name>Terminal</name>
       </startupnotify>
       <command>x-terminal-emulator</command>
+    </action>
+  </keybind>
+  <!-- Super+1...9: the apps of the dock, as in GNOME -->
+  <keybind key="W-1">
+    <action name="Execute">
+      <command>cocon-dock --activate 1</command>
+    </action>
+  </keybind>
+  <keybind key="W-2">
+    <action name="Execute">
+      <command>cocon-dock --activate 2</command>
+    </action>
+  </keybind>
+  <keybind key="W-3">
+    <action name="Execute">
+      <command>cocon-dock --activate 3</command>
+    </action>
+  </keybind>
+  <keybind key="W-4">
+    <action name="Execute">
+      <command>cocon-dock --activate 4</command>
+    </action>
+  </keybind>
+  <keybind key="W-5">
+    <action name="Execute">
+      <command>cocon-dock --activate 5</command>
+    </action>
+  </keybind>
+  <keybind key="W-6">
+    <action name="Execute">
+      <command>cocon-dock --activate 6</command>
+    </action>
+  </keybind>
+  <keybind key="W-7">
+    <action name="Execute">
+      <command>cocon-dock --activate 7</command>
+    </action>
+  </keybind>
+  <keybind key="W-8">
+    <action name="Execute">
+      <command>cocon-dock --activate 8</command>
+    </action>
+  </keybind>
+  <keybind key="W-9">
+    <action name="Execute">
+      <command>cocon-dock --activate 9</command>
     </action>
   </keybind>
   <!-- GNOME's window keys: half screen, maximize, restore -->

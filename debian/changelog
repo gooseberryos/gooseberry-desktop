@@ -13,6 +13,11 @@ gooseberry-desktop (0.6.7) unstable; urgency=medium
     Features keeps it ticked and offers the update (features.conf:
     added-packages).
   * gooseberry-settings: Super+H minimizes the window, as in GNOME.
+  * gooseberry-settings: more of GNOME's keys. Super+Tab switches windows,
+    Super+1 to 9 opens an app of the dock (needs cocon r259-15), Super+Page
+    Up/Down goes to the desktop beside, with Shift it takes the window
+    along. Print, Alt+Print and Shift+Print open cocon-shot: they ran
+    scrot, which is not installed.
 
  -- Niyas C <contact.opensourcefeed@gmail.com>  Sat, 26 Dec 2026 21:00:00 +0530
 
