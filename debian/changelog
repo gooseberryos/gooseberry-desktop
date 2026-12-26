@@ -12,6 +12,7 @@ gooseberry-desktop (0.6.7) unstable; urgency=medium
     already plugged in. Where Printing or Scanner is installed, Optional
     Features keeps it ticked and offers the update (features.conf:
     added-packages).
+  * gooseberry-settings: Super+H minimizes the window, as in GNOME.
 
  -- Niyas C <contact.opensourcefeed@gmail.com>  Sat, 26 Dec 2026 21:00:00 +0530
 

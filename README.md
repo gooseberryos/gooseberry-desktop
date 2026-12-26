@@ -75,7 +75,8 @@ No file of another package is changed.
 - `/etc/xdg/gooseberry` comes first in `XDG_CONFIG_DIRS` (`/etc/profile.d/gooseberry-xdg.sh`,
   and `/usr/lib/environment.d/60-gooseberry.conf` for systemd user services). It holds:
   - `openbox/rc.xml`: Debian's file with the Gooseberry theme, Cantarell, and the Cocon keys
-    (Super+E Files, Super+A app grid, Alt+F2 search, Ctrl+Alt+T terminal, Super+L lock) and the
+    (Super+E Files, Super+A app grid, Alt+F2 search, Ctrl+Alt+T terminal, Super+L lock, Super+H
+    minimize) and the
     laptop keys for brightness and volume (`/usr/libexec/gooseberry/keys`: brightness through
     logind, as GNOME does, volume through WirePlumber);
   - `picom.conf`: shadows, 10 px corners, blur, short fades; GTK 4 popovers (transparent
