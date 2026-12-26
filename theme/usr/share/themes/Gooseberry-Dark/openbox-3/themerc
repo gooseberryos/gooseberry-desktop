@@ -67,16 +67,16 @@ menu.overlap.x: 2
 
 
 # OSD (Alt+Tab or Desktop Switching)
-osd.border.width: 8
-osd.border.color:  #000000
+osd.border.width: 12
+osd.border.color: #303133
 
 osd.bg: Flat Solid
-osd.bg.color: #000000
+osd.bg.color: #303133
 
-osd.label.text.color: #585858
+osd.label.text.color: #b0b0b2
 osd.label.text.font: shadow=n
 osd.inactive.label.text.font: shadow=n
-osd.active.label.text.color: #fafafa
+osd.active.label.text.color: #f4f4f2
 
 osd.unhilight.bg: Flat Solid
 osd.unhilight.bg.color: #585858

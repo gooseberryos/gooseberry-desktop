@@ -251,6 +251,11 @@ def _symbol(kind, toggled=False):
     return im
 
 
+# Openbox on-screen display (Alt+Tab): background, text, dimmed text
+OSD = {'Gooseberry': ('#ebebed', '#2f2f30', '#6e6e72'),
+       'Gooseberry-Dark': ('#303133', '#f4f4f2', '#b0b0b2')}
+
+
 def openbox_titlebar(dst, t):
     ob = os.path.join(dst, 'openbox-3')
     if not os.path.isdir(ob):
@@ -616,6 +621,12 @@ def build(greybird_root, adw_root, name, src, main, shade, adw):
         t = re.sub(r'(?m)^menu\.items\.active\.bg\.colorTo:.*\n', '', t)
         t = re.sub(r'(?m)^menu\.items\.active\.bg\.border\.color:.*$',
                    'menu.items.active.bg.border.color: ' + SHADE, t)
+        # The window switcher and the desktop popup: the menus' colours, not
+        # dark grey on black
+        bg, fg, dim = OSD[name]
+        for k, v in (('border.width', '12'), ('border.color', bg), ('bg.color', bg),
+                     ('label.text.color', dim), ('active.label.text.color', fg)):
+            t = re.sub(r'(?m)^osd\.%s:.*$' % re.escape(k), 'osd.%s: %s' % (k, v), t)
         with open(tr, 'w') as fh:
             fh.write(t)
     t = TB_BY_THEME[name]

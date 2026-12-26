@@ -280,9 +280,11 @@
     </action>
   </keybind>
 
-  <!-- Keybindings for window switching -->
+  <!-- Keybindings for window switching. Gooseberry: a row of icons with the
+       chosen window's title, not a list of titles -->
   <keybind key="A-Tab">
     <action name="NextWindow">
+      <dialog>icons</dialog><bar>no</bar>
       <finalactions>
         <action name="Focus"/>
         <action name="Raise"/>
@@ -292,6 +294,7 @@
   </keybind>
   <keybind key="A-S-Tab">
     <action name="PreviousWindow">
+      <dialog>icons</dialog><bar>no</bar>
       <finalactions>
         <action name="Focus"/>
         <action name="Raise"/>
@@ -302,6 +305,7 @@
   <!-- Gooseberry: Super+Tab too, as in GNOME -->
   <keybind key="W-Tab">
     <action name="NextWindow">
+      <dialog>icons</dialog><bar>no</bar>
       <finalactions>
         <action name="Focus"/>
         <action name="Raise"/>
@@ -311,6 +315,7 @@
   </keybind>
   <keybind key="W-S-Tab">
     <action name="PreviousWindow">
+      <dialog>icons</dialog><bar>no</bar>
       <finalactions>
         <action name="Focus"/>
         <action name="Raise"/>
@@ -320,6 +325,7 @@
   </keybind>
   <keybind key="C-A-Tab">
     <action name="NextWindow">
+      <dialog>icons</dialog><bar>no</bar>
       <panels>yes</panels><desktop>yes</desktop>
       <finalactions>
         <action name="Focus"/>
