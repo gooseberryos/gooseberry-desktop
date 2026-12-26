@@ -14,7 +14,9 @@ The result replaces theme/usr/share/themes/Gooseberry and Gooseberry-Dark:
   greys of GNOME's libadwaita (window #fafafb, views #ffffff, headerbars
   and sidebars #ebebed; dark: #222226, #1d1d20, #2e2e32), so GTK 3 apps
   look like the GTK 4 / libadwaita ones next to them. The accent
-  (accent_bg_color, --accent-bg-color) is the Gooseberry green.
+  (accent_bg_color, --accent-bg-color) is the Gooseberry green. The
+  GTK 3 rules nothing here uses are left out (trim_gtk3): less memory in
+  every GTK 3 process.
 - GTK 2 and Openbox (gtk-2.0, openbox-3) from Greybird, with Greybird's
   blue turned into the Gooseberry green (every blue keeps its lightness
   steps around the main accent) and its window greys turned into GNOME's.
@@ -528,6 +530,51 @@ def adw_accent(path):
         fh.write(s)
 
 
+# What trim_gtk3 leaves out: apps of other desktops, libhandy widgets that
+# no app of ours uses, and the coloured title bar of the old "selection
+# mode". Yelp, Evince and GNOME Disks (libhandy too) use the window,
+# headerbar, leaflet and status page: those rules stay.
+TRIM = re.compile(r"""(?<![\w-])[.\#]?(?:
+    geary | nemo | caja | gedit | budgie | xfce4-panel | xfwm |
+    viewswitcher | tabbar | tabbox | tab-drag-icon | flap | avatar | keypad |
+    preferencespage | storage-bar | (?<=\.)selection-mode
+    )""", re.X)
+CSS_TOP = re.compile(r'/\*.*?\*/|\s+|[^{};/]+(?:/(?!\*)[^{};/]*)*[;{]', re.S)
+
+
+def trim_gtk3(css):
+    """The GTK 3 style sheet without the selectors TRIM matches. Every
+    GTK 3 process keeps its own copy of the parsed sheet, so the rules
+    nothing uses cost memory in each of them. All other text stays as it
+    is (cocon-ctrl replaces the accent in it)."""
+    out, i = [], 0
+    while i < len(css):
+        m = CSS_TOP.match(css, i)
+        if not m:
+            raise ValueError('CSS not understood: %r' % css[i:i + 60])
+        i = m.end()
+        text = m.group()
+        if not text.endswith('{') or text.startswith('/*'):
+            out.append(text)
+            continue
+        depth, start = 1, i
+        while depth:
+            c = re.compile(r'/\*.*?\*/|[{}]', re.S).search(css, i)
+            i = c.end()
+            depth += {'{': 1, '}': -1}.get(c.group(), 0)
+        body = css[start:i]
+        if not text.startswith('@'):    # @keyframes and @media stay whole
+            sels = re.split(r',(?![^()]*\))', text[:-1])
+            # ":not(.selection-mode)" is a rule for everything else
+            keep = [x for x in sels if not TRIM.search(re.sub(r':not\([^()]*\)', '', x))]
+            if not keep:
+                continue
+            if len(keep) < len(sels):
+                text = ','.join(keep).strip() + ' {'
+        out.append(text + body)
+    return re.sub(r'\n{3,}', '\n\n', ''.join(out))
+
+
 def build(greybird_root, adw_root, name, src, main, shade, adw):
     rc = Recolor(main, shade)
     dst = os.path.join(OUT, name)
@@ -574,6 +621,13 @@ def build(greybird_root, adw_root, name, src, main, shade, adw):
     t = TB_BY_THEME[name]
     openbox_titlebar(dst, t)
     gtk_titlebar(dst, t)
+    for f in ('gtk.css', 'gtk-dark.css'):
+        p = os.path.join(dst, 'gtk-3.0', f)
+        if os.path.isfile(p) and not os.path.islink(p):
+            with open(p, encoding='utf-8') as fh:
+                full = fh.read()
+            with open(p, 'w', encoding='utf-8') as fh:
+                fh.write(trim_gtk3(full))
     with open(os.path.join(dst, 'index.theme'), 'w') as fh:
         fh.write('[Desktop Entry]\nType=X-GNOME-Metatheme\nName=%s\n'
                  'Comment=Gooseberry OS theme: GNOME\'s look (adw-gtk3) with the Gooseberry green\n'

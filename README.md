@@ -29,7 +29,7 @@ Regenerate after a Greybird update:
 
 ```sh
 apt-get download greybird-gtk-theme && dpkg-deb -x greybird-gtk-theme_*.deb /tmp/gb
-theme-src/make-themes.py /tmp/gb/usr/share/themes
+theme-src/make-themes.py /tmp/gb/usr/share/themes ADW_GTK3_DIR   # adw-gtk3 release, unpacked
 ```
 
 `theme/usr/share/icons/Gooseberry` is an icon theme that inherits Adwaita and holds Cocon's

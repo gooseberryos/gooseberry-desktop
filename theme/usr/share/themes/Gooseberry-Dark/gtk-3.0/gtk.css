@@ -193,7 +193,7 @@ iconview text:selected,
 textview text:selected {
   background-color: alpha(@accent_bg_color,0.25);
 }
-.selection-mode button.titlebutton, treeview.view:selected:focus, treeview.view:selected, headerbar entry selection, .titlebar entry selection,
+treeview.view:selected:focus, treeview.view:selected, headerbar entry selection, .titlebar entry selection,
 entry selection, spinbutton:not(.vertical) selection, flowbox flowboxchild:selected, .view text selection:focus, iconview text selection:focus, .view text selection, iconview text selection,
 textview text selection:focus,
 textview text selection, .view:selected, iconview:selected,
@@ -266,7 +266,7 @@ flowbox flowboxchild:selected {
 headerbar entry selection, .titlebar entry selection {
   background-color: alpha(@accent_bg_color,0.25);
 }
-.selection-mode button.titlebutton, label:selected, headerbar entry selection, .titlebar entry selection {
+label:selected, headerbar entry selection, .titlebar entry selection {
   color: @window_fg_color;
 }
 label {
@@ -1088,7 +1088,7 @@ button.toggle:not(.image-button) {
   border-color: transparent;
 }
 
-.linked:not(.vertical) > combobox > box > button.combo, filechooser .path-bar.linked > button, .xfce4-panel.background button menu .linked button, headerbar .linked.raised button:not(:only-child),
+.linked:not(.vertical) > combobox > box > button.combo, filechooser .path-bar.linked > button, headerbar .linked.raised button:not(:only-child),
 headerbar .linked button:not(:only-child), headerbar > .stack-switcher.linked > button:not(:only-child), .titlebar .linked.raised button:not(:only-child),
 .titlebar .linked button:not(:only-child), .titlebar > .stack-switcher.linked > button:not(:only-child),
 .linked:not(.vertical) > entry, .linked:not(.vertical) > spinbutton:not(.vertical),
@@ -1101,7 +1101,7 @@ headerbar .linked button:not(:only-child), headerbar > .stack-switcher.linked > 
   -gtk-outline-radius: 0;
 }
 
-combobox.linked button:nth-child(2):dir(rtl), .linked:not(.vertical) > combobox:first-child > box > button.combo, filechooser .path-bar.linked > button:dir(rtl):last-child, filechooser .path-bar.linked > button:dir(ltr):first-child, .xfce4-panel.background button menu .linked button:first-child,
+combobox.linked button:nth-child(2):dir(rtl), .linked:not(.vertical) > combobox:first-child > box > button.combo, filechooser .path-bar.linked > button:dir(rtl):last-child, filechooser .path-bar.linked > button:dir(ltr):first-child,
 headerbar .linked button:first-child:not(:only-child),
 .titlebar .linked button:first-child:not(:only-child),
 .linked:not(.vertical) > entry:first-child, .linked:not(.vertical) > spinbutton:first-child:not(.vertical),
@@ -1113,7 +1113,7 @@ headerbar .linked button:first-child:not(:only-child),
   -gtk-outline-top-left-radius: 9px;
   -gtk-outline-bottom-left-radius: 9px;
 }
-combobox.linked button:not(button):focus:nth-child(2):dir(rtl), .linked:not(.vertical) > combobox:first-child > box > button.combo:not(button):focus, filechooser .path-bar.linked > button:not(button):focus:dir(rtl):last-child, .xfce4-panel.background button menu .linked button:not(button):focus:first-child,
+combobox.linked button:not(button):focus:nth-child(2):dir(rtl), .linked:not(.vertical) > combobox:first-child > box > button.combo:not(button):focus, filechooser .path-bar.linked > button:not(button):focus:dir(rtl):last-child,
 headerbar .linked button:not(button):focus:first-child:not(:only-child),
 .titlebar .linked button:not(button):focus:first-child:not(:only-child),
 .linked:not(.vertical) > entry:not(button):focus:first-child, .linked:not(.vertical) > spinbutton:not(button):focus:first-child:not(.vertical),
@@ -1122,7 +1122,7 @@ headerbar .linked button:not(button):focus:first-child:not(:only-child),
   border-left-color: alpha(@accent_color,0.5);
 }
 
-combobox.linked button:nth-child(2):dir(ltr), .linked:not(.vertical) > combobox:last-child > box > button.combo, filechooser .path-bar.linked > button:dir(rtl):first-child, filechooser .path-bar.linked > button:dir(ltr):last-child, .xfce4-panel.background button menu .linked button:last-child,
+combobox.linked button:nth-child(2):dir(ltr), .linked:not(.vertical) > combobox:last-child > box > button.combo, filechooser .path-bar.linked > button:dir(rtl):first-child, filechooser .path-bar.linked > button:dir(ltr):last-child,
 headerbar .linked button:last-child:not(:only-child),
 .titlebar .linked button:last-child:not(:only-child),
 .linked:not(.vertical) > entry:last-child, .linked:not(.vertical) > spinbutton:last-child:not(.vertical),
@@ -1135,7 +1135,7 @@ headerbar .linked button:last-child:not(:only-child),
   -gtk-outline-top-right-radius: 9px;
   -gtk-outline-bottom-right-radius: 9px;
 }
-combobox.linked button:not(button):focus:nth-child(2):dir(ltr), .linked:not(.vertical) > combobox:last-child > box > button.combo:not(button):focus, filechooser .path-bar.linked > button:not(button):focus:dir(rtl):first-child, .xfce4-panel.background button menu .linked button:not(button):focus:last-child,
+combobox.linked button:not(button):focus:nth-child(2):dir(ltr), .linked:not(.vertical) > combobox:last-child > box > button.combo:not(button):focus, filechooser .path-bar.linked > button:not(button):focus:dir(rtl):first-child,
 headerbar .linked button:not(button):focus:last-child:not(:only-child),
 .titlebar .linked button:not(button):focus:last-child:not(:only-child),
 .linked:not(.vertical) > entry:not(button):focus:last-child, .linked:not(.vertical) > spinbutton:not(button):focus:last-child:not(.vertical),
@@ -1144,7 +1144,7 @@ headerbar .linked button:not(button):focus:last-child:not(:only-child),
   border-right-color: alpha(@accent_color,0.5);
 }
 
-.linked:not(.vertical) > combobox:only-child > box > button.combo, filechooser .path-bar.linked > button:only-child, .xfce4-panel.background button menu .linked button:only-child,
+.linked:not(.vertical) > combobox:only-child > box > button.combo, filechooser .path-bar.linked > button:only-child,
 headerbar .linked button:only-child:not(:only-child),
 .titlebar .linked button:only-child:not(:only-child),
 .linked:not(.vertical) > entry:only-child, .linked:not(.vertical) > spinbutton:only-child:not(.vertical),
@@ -1155,7 +1155,7 @@ headerbar .linked button:only-child:not(:only-child),
   -gtk-outline-radius: 9px;
 }
 
-.xfce4-panel.background button menu .linked button, headerbar .linked.raised button:not(:only-child),
+headerbar .linked.raised button:not(:only-child),
 headerbar .linked button:not(:only-child), headerbar > .stack-switcher.linked > button:not(:only-child), .titlebar .linked.raised button:not(:only-child),
 .titlebar .linked button:not(:only-child), .titlebar > .stack-switcher.linked > button:not(:only-child),
 .linked:not(.vertical) > entry, .linked:not(.vertical) > spinbutton:not(.vertical),
@@ -1226,9 +1226,9 @@ messagedialog.csd.background button.text-button.suggested-action, .content list 
 list.content button.suggested-action,
 list.content > row:not(:selected):hover button.suggested-action,
 list.view.frame button.suggested-action,
-list.view.frame > row:not(:selected):hover button.suggested-action, popover.background button.suggested-action, headerbar.selection-mode button, headerbar.selection-mode button.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button, .titlebar.selection-mode button.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action,
+list.view.frame > row:not(:selected):hover button.suggested-action, popover.background button.suggested-action, headerbar button.suggested-action.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action,
 headerbar .linked button.suggested-action:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action, .titlebar .linked.raised button.suggested-action,
-.titlebar .linked button.suggested-action:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action, headerbar .linked entry ~ .suggested-action.image-button, .titlebar .linked entry ~ .suggested-action.image-button, headerbar button.suggested-action:not(.titlebutton), .titlebar button.suggested-action:not(.titlebutton), headerbar viewswitcher button.suggested-action.radio:checked, .titlebar viewswitcher button.suggested-action.radio:checked {
+.titlebar .linked button.suggested-action:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action, headerbar .linked entry ~ .suggested-action.image-button, .titlebar .linked entry ~ .suggested-action.image-button, headerbar button.suggested-action:not(.titlebutton), .titlebar button.suggested-action:not(.titlebutton) {
   color: @accent_fg_color;
   outline-color: alpha(@accent_color,0.5);
   background-color: mix(@accent_fg_color,@accent_bg_color,0.9);
@@ -1237,9 +1237,9 @@ messagedialog.csd.background button.text-button.suggested-action:hover, .content
 list.content button.suggested-action:hover,
 list.content > row:not(:selected):hover button.suggested-action:hover,
 list.view.frame button.suggested-action:hover,
-list.view.frame > row:not(:selected):hover button.suggested-action:hover, popover.background button.suggested-action:hover, headerbar.selection-mode button:hover, headerbar.selection-mode button.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:hover, .titlebar.selection-mode button.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:hover,
+list.view.frame > row:not(:selected):hover button.suggested-action:hover, popover.background button.suggested-action:hover, headerbar button.suggested-action.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:hover,
 headerbar .linked button.suggested-action:hover:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:hover, .titlebar .linked.raised button.suggested-action:hover,
-.titlebar .linked button.suggested-action:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:hover, headerbar .linked entry ~ .suggested-action.image-button:hover, .titlebar .linked entry ~ .suggested-action.image-button:hover, headerbar button.suggested-action:hover:not(.titlebutton), .titlebar button.suggested-action:hover:not(.titlebutton), headerbar viewswitcher button.suggested-action.radio:hover:checked, .titlebar viewswitcher button.suggested-action.radio:hover:checked {
+.titlebar .linked button.suggested-action:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:hover, headerbar .linked entry ~ .suggested-action.image-button:hover, .titlebar .linked entry ~ .suggested-action.image-button:hover, headerbar button.suggested-action:hover:not(.titlebutton), .titlebar button.suggested-action:hover:not(.titlebutton) {
   color: @accent_fg_color;
   background-color: mix(@accent_fg_color,@accent_bg_color,0.85);
   box-shadow: none;
@@ -1248,15 +1248,15 @@ messagedialog.csd.background button.text-button.suggested-action:active, .conten
 list.content button.suggested-action:active,
 list.content > row:not(:selected):hover button.suggested-action:active,
 list.view.frame button.suggested-action:active,
-list.view.frame > row:not(:selected):hover button.suggested-action:active, popover.background button.suggested-action:active, headerbar.selection-mode button:active, headerbar.selection-mode button.text-button:active:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:active, .titlebar.selection-mode button.text-button:active:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:active:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:active:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:active,
+list.view.frame > row:not(:selected):hover button.suggested-action:active, popover.background button.suggested-action:active, headerbar button.suggested-action.text-button:active:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:active:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:active,
 headerbar .linked button.suggested-action:active:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:active, .titlebar .linked.raised button.suggested-action:active,
 .titlebar .linked button.suggested-action:active:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:active, headerbar .linked entry ~ .suggested-action.image-button:active, .titlebar .linked entry ~ .suggested-action.image-button:active, headerbar button.suggested-action:active:not(.titlebutton), .titlebar button.suggested-action:active:not(.titlebutton), messagedialog.csd.background button.text-button.suggested-action:checked, .content list button.suggested-action:checked, .content list > row:not(:selected):hover button.suggested-action:checked,
 list.content button.suggested-action:checked,
 list.content > row:not(:selected):hover button.suggested-action:checked,
 list.view.frame button.suggested-action:checked,
-list.view.frame > row:not(:selected):hover button.suggested-action:checked, popover.background button.suggested-action:checked, headerbar.selection-mode button:checked, headerbar.selection-mode button.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:checked, .titlebar.selection-mode button.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:checked,
+list.view.frame > row:not(:selected):hover button.suggested-action:checked, popover.background button.suggested-action:checked, headerbar button.suggested-action.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:checked,
 headerbar .linked button.suggested-action:checked:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:checked, .titlebar .linked.raised button.suggested-action:checked,
-.titlebar .linked button.suggested-action:checked:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:checked, headerbar .linked entry ~ .suggested-action.image-button:checked, .titlebar .linked entry ~ .suggested-action.image-button:checked, headerbar button.suggested-action:checked:not(.titlebutton), .titlebar button.suggested-action:checked:not(.titlebutton), headerbar viewswitcher button.suggested-action.radio:checked, .titlebar viewswitcher button.suggested-action.radio:checked {
+.titlebar .linked button.suggested-action:checked:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:checked, headerbar .linked entry ~ .suggested-action.image-button:checked, .titlebar .linked entry ~ .suggested-action.image-button:checked, headerbar button.suggested-action:checked:not(.titlebutton), .titlebar button.suggested-action:checked:not(.titlebutton) {
   color: @accent_fg_color;
   background-color: mix(@accent_fg_color,alpha(@accent_bg_color,0.5),0.7);
   box-shadow: none;
@@ -1266,23 +1266,23 @@ headerbar .linked button.suggested-action:checked:not(:only-child), headerbar > 
 messagedialog.csd.background button.text-button.suggested-action:active:hover, .content list button.suggested-action:active:hover, .content list > row:not(:selected):hover button.suggested-action:active:hover,
 list.content button.suggested-action:active:hover,
 list.content > row:not(:selected):hover button.suggested-action:active:hover,
-list.view.frame button.suggested-action:active:hover, popover.background button.suggested-action:active:hover, headerbar.selection-mode button:active:hover, headerbar.selection-mode button.text-button:active:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:active:hover, .titlebar.selection-mode button.text-button:active:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:active:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:active:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:active:hover,
+list.view.frame button.suggested-action:active:hover, popover.background button.suggested-action:active:hover, headerbar button.suggested-action.text-button:active:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:active:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:active:hover,
 headerbar .linked button.suggested-action:active:hover:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:active:hover, .titlebar .linked.raised button.suggested-action:active:hover,
 .titlebar .linked button.suggested-action:active:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:active:hover, headerbar .linked entry ~ .suggested-action.image-button:active:hover, .titlebar .linked entry ~ .suggested-action.image-button:active:hover, headerbar button.suggested-action:active:hover:not(.titlebutton), .titlebar button.suggested-action:active:hover:not(.titlebutton), messagedialog.csd.background button.text-button.suggested-action:checked:hover, .content list button.suggested-action:checked:hover, .content list > row:not(:selected):hover button.suggested-action:checked:hover,
 list.content button.suggested-action:checked:hover,
 list.content > row:not(:selected):hover button.suggested-action:checked:hover,
-list.view.frame button.suggested-action:checked:hover, popover.background button.suggested-action:checked:hover, headerbar.selection-mode button:checked:hover, headerbar.selection-mode button.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:checked:hover, .titlebar.selection-mode button.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:checked:hover,
+list.view.frame button.suggested-action:checked:hover, popover.background button.suggested-action:checked:hover, headerbar button.suggested-action.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:checked:hover,
 headerbar .linked button.suggested-action:checked:hover:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:checked:hover, .titlebar .linked.raised button.suggested-action:checked:hover,
-.titlebar .linked button.suggested-action:checked:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:checked:hover, headerbar .linked entry ~ .suggested-action.image-button:checked:hover, .titlebar .linked entry ~ .suggested-action.image-button:checked:hover, headerbar button.suggested-action:checked:hover:not(.titlebutton), .titlebar button.suggested-action:checked:hover:not(.titlebutton), headerbar viewswitcher button.suggested-action.radio:checked:hover, .titlebar viewswitcher button.suggested-action.radio:checked:hover {
+.titlebar .linked button.suggested-action:checked:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:checked:hover, headerbar .linked entry ~ .suggested-action.image-button:checked:hover, .titlebar .linked entry ~ .suggested-action.image-button:checked:hover, headerbar button.suggested-action:checked:hover:not(.titlebutton), .titlebar button.suggested-action:checked:hover:not(.titlebutton) {
   background-color: mix(@accent_fg_color,alpha(@accent_bg_color,0.5),0.65);
 }
 messagedialog.csd.background button.text-button.suggested-action:backdrop, .content list button.suggested-action:backdrop, .content list > row:not(:selected):hover button.suggested-action:backdrop,
 list.content button.suggested-action:backdrop,
 list.content > row:not(:selected):hover button.suggested-action:backdrop,
 list.view.frame button.suggested-action:backdrop,
-list.view.frame > row:not(:selected):hover button.suggested-action:backdrop, popover.background button.suggested-action:backdrop, headerbar.selection-mode button:backdrop, headerbar.selection-mode button.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:backdrop, .titlebar.selection-mode button.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:backdrop,
+list.view.frame > row:not(:selected):hover button.suggested-action:backdrop, popover.background button.suggested-action:backdrop, headerbar button.suggested-action.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:backdrop,
 headerbar .linked button.suggested-action:backdrop:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:backdrop, .titlebar .linked.raised button.suggested-action:backdrop,
-.titlebar .linked button.suggested-action:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:backdrop, headerbar .linked entry ~ .suggested-action.image-button:backdrop, .titlebar .linked entry ~ .suggested-action.image-button:backdrop, headerbar button.suggested-action:backdrop:not(.titlebutton), .titlebar button.suggested-action:backdrop:not(.titlebutton), headerbar viewswitcher button.suggested-action.radio:backdrop:checked, .titlebar viewswitcher button.suggested-action.radio:backdrop:checked {
+.titlebar .linked button.suggested-action:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:backdrop, headerbar .linked entry ~ .suggested-action.image-button:backdrop, .titlebar .linked entry ~ .suggested-action.image-button:backdrop, headerbar button.suggested-action:backdrop:not(.titlebutton), .titlebar button.suggested-action:backdrop:not(.titlebutton) {
   color: alpha(@accent_fg_color,0.5);
   background-color: mix(@accent_fg_color,alpha(@accent_bg_color,0.5),0.9);
   text-shadow: none;
@@ -1292,9 +1292,9 @@ messagedialog.csd.background button.text-button.suggested-action:disabled, .cont
 list.content button.suggested-action:disabled,
 list.content > row:not(:selected):hover button.suggested-action:disabled,
 list.view.frame button.suggested-action:disabled,
-list.view.frame > row:not(:selected):hover button.suggested-action:disabled, popover.background button.suggested-action:disabled, headerbar.selection-mode button:disabled, headerbar.selection-mode button.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:disabled, .titlebar.selection-mode button.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:disabled,
+list.view.frame > row:not(:selected):hover button.suggested-action:disabled, popover.background button.suggested-action:disabled, headerbar button.suggested-action.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:disabled,
 headerbar .linked button.suggested-action:disabled:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:disabled, .titlebar .linked.raised button.suggested-action:disabled,
-.titlebar .linked button.suggested-action:disabled:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:disabled, headerbar .linked entry ~ .suggested-action.image-button:disabled, .titlebar .linked entry ~ .suggested-action.image-button:disabled, headerbar button.suggested-action:disabled:not(.titlebutton), .titlebar button.suggested-action:disabled:not(.titlebutton), headerbar viewswitcher button.suggested-action.radio:disabled:checked, .titlebar viewswitcher button.suggested-action.radio:disabled:checked {
+.titlebar .linked button.suggested-action:disabled:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:disabled, headerbar .linked entry ~ .suggested-action.image-button:disabled, .titlebar .linked entry ~ .suggested-action.image-button:disabled, headerbar button.suggested-action:disabled:not(.titlebutton), .titlebar button.suggested-action:disabled:not(.titlebutton) {
   color: alpha(@window_fg_color,0.5);
   background-color: mix(@window_fg_color,alpha(@accent_bg_color,0.5),0.95);
   text-shadow: none;
@@ -1304,9 +1304,9 @@ headerbar .linked button.suggested-action:disabled:not(:only-child), headerbar >
 messagedialog.csd.background button.text-button.suggested-action:disabled:backdrop, .content list button.suggested-action:disabled:backdrop, .content list > row:not(:selected):hover button.suggested-action:disabled:backdrop,
 list.content button.suggested-action:disabled:backdrop,
 list.content > row:not(:selected):hover button.suggested-action:disabled:backdrop,
-list.view.frame button.suggested-action:disabled:backdrop, popover.background button.suggested-action:disabled:backdrop, headerbar.selection-mode button:disabled:backdrop, headerbar.selection-mode button.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar.selection-mode button:disabled:backdrop, .titlebar.selection-mode button.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar button.suggested-action.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:disabled:backdrop,
+list.view.frame button.suggested-action:disabled:backdrop, popover.background button.suggested-action:disabled:backdrop, headerbar button.suggested-action.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.suggested-action.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.suggested-action:disabled:backdrop,
 headerbar .linked button.suggested-action:disabled:backdrop:not(:only-child), headerbar > .stack-switcher.linked > button.suggested-action:disabled:backdrop, .titlebar .linked.raised button.suggested-action:disabled:backdrop,
-.titlebar .linked button.suggested-action:disabled:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:disabled:backdrop, headerbar .linked entry ~ .suggested-action.image-button:disabled:backdrop, .titlebar .linked entry ~ .suggested-action.image-button:disabled:backdrop, headerbar button.suggested-action:disabled:backdrop:not(.titlebutton), .titlebar button.suggested-action:disabled:backdrop:not(.titlebutton), headerbar viewswitcher button.suggested-action.radio:disabled:backdrop:checked, .titlebar viewswitcher button.suggested-action.radio:disabled:backdrop:checked {
+.titlebar .linked button.suggested-action:disabled:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.suggested-action:disabled:backdrop, headerbar .linked entry ~ .suggested-action.image-button:disabled:backdrop, .titlebar .linked entry ~ .suggested-action.image-button:disabled:backdrop, headerbar button.suggested-action:disabled:backdrop:not(.titlebutton), .titlebar button.suggested-action:disabled:backdrop:not(.titlebutton) {
   color: alpha(mix(mix(@window_fg_color,@window_bg_color,0.5),@window_bg_color,0.5),0.5);
   background-color: mix(mix(mix(@window_fg_color,@window_bg_color,0.5),@window_bg_color,0.5),alpha(@accent_bg_color,0.5),0.9);
   text-shadow: none;
@@ -1319,7 +1319,7 @@ list.content > row:not(:selected):hover button.destructive-action,
 list.view.frame button.destructive-action,
 list.view.frame > row:not(:selected):hover button.destructive-action, popover.background button.destructive-action, headerbar button.destructive-action.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action,
 headerbar .linked button.destructive-action:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action, .titlebar .linked.raised button.destructive-action,
-.titlebar .linked button.destructive-action:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action, headerbar .linked entry ~ .destructive-action.image-button, .titlebar .linked entry ~ .destructive-action.image-button, headerbar button.destructive-action:not(.titlebutton), .titlebar button.destructive-action:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:checked, .titlebar viewswitcher button.destructive-action.radio:checked {
+.titlebar .linked button.destructive-action:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action, headerbar .linked entry ~ .destructive-action.image-button, .titlebar .linked entry ~ .destructive-action.image-button, headerbar button.destructive-action:not(.titlebutton), .titlebar button.destructive-action:not(.titlebutton) {
   color: @destructive_color;
   outline-color: alpha(@accent_color,0.5);
   background-color: mix(@destructive_color,alpha(currentColor,0.15),0.9);
@@ -1330,7 +1330,7 @@ list.content > row:not(:selected):hover button.destructive-action:hover,
 list.view.frame button.destructive-action:hover,
 list.view.frame > row:not(:selected):hover button.destructive-action:hover, popover.background button.destructive-action:hover, headerbar button.destructive-action.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action:hover,
 headerbar .linked button.destructive-action:hover:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action:hover, .titlebar .linked.raised button.destructive-action:hover,
-.titlebar .linked button.destructive-action:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:hover, headerbar .linked entry ~ .destructive-action.image-button:hover, .titlebar .linked entry ~ .destructive-action.image-button:hover, headerbar button.destructive-action:hover:not(.titlebutton), .titlebar button.destructive-action:hover:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:hover:checked, .titlebar viewswitcher button.destructive-action.radio:hover:checked {
+.titlebar .linked button.destructive-action:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:hover, headerbar .linked entry ~ .destructive-action.image-button:hover, .titlebar .linked entry ~ .destructive-action.image-button:hover, headerbar button.destructive-action:hover:not(.titlebutton), .titlebar button.destructive-action:hover:not(.titlebutton) {
   color: @destructive_color;
   background-color: mix(@destructive_color,alpha(currentColor,0.2),0.85);
   box-shadow: none;
@@ -1347,7 +1347,7 @@ list.content > row:not(:selected):hover button.destructive-action:checked,
 list.view.frame button.destructive-action:checked,
 list.view.frame > row:not(:selected):hover button.destructive-action:checked, popover.background button.destructive-action:checked, headerbar button.destructive-action.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:checked:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action:checked,
 headerbar .linked button.destructive-action:checked:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action:checked, .titlebar .linked.raised button.destructive-action:checked,
-.titlebar .linked button.destructive-action:checked:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:checked, headerbar .linked entry ~ .destructive-action.image-button:checked, .titlebar .linked entry ~ .destructive-action.image-button:checked, headerbar button.destructive-action:checked:not(.titlebutton), .titlebar button.destructive-action:checked:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:checked, .titlebar viewswitcher button.destructive-action.radio:checked {
+.titlebar .linked button.destructive-action:checked:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:checked, headerbar .linked entry ~ .destructive-action.image-button:checked, .titlebar .linked entry ~ .destructive-action.image-button:checked, headerbar button.destructive-action:checked:not(.titlebutton), .titlebar button.destructive-action:checked:not(.titlebutton) {
   color: @destructive_color;
   background-color: mix(@destructive_color,alpha(currentColor,0.35),0.7);
   box-shadow: none;
@@ -1364,7 +1364,7 @@ list.content button.destructive-action:checked:hover,
 list.content > row:not(:selected):hover button.destructive-action:checked:hover,
 list.view.frame button.destructive-action:checked:hover, popover.background button.destructive-action:checked:hover, headerbar button.destructive-action.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:checked:hover:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action:checked:hover,
 headerbar .linked button.destructive-action:checked:hover:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action:checked:hover, .titlebar .linked.raised button.destructive-action:checked:hover,
-.titlebar .linked button.destructive-action:checked:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:checked:hover, headerbar .linked entry ~ .destructive-action.image-button:checked:hover, .titlebar .linked entry ~ .destructive-action.image-button:checked:hover, headerbar button.destructive-action:checked:hover:not(.titlebutton), .titlebar button.destructive-action:checked:hover:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:checked:hover, .titlebar viewswitcher button.destructive-action.radio:checked:hover {
+.titlebar .linked button.destructive-action:checked:hover:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:checked:hover, headerbar .linked entry ~ .destructive-action.image-button:checked:hover, .titlebar .linked entry ~ .destructive-action.image-button:checked:hover, headerbar button.destructive-action:checked:hover:not(.titlebutton), .titlebar button.destructive-action:checked:hover:not(.titlebutton) {
   background-color: mix(@destructive_color,alpha(currentColor,0.35),0.65);
 }
 messagedialog.csd.background button.text-button.destructive-action:backdrop, .content list button.destructive-action:backdrop, .content list > row:not(:selected):hover button.destructive-action:backdrop,
@@ -1373,7 +1373,7 @@ list.content > row:not(:selected):hover button.destructive-action:backdrop,
 list.view.frame button.destructive-action:backdrop,
 list.view.frame > row:not(:selected):hover button.destructive-action:backdrop, popover.background button.destructive-action:backdrop, headerbar button.destructive-action.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action:backdrop,
 headerbar .linked button.destructive-action:backdrop:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action:backdrop, .titlebar .linked.raised button.destructive-action:backdrop,
-.titlebar .linked button.destructive-action:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:backdrop, headerbar .linked entry ~ .destructive-action.image-button:backdrop, .titlebar .linked entry ~ .destructive-action.image-button:backdrop, headerbar button.destructive-action:backdrop:not(.titlebutton), .titlebar button.destructive-action:backdrop:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:backdrop:checked, .titlebar viewswitcher button.destructive-action.radio:backdrop:checked {
+.titlebar .linked button.destructive-action:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:backdrop, headerbar .linked entry ~ .destructive-action.image-button:backdrop, .titlebar .linked entry ~ .destructive-action.image-button:backdrop, headerbar button.destructive-action:backdrop:not(.titlebutton), .titlebar button.destructive-action:backdrop:not(.titlebutton) {
   color: alpha(@destructive_color,0.5);
   background-color: mix(@destructive_color,alpha(currentColor,0.15),0.9);
   text-shadow: none;
@@ -1385,7 +1385,7 @@ list.content > row:not(:selected):hover button.destructive-action:disabled,
 list.view.frame button.destructive-action:disabled,
 list.view.frame > row:not(:selected):hover button.destructive-action:disabled, popover.background button.destructive-action:disabled, headerbar button.destructive-action.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:disabled:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action:disabled,
 headerbar .linked button.destructive-action:disabled:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action:disabled, .titlebar .linked.raised button.destructive-action:disabled,
-.titlebar .linked button.destructive-action:disabled:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:disabled, headerbar .linked entry ~ .destructive-action.image-button:disabled, .titlebar .linked entry ~ .destructive-action.image-button:disabled, headerbar button.destructive-action:disabled:not(.titlebutton), .titlebar button.destructive-action:disabled:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:disabled:checked, .titlebar viewswitcher button.destructive-action.radio:disabled:checked {
+.titlebar .linked button.destructive-action:disabled:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:disabled, headerbar .linked entry ~ .destructive-action.image-button:disabled, .titlebar .linked entry ~ .destructive-action.image-button:disabled, headerbar button.destructive-action:disabled:not(.titlebutton), .titlebar button.destructive-action:disabled:not(.titlebutton) {
   color: alpha(@destructive_color,0.5);
   background-color: mix(@destructive_color,alpha(currentColor,0.15),0.95);
   text-shadow: none;
@@ -1397,7 +1397,7 @@ list.content button.destructive-action:disabled:backdrop,
 list.content > row:not(:selected):hover button.destructive-action:disabled:backdrop,
 list.view.frame button.destructive-action:disabled:backdrop, popover.background button.destructive-action:disabled:backdrop, headerbar button.destructive-action.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:disabled:backdrop:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action:disabled:backdrop,
 headerbar .linked button.destructive-action:disabled:backdrop:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action:disabled:backdrop, .titlebar .linked.raised button.destructive-action:disabled:backdrop,
-.titlebar .linked button.destructive-action:disabled:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:disabled:backdrop, headerbar .linked entry ~ .destructive-action.image-button:disabled:backdrop, .titlebar .linked entry ~ .destructive-action.image-button:disabled:backdrop, headerbar button.destructive-action:disabled:backdrop:not(.titlebutton), .titlebar button.destructive-action:disabled:backdrop:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:disabled:backdrop:checked, .titlebar viewswitcher button.destructive-action.radio:disabled:backdrop:checked {
+.titlebar .linked button.destructive-action:disabled:backdrop:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:disabled:backdrop, headerbar .linked entry ~ .destructive-action.image-button:disabled:backdrop, .titlebar .linked entry ~ .destructive-action.image-button:disabled:backdrop, headerbar button.destructive-action:disabled:backdrop:not(.titlebutton), .titlebar button.destructive-action:disabled:backdrop:not(.titlebutton) {
   color: alpha(@destructive_color,0.5);
   background-color: mix(@destructive_color,alpha(currentColor,0.15),0.9);
   text-shadow: none;
@@ -1409,7 +1409,7 @@ list.content > row:not(:selected):hover button.destructive-action:focus,
 list.view.frame button.destructive-action:focus,
 list.view.frame > row:not(:selected):hover button.destructive-action:focus, popover.background button.destructive-action:focus, headerbar button.destructive-action.text-button:focus:not(.suggested-action):not(.destructive-action):not(:disabled), .titlebar button.destructive-action.text-button:focus:not(.suggested-action):not(.destructive-action):not(:disabled), headerbar .linked.raised button.destructive-action:focus,
 headerbar .linked button.destructive-action:focus:not(:only-child), headerbar > .stack-switcher.linked > button.destructive-action:focus, .titlebar .linked.raised button.destructive-action:focus,
-.titlebar .linked button.destructive-action:focus:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:focus, headerbar .linked entry ~ .destructive-action.image-button:focus, .titlebar .linked entry ~ .destructive-action.image-button:focus, headerbar button.destructive-action:focus:not(.titlebutton), .titlebar button.destructive-action:focus:not(.titlebutton), headerbar viewswitcher button.destructive-action.radio:focus:checked, .titlebar viewswitcher button.destructive-action.radio:focus:checked {
+.titlebar .linked button.destructive-action:focus:not(:only-child), .titlebar > .stack-switcher.linked > button.destructive-action:focus, headerbar .linked entry ~ .destructive-action.image-button:focus, .titlebar .linked entry ~ .destructive-action.image-button:focus, headerbar button.destructive-action:focus:not(.titlebutton), .titlebar button.destructive-action:focus:not(.titlebutton) {
   outline-color: @destructive_color;
 }
 
@@ -2115,254 +2115,7 @@ headerbar stackswitcher button:checked:backdrop:hover,
 headerbar button.toggle:checked:backdrop:hover {
   background-color: mix(@window_fg_color,@window_bg_color,0.6);
 }
-.selection-mode .titlebar:not(headerbar), .selection-mode.titlebar:not(headerbar),
-.selection-mode headerbar,
-headerbar.selection-mode {
-  color: @accent_fg_color;
-  border-color: mix(black,@accent_bg_color,0.7);
-  background: @accent_bg_color linear-gradient(to top, @accent_bg_color, @accent_bg_color);
-}
-.selection-mode .titlebar:backdrop:not(headerbar), .selection-mode.titlebar:backdrop:not(headerbar),
-.selection-mode headerbar:backdrop,
-headerbar.selection-mode:backdrop {
-  background-color: @accent_bg_color;
-  background-image: none;
-  box-shadow: inset 0 1px mix(alpha(@window_fg_color,0.07),@accent_bg_color,0.4);
-}
-.selection-mode .titlebar:backdrop:not(headerbar) label, .selection-mode.titlebar:backdrop:not(headerbar) label,
-.selection-mode headerbar:backdrop label,
-headerbar.selection-mode:backdrop label {
-  text-shadow: none;
-  color: @accent_fg_color;
-}
-.selection-mode .titlebar:not(headerbar) .subtitle:link, .selection-mode.titlebar:not(headerbar) .subtitle:link,
-.selection-mode headerbar .subtitle:link,
-headerbar.selection-mode .subtitle:link {
-  color: mix(@accent_fg_color,@accent_color,0.2);
-}
-.selection-mode .titlebar:not(headerbar) button, .selection-mode.titlebar:not(headerbar) button,
-.selection-mode headerbar button,
-headerbar.selection-mode button {
-  color: @accent_fg_color;
-  outline-color: alpha(@accent_color,0.5);
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.9);
-}
-.selection-mode .titlebar:not(headerbar) button.flat, .selection-mode.titlebar:not(headerbar) button.flat,
-.selection-mode headerbar button.flat,
-headerbar.selection-mode button.flat {
-  border-color: transparent;
-  background-color: transparent;
-  background-image: none;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
 
-.selection-mode .titlebar:not(headerbar) button:hover, .selection-mode.titlebar:not(headerbar) button:hover,
-.selection-mode headerbar button:hover,
-headerbar.selection-mode button:hover {
-  color: @accent_fg_color;
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.85);
-  box-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button:active, .selection-mode .titlebar:not(headerbar) button:checked, .selection-mode.titlebar:not(headerbar) button:active, .selection-mode.titlebar:not(headerbar) button:checked,
-.selection-mode headerbar button:active,
-.selection-mode headerbar button:checked,
-.selection-mode headerbar button.toggle:checked,
-.selection-mode headerbar button.toggle:active,
-headerbar.selection-mode button:active,
-headerbar.selection-mode button:checked,
-headerbar.selection-mode button.toggle:checked,
-headerbar.selection-mode button.toggle:active {
-  color: @accent_fg_color;
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.7);
-  box-shadow: none;
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button:active:hover, .selection-mode .titlebar:not(headerbar) button:checked:hover, .selection-mode.titlebar:not(headerbar) button:active:hover, .selection-mode.titlebar:not(headerbar) button:checked:hover,
-.selection-mode headerbar button:active:hover,
-.selection-mode headerbar button:checked:hover,
-.selection-mode headerbar button.toggle:checked:hover,
-.selection-mode headerbar button.toggle:active:hover,
-headerbar.selection-mode button:active:hover,
-headerbar.selection-mode button:checked:hover,
-headerbar.selection-mode button.toggle:checked:hover,
-headerbar.selection-mode button.toggle:active:hover {
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.65);
-}
-.selection-mode .titlebar:not(headerbar) button:backdrop, .selection-mode.titlebar:not(headerbar) button:backdrop,
-.selection-mode headerbar button:backdrop.flat,
-.selection-mode headerbar button:backdrop,
-headerbar.selection-mode button:backdrop.flat,
-headerbar.selection-mode button:backdrop {
-  color: alpha(@accent_fg_color,0.5);
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.9);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-  -gtk-icon-effect: none;
-  border-color: transparent;
-}
-.selection-mode .titlebar:not(headerbar) button:backdrop:active, .selection-mode .titlebar:not(headerbar) button:backdrop:checked, .selection-mode.titlebar:not(headerbar) button:backdrop:active, .selection-mode.titlebar:not(headerbar) button:backdrop:checked,
-.selection-mode headerbar button:backdrop.flat:active,
-.selection-mode headerbar button:backdrop.flat:checked,
-.selection-mode headerbar button:backdrop:active,
-.selection-mode headerbar button:backdrop:checked,
-headerbar.selection-mode button:backdrop.flat:active,
-headerbar.selection-mode button:backdrop.flat:checked,
-headerbar.selection-mode button:backdrop:active,
-headerbar.selection-mode button:backdrop:checked {
-  color: alpha(@accent_fg_color,0.5);
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.7);
-}
-.selection-mode .titlebar:not(headerbar) button:backdrop:active:hover, .selection-mode .titlebar:not(headerbar) button:backdrop:checked:hover, .selection-mode.titlebar:not(headerbar) button:backdrop:active:hover, .selection-mode.titlebar:not(headerbar) button:backdrop:checked:hover,
-.selection-mode headerbar button:backdrop.flat:active:hover,
-.selection-mode headerbar button:backdrop.flat:checked:hover,
-.selection-mode headerbar button:backdrop:active:hover,
-.selection-mode headerbar button:backdrop:checked:hover,
-headerbar.selection-mode button:backdrop.flat:active:hover,
-headerbar.selection-mode button:backdrop.flat:checked:hover,
-headerbar.selection-mode button:backdrop:active:hover,
-headerbar.selection-mode button:backdrop:checked:hover {
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.6);
-}
-.selection-mode .titlebar:not(headerbar) button:backdrop:disabled, .selection-mode.titlebar:not(headerbar) button:backdrop:disabled,
-.selection-mode headerbar button:backdrop.flat:disabled,
-.selection-mode headerbar button:backdrop:disabled,
-headerbar.selection-mode button:backdrop.flat:disabled,
-headerbar.selection-mode button:backdrop:disabled {
-  color: alpha(@accent_fg_color,0.5);
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.9);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button:backdrop:disabled:active, .selection-mode .titlebar:not(headerbar) button:backdrop:disabled:checked, .selection-mode.titlebar:not(headerbar) button:backdrop:disabled:active, .selection-mode.titlebar:not(headerbar) button:backdrop:disabled:checked,
-.selection-mode headerbar button:backdrop.flat:disabled:active,
-.selection-mode headerbar button:backdrop.flat:disabled:checked,
-.selection-mode headerbar button:backdrop:disabled:active,
-.selection-mode headerbar button:backdrop:disabled:checked,
-headerbar.selection-mode button:backdrop.flat:disabled:active,
-headerbar.selection-mode button:backdrop.flat:disabled:checked,
-headerbar.selection-mode button:backdrop:disabled:active,
-headerbar.selection-mode button:backdrop:disabled:checked {
-  color: alpha(@accent_fg_color,0.5);
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.7);
-}
-.selection-mode .titlebar:not(headerbar) button.flat:backdrop, .selection-mode .titlebar:not(headerbar) button.flat:disabled, .selection-mode.titlebar:not(headerbar) button.flat:backdrop, .selection-mode.titlebar:not(headerbar) button.flat:disabled,
-.selection-mode headerbar button.flat:backdrop,
-.selection-mode headerbar button.flat:disabled,
-.selection-mode headerbar button.flat:backdrop:disabled,
-headerbar.selection-mode button.flat:backdrop,
-headerbar.selection-mode button.flat:disabled,
-headerbar.selection-mode button.flat:backdrop:disabled {
-  border-color: transparent;
-  background-color: transparent;
-  background-image: none;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
-
-.selection-mode .titlebar:not(headerbar) button:disabled, .selection-mode.titlebar:not(headerbar) button:disabled,
-.selection-mode headerbar button:disabled,
-headerbar.selection-mode button:disabled {
-  color: alpha(@accent_fg_color,0.5);
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.95);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-  box-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button:disabled:active, .selection-mode .titlebar:not(headerbar) button:disabled:checked, .selection-mode.titlebar:not(headerbar) button:disabled:active, .selection-mode.titlebar:not(headerbar) button:disabled:checked,
-.selection-mode headerbar button:disabled:active,
-.selection-mode headerbar button:disabled:checked,
-headerbar.selection-mode button:disabled:active,
-headerbar.selection-mode button:disabled:checked {
-  color: alpha(@accent_fg_color,0.5);
-  background-color: mix(@accent_fg_color,@accent_bg_color,0.7);
-  box-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button.suggested-action, .selection-mode.titlebar:not(headerbar) button.suggested-action,
-.selection-mode headerbar button.suggested-action,
-headerbar.selection-mode button.suggested-action {
-  color: @window_fg_color;
-  outline-color: alpha(@accent_color,0.5);
-  background-color: mix(@window_fg_color,@window_bg_color,0.9);
-  border-color: mix(black,@accent_bg_color,0.7);
-}
-.selection-mode .titlebar:not(headerbar) button.suggested-action:hover, .selection-mode.titlebar:not(headerbar) button.suggested-action:hover,
-.selection-mode headerbar button.suggested-action:hover,
-headerbar.selection-mode button.suggested-action:hover {
-  color: @window_fg_color;
-  background-color: mix(@window_fg_color,@window_bg_color,0.85);
-  box-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button.suggested-action:active, .selection-mode.titlebar:not(headerbar) button.suggested-action:active,
-.selection-mode headerbar button.suggested-action:active,
-headerbar.selection-mode button.suggested-action:active {
-  color: @window_fg_color;
-  background-color: mix(@window_fg_color,@window_bg_color,0.7);
-  box-shadow: none;
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button.suggested-action:active:hover, .selection-mode.titlebar:not(headerbar) button.suggested-action:active:hover,
-.selection-mode headerbar button.suggested-action:active:hover,
-headerbar.selection-mode button.suggested-action:active:hover {
-  background-color: mix(@window_fg_color,@window_bg_color,0.65);
-}
-.selection-mode .titlebar:not(headerbar) button.suggested-action:disabled, .selection-mode.titlebar:not(headerbar) button.suggested-action:disabled,
-.selection-mode headerbar button.suggested-action:disabled,
-headerbar.selection-mode button.suggested-action:disabled {
-  color: alpha(@window_fg_color,0.5);
-  background-color: mix(@window_fg_color,@window_bg_color,0.95);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-  box-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button.suggested-action:backdrop, .selection-mode.titlebar:not(headerbar) button.suggested-action:backdrop,
-.selection-mode headerbar button.suggested-action:backdrop,
-headerbar.selection-mode button.suggested-action:backdrop {
-  color: alpha(@window_fg_color,0.5);
-  background-color: mix(@window_fg_color,@window_bg_color,0.9);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) button.suggested-action:backdrop:disabled, .selection-mode.titlebar:not(headerbar) button.suggested-action:backdrop:disabled,
-.selection-mode headerbar button.suggested-action:backdrop:disabled,
-headerbar.selection-mode button.suggested-action:backdrop:disabled {
-  color: alpha(@window_fg_color,0.5);
-  background-color: mix(@window_fg_color,@window_bg_color,0.9);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
-.selection-mode .titlebar:not(headerbar) .selection-menu, .selection-mode.titlebar:not(headerbar) .selection-menu,
-.selection-mode headerbar .selection-menu:backdrop,
-.selection-mode headerbar .selection-menu,
-headerbar.selection-mode .selection-menu:backdrop,
-headerbar.selection-mode .selection-menu {
-  border-color: alpha(@accent_bg_color,0);
-  background-color: alpha(@accent_bg_color,0);
-  background-image: none;
-  box-shadow: none;
-  min-height: 20px;
-  padding: 6px 10px;
-}
-.selection-mode .titlebar:not(headerbar) .selection-menu arrow, .selection-mode.titlebar:not(headerbar) .selection-menu arrow,
-.selection-mode headerbar .selection-menu:backdrop arrow,
-.selection-mode headerbar .selection-menu arrow,
-headerbar.selection-mode .selection-menu:backdrop arrow,
-headerbar.selection-mode .selection-menu arrow {
-  -GtkArrow-arrow-scaling: 1;
-}
-.selection-mode .titlebar:not(headerbar) .selection-menu .arrow, .selection-mode.titlebar:not(headerbar) .selection-menu .arrow,
-.selection-mode headerbar .selection-menu:backdrop .arrow,
-.selection-mode headerbar .selection-menu .arrow,
-headerbar.selection-mode .selection-menu:backdrop .arrow,
-headerbar.selection-mode .selection-menu .arrow {
-  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
-  color: alpha(@accent_fg_color,0.5);
-  -gtk-icon-shadow: none;
-}
 .tiled .titlebar:not(headerbar), .tiled-top .titlebar:not(headerbar), .tiled-right .titlebar:not(headerbar), .tiled-bottom .titlebar:not(headerbar), .tiled-left .titlebar:not(headerbar), .maximized .titlebar:not(headerbar), .fullscreen .titlebar:not(headerbar),
 .tiled headerbar:backdrop,
 .tiled headerbar,
@@ -2557,12 +2310,7 @@ headerbar .linked button:not(:only-child):not(:last-child):not(:backdrop):active
 .titlebar .linked button:not(:only-child):not(:last-child):not(:backdrop):active + button, .titlebar > .stack-switcher.linked > button:not(:only-child):first-child:not(:backdrop):checked + button, .titlebar > .stack-switcher.linked > button:not(:only-child):first-child:not(:backdrop):active + button, .titlebar > .stack-switcher.linked > button:not(:only-child):not(:last-child):not(:backdrop):checked + button, .titlebar > .stack-switcher.linked > button:not(:only-child):not(:last-child):not(:backdrop):active + button {
   border-left-color: transparent;
 }
-headerbar.selection-mode button:hover:backdrop, .titlebar.selection-mode button:hover:backdrop {
-  color: alpha(@accent_fg_color,0.5);
-  background-color: mix(@accent_fg_color,alpha(@accent_bg_color,0.5),0.9);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
+
 headerbar entry, .titlebar entry {
   min-height: 32px;
   color: @headerbar_fg_color;
@@ -2882,57 +2630,57 @@ headerbar .linked button.flat:not(:hover):not(:active):not(:only-child), headerb
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
-headerbar button:hover:not(.titlebutton), .titlebar button:hover:not(.titlebutton), headerbar viewswitcher button.radio:hover:checked, .titlebar viewswitcher button.radio:hover:checked {
+headerbar button:hover:not(.titlebutton), .titlebar button:hover:not(.titlebutton) {
   color: @headerbar_fg_color;
   outline-color: alpha(@accent_color,0.5);
   background-color: mix(@headerbar_fg_color,@headerbar_bg_color,0.9);
 }
-headerbar button:hover:backdrop:not(.titlebutton), .titlebar button:hover:backdrop:not(.titlebutton), headerbar viewswitcher button.radio:hover:backdrop:checked, .titlebar viewswitcher button.radio:hover:backdrop:checked {
+headerbar button:hover:backdrop:not(.titlebutton), .titlebar button:hover:backdrop:not(.titlebutton) {
   color: alpha(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),0.5);
   background-color: mix(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),@headerbar_backdrop_color,0.9);
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
-headerbar button:active:not(.titlebutton), .titlebar button:active:not(.titlebutton), headerbar button:checked:not(.titlebutton), .titlebar button:checked:not(.titlebutton), headerbar viewswitcher button.radio:checked, .titlebar viewswitcher button.radio:checked {
+headerbar button:active:not(.titlebutton), .titlebar button:active:not(.titlebutton), headerbar button:checked:not(.titlebutton), .titlebar button:checked:not(.titlebutton) {
   color: @headerbar_fg_color;
   background-color: mix(@headerbar_fg_color,@headerbar_bg_color,0.7);
   box-shadow: none;
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
-headerbar button:active:hover:not(.titlebutton), .titlebar button:active:hover:not(.titlebutton), headerbar button:checked:hover:not(.titlebutton), .titlebar button:checked:hover:not(.titlebutton), headerbar viewswitcher button.radio:checked:hover, .titlebar viewswitcher button.radio:checked:hover {
+headerbar button:active:hover:not(.titlebutton), .titlebar button:active:hover:not(.titlebutton), headerbar button:checked:hover:not(.titlebutton), .titlebar button:checked:hover:not(.titlebutton) {
   background-color: mix(@headerbar_fg_color,@headerbar_bg_color,0.65);
 }
-headerbar button:active:hover:not(.titlebutton), .titlebar button:active:hover:not(.titlebutton), headerbar button:checked:hover:not(.titlebutton), .titlebar button:checked:hover:not(.titlebutton), headerbar viewswitcher button.radio:checked:hover, .titlebar viewswitcher button.radio:checked:hover {
+headerbar button:active:hover:not(.titlebutton), .titlebar button:active:hover:not(.titlebutton), headerbar button:checked:hover:not(.titlebutton), .titlebar button:checked:hover:not(.titlebutton) {
   color: @headerbar_fg_color;
   background-color: mix(@headerbar_fg_color,@headerbar_bg_color,0.7);
   box-shadow: none;
   text-shadow: none;
   -gtk-icon-shadow: none;
 }
-headerbar button:active:hover:hover:not(.titlebutton), .titlebar button:active:hover:hover:not(.titlebutton), headerbar button:checked:hover:hover:not(.titlebutton), .titlebar button:checked:hover:hover:not(.titlebutton), headerbar viewswitcher button.radio:checked:hover:hover, .titlebar viewswitcher button.radio:checked:hover:hover {
+headerbar button:active:hover:hover:not(.titlebutton), .titlebar button:active:hover:hover:not(.titlebutton), headerbar button:checked:hover:hover:not(.titlebutton), .titlebar button:checked:hover:hover:not(.titlebutton) {
   background-color: mix(@headerbar_fg_color,@headerbar_bg_color,0.65);
 }
-headerbar button:active:backdrop:not(.titlebutton), .titlebar button:active:backdrop:not(.titlebutton), headerbar button:checked:backdrop:not(.titlebutton), .titlebar button:checked:backdrop:not(.titlebutton), headerbar viewswitcher button.radio:checked:backdrop, .titlebar viewswitcher button.radio:checked:backdrop {
+headerbar button:active:backdrop:not(.titlebutton), .titlebar button:active:backdrop:not(.titlebutton), headerbar button:checked:backdrop:not(.titlebutton), .titlebar button:checked:backdrop:not(.titlebutton) {
   color: alpha(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),0.5);
   background-color: mix(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),@headerbar_backdrop_color,0.7);
 }
-headerbar button:active:backdrop:hover:not(.titlebutton), .titlebar button:active:backdrop:hover:not(.titlebutton), headerbar button:checked:backdrop:hover:not(.titlebutton), .titlebar button:checked:backdrop:hover:not(.titlebutton), headerbar viewswitcher button.radio:checked:backdrop:hover, .titlebar viewswitcher button.radio:checked:backdrop:hover {
+headerbar button:active:backdrop:hover:not(.titlebutton), .titlebar button:active:backdrop:hover:not(.titlebutton), headerbar button:checked:backdrop:hover:not(.titlebutton), .titlebar button:checked:backdrop:hover:not(.titlebutton) {
   background-color: mix(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),@headerbar_backdrop_color,0.6);
 }
-headerbar button:active:backdrop:hover:not(.titlebutton), .titlebar button:active:backdrop:hover:not(.titlebutton), headerbar button:checked:backdrop:hover:not(.titlebutton), .titlebar button:checked:backdrop:hover:not(.titlebutton), headerbar viewswitcher button.radio:checked:backdrop:hover, .titlebar viewswitcher button.radio:checked:backdrop:hover {
+headerbar button:active:backdrop:hover:not(.titlebutton), .titlebar button:active:backdrop:hover:not(.titlebutton), headerbar button:checked:backdrop:hover:not(.titlebutton), .titlebar button:checked:backdrop:hover:not(.titlebutton) {
   color: alpha(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),0.5);
   background-color: mix(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),@headerbar_backdrop_color,0.7);
 }
-headerbar button:active:backdrop:hover:hover:not(.titlebutton), .titlebar button:active:backdrop:hover:hover:not(.titlebutton), headerbar button:checked:backdrop:hover:hover:not(.titlebutton), .titlebar button:checked:backdrop:hover:hover:not(.titlebutton), headerbar viewswitcher button.radio:checked:backdrop:hover:hover, .titlebar viewswitcher button.radio:checked:backdrop:hover:hover {
+headerbar button:active:backdrop:hover:hover:not(.titlebutton), .titlebar button:active:backdrop:hover:hover:not(.titlebutton), headerbar button:checked:backdrop:hover:hover:not(.titlebutton), .titlebar button:checked:backdrop:hover:hover:not(.titlebutton) {
   background-color: mix(mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5),@headerbar_backdrop_color,0.6);
 }
-headerbar button.default:not(:backdrop):not(.suggested-action):not(.destructive-action):not(.titlebutton), .titlebar button.default:not(:backdrop):not(.suggested-action):not(.destructive-action):not(.titlebutton), headerbar viewswitcher button.default.radio:not(:backdrop):not(.suggested-action):not(.destructive-action):checked, .titlebar viewswitcher button.default.radio:not(:backdrop):not(.suggested-action):not(.destructive-action):checked {
+headerbar button.default:not(:backdrop):not(.suggested-action):not(.destructive-action):not(.titlebutton), .titlebar button.default:not(:backdrop):not(.suggested-action):not(.destructive-action):not(.titlebutton) {
   color: @headerbar_fg_color;
   outline-color: alpha(@accent_color,0.5);
   background-color: mix(@headerbar_fg_color,@headerbar_bg_color,0.9);
 }
-headerbar button.flat:not(:hover):not(:active):not(.titlebutton), .titlebar button.flat:not(:hover):not(:active):not(.titlebutton), headerbar viewswitcher button.flat.radio:not(:hover):not(:active):checked, .titlebar viewswitcher button.flat.radio:not(:hover):not(:active):checked {
+headerbar button.flat:not(:hover):not(:active):not(.titlebutton), .titlebar button.flat:not(:hover):not(:active):not(.titlebutton) {
   border-color: transparent;
   background-color: transparent;
   background-image: none;
@@ -5489,9 +5237,6 @@ stacksidebar row.needs-attention > label {
 separator.sidebar {
   background-color: @sidebar_border_color;
 }
-separator.sidebar.selection-mode, .selection-mode separator.sidebar {
-  background-color: shade(@accent_bg_color,0.8);
-}
 
 row image.sidebar-icon {
   opacity: 0.7;
@@ -6171,13 +5916,6 @@ button.titlebutton:backdrop {
   -gtk-icon-shadow: none;
 }
 
-.selection-mode headerbar button.titlebutton:backdrop,
-.selection-mode .titlebar button.titlebutton:backdrop,
-headerbar.selection-mode button.titlebutton:backdrop,
-.titlebar.selection-mode button.titlebutton:backdrop {
-  -gtk-icon-shadow: none;
-}
-
 .monospace {
   font-family: monospace;
 }
@@ -6425,154 +6163,6 @@ button.list-button:not(:active):not(:checked):not(:hover) {
   background-color: mix(@card_fg_color,@card_bg_color,0.9);
 }
 
-keypad .digit {
-  font-size: 200%;
-  font-weight: bold;
-}
-keypad .letters {
-  font-size: 70%;
-}
-keypad .symbol {
-  font-size: 160%;
-}
-
-headerbar viewswitcher button {
-  margin: 0 4px;
-}
-headerbar viewswitcher button.radio:checked, headerbar viewswitcher button.radio:hover:not(:backdrop) {
-  background: image(@headerbar_bg_color);
-}
-headerbar viewswitcher button:backdrop, headerbar viewswitcher button:hover:backdrop, headerbar viewswitcher button.radio:backdrop, headerbar viewswitcher button.radio:checked:backdrop, headerbar viewswitcher button.radio:hover:backdrop, headerbar viewswitcher button.radio:checked:hover:backdrop {
-  background: image(@headerbar_backdrop_color);
-  transition: none;
-}
-headerbar viewswitcher button.radio:checked:hover:not(:backdrop) {
-  background: image(@headerbar_bg_color);
-}
-headerbar viewswitcher button, headerbar viewswitcher button:hover:not(:backdrop), headerbar viewswitcher button:checked, headerbar viewswitcher button:active, headerbar viewswitcher button:checked:hover, headerbar viewswitcher button:active:hover {
-  background: image(@headerbar_bg_color);
-  transition: none;
-}
-headerbar viewswitcher button > stack > box {
-  transition: background 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  border-radius: 9px;
-}
-headerbar viewswitcher button:hover > stack > box {
-  background-color: alpha(currentColor,0.07);
-}
-headerbar viewswitcher button:checked > stack > box, headerbar viewswitcher button:active > stack > box {
-  background-color: alpha(currentColor,0.1);
-}
-headerbar viewswitcher button:checked:hover > stack > box, headerbar viewswitcher button:backdrop:checked:hover > stack > box {
-  background-color: alpha(currentColor,0.19);
-}
-
-viewswitcher, viewswitcher button {
-  margin: 0;
-  padding: 0;
-}
-viewswitcher button {
-  border-radius: 0;
-  border-top: 0;
-  border-bottom: 0;
-  box-shadow: none;
-  font-size: 1rem;
-  border-width: 0;
-}
-viewswitcher button:not(:checked):not(:hover) {
-  background: transparent;
-}
-viewswitcher button:not(:only-child):not(:last-child) {
-  border-right-width: 0px;
-}
-viewswitcher button:not(only-child):first-child:not(:checked):not(:hover), viewswitcher button:not(:checked):not(:hover) + button:not(:checked):not(:hover) {
-  border-left-color: transparent;
-}
-viewswitcher button:not(only-child):last-child:not(:checked):not(:hover) {
-  border-right-color: transparent;
-}
-viewswitcher button:not(:checked):hover:not(:backdrop) {
-  background-image: none;
-}
-viewswitcher button:not(only-child):first-child:not(:checked):hover, viewswitcher button:not(:checked):hover + button:not(:checked):not(:hover), viewswitcher button:not(:checked):not(:hover) + button:not(:checked):hover {
-  border-left-color: alpha(currentColor,0.15);
-}
-viewswitcher button:not(only-child):last-child:not(:checked):hover {
-  border-right-color: alpha(currentColor,0.15);
-}
-headerbar viewswitcher button:not(:checked) {
-  background: none;
-}
-headerbar viewswitcher button:not(:checked):hover:not(:backdrop) {
-  background: none;
-}
-headerbar viewswitcher button:not(:checked):not(only-child):first-child:hover, headerbar viewswitcher button:not(:checked):hover + button:not(:checked):not(:hover), headerbar viewswitcher button:not(:checked):not(:hover) + button:not(:checked):hover {
-  border-left-color: alpha(currentColor,0.15);
-}
-headerbar viewswitcher button:not(:checked):not(only-child):last-child:hover {
-  border-right-color: alpha(currentColor,0.15);
-}
-headerbar viewswitcher button:not(:checked):hover:backdrop, headerbar viewswitcher button:not(:checked):active:backdrop, headerbar viewswitcher button:not(:checked):active:hover:backdrop {
-  background: image(@headerbar_backdrop_color);
-}
-headerbar viewswitcher button:not(:checked):active, headerbar viewswitcher button:not(:checked):active:hover {
-  background: image(@headerbar_bg_color);
-}
-viewswitcher button > stack > box.narrow {
-  font-size: 0.75rem;
-  padding-top: 7px;
-  padding-bottom: 5px;
-}
-viewswitcher button > stack > box.narrow image,
-viewswitcher button > stack > box.narrow label {
-  padding-left: 8px;
-  padding-right: 8px;
-}
-viewswitcher button > stack > box.wide {
-  padding: 8px 12px;
-}
-viewswitcher button > stack > box.wide image:dir(ltr) {
-  padding-left: 7px;
-}
-viewswitcher button > stack > box.wide image:dir(rtl) {
-  padding-right: 7px;
-}
-viewswitcher button > stack > box.wide label:dir(ltr) {
-  padding-right: 7px;
-}
-viewswitcher button > stack > box.wide label:dir(rtl) {
-  padding-left: 7px;
-}
-viewswitcher button > stack > box label.active {
-  font-weight: bold;
-}
-viewswitcher button.needs-attention:active > stack > box label, viewswitcher button.needs-attention:checked > stack > box label {
-  animation: none;
-  background-image: none;
-}
-viewswitcher button.needs-attention > stack > box label {
-  animation: needs_attention 150ms ease-in;
-  background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(@accent_bg_color), to(transparent));
-  background-size: 6px 6px, 6px 6px;
-  background-repeat: no-repeat;
-  background-position: right 0px, right 1px;
-}
-viewswitcher button.needs-attention > stack > box label:backdrop {
-  background-size: 6px 6px, 0 0;
-}
-viewswitcher button.needs-attention > stack > box label:dir(rtl) {
-  background-position: left 0px, left 1px;
-}
-
-viewswitcherbar actionbar > revealer > box {
-  padding: 0;
-}
-
-viewswitchertitle viewswitcher {
-  margin-left: 12px;
-  margin-right: 12px;
-}
-
 statuspage > scrolledwindow > viewport > box > clamp > box > .icon {
   color: alpha(@window_fg_color,0.5);
 }
@@ -6605,183 +6195,37 @@ row > box.header > box.title {
   margin-bottom: 8px;
 }
 
-tabbar .box {
-  min-height: 38px;
-  background: @headerbar_bg_color;
-  border-bottom: 1px solid @headerbar_shade_color;
-}
-tabbar .box:backdrop {
-  color: mix(@headerbar_fg_color,@headerbar_backdrop_color,0.5);
-  background-color: @headerbar_backdrop_color;
-}
-tabbar scrolledwindow.pinned undershoot {
-  border: 0 solid mix(black,@window_bg_color,0.82);
-}
-tabbar scrolledwindow.pinned:dir(rtl) undershoot.left {
-  border-left-width: 1px;
-}
-tabbar scrolledwindow.pinned:dir(ltr) undershoot.right {
-  border-right-width: 1px;
-}
-tabbar scrolledwindow.pinned:backdrop undershoot {
-  border-color: mix(currentColor,@window_bg_color,0.73);
-}
-tabbar scrolledwindow.pinned tabbox:dir(ltr) {
-  padding-right: 1px;
-  box-shadow: inset -1px 0 alpha(currentColor,0.15);
-}
-tabbar scrolledwindow.pinned tabbox:dir(rtl) {
-  padding-left: 1px;
-  box-shadow: inset 1px 0 alpha(currentColor,0.15);
-}
-tabbar undershoot {
-  transition: none;
-}
-tabbar undershoot.left {
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 20px);
-}
-tabbar undershoot.right {
-  background: linear-gradient(to left, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 20px);
-}
-tabbar .needs-attention-left undershoot.left {
-  background: linear-gradient(to right, alpha(@accent_bg_color,0.7), alpha(@accent_bg_color,0.5) 1px, alpha(@accent_bg_color,0) 20px);
-}
-tabbar .needs-attention-right undershoot.right {
-  background: linear-gradient(to left, alpha(@accent_bg_color,0.7), alpha(@accent_bg_color,0.5) 1px, alpha(@accent_bg_color,0) 20px);
-}
-tabbar tab {
-  margin: 4px 3px;
-  border-style: none;
-  border-radius: 9px;
-  transition: background-color 150ms ease-in-out;
-  background-position: left;
-  background-repeat: no-repeat;
-}
-tabbar tab:hover {
-  background-color: alpha(currentColor,0.07);
-}
-tabbar tab:checked {
-  background-color: alpha(currentColor,0.1);
-}
-tabbar tab:checked:hover {
-  background-color: alpha(currentColor,0.12);
-}
-tabbar .start-action,
-tabbar .end-action {
-  background-color: @headerbar_bg_color;
-  border-color: transparent;
-  border-style: solid;
-  transition: background-color 150ms ease-in-out;
-}
-tabbar .start-action:backdrop,
-tabbar .end-action:backdrop {
-  border-color: transparent;
-  background-color: @headerbar_backdrop_color;
-}
-tabbar .start-action button,
-tabbar .end-action button {
-  border: none;
-  border-radius: 0;
-}
-tabbar .start-action:dir(ltr),
-tabbar .end-action:dir(rtl) {
-  border-right-width: 1px;
-}
-tabbar .start-action:dir(ltr) > *,
-tabbar .end-action:dir(rtl) > * {
-  margin-right: 1px;
-}
-tabbar .start-action:dir(rtl),
-tabbar .end-action:dir(ltr) {
-  border-left-width: 1px;
-}
-tabbar .start-action:dir(rtl) > *,
-tabbar .end-action:dir(ltr) > * {
-  margin-left: 1px;
-}
-
-.tab-drag-icon tab {
-  min-height: 26px;
-  background-color: alpha(currentColor,0.16);
-  box-shadow: 0 3px 9px 1px rgba(0, 0, 0, 0.25), 0 0 0 1px alpha(mix(currentColor,@window_bg_color,0.85),0.9), inset 0 1px alpha(@window_fg_color,0.07);
-  margin: 25px;
-}
-
-tabbar tab,
-.tab-drag-icon tab {
-  padding: 6px;
-}
-tabbar tab.needs-attention,
-.tab-drag-icon tab.needs-attention {
-  background-image: radial-gradient(ellipse at bottom, rgba(255, 255, 255, 0.8), alpha(@accent_bg_color,0.2) 15%, alpha(@accent_bg_color,0) 15%);
-}
-tabbar tab .tab-close-button,
-tabbar tab .tab-indicator,
-.tab-drag-icon tab .tab-close-button,
-.tab-drag-icon tab .tab-indicator {
-  padding: 0;
-  margin: 0;
-  min-width: 24px;
-  min-height: 24px;
-  border-radius: 99px;
-  border: none;
-  box-shadow: none;
-  -gtk-icon-shadow: none;
-  text-shadow: none;
-  background: none;
-}
-tabbar tab .tab-close-button:hover,
-tabbar tab .tab-indicator.clickable:hover,
-.tab-drag-icon tab .tab-close-button:hover,
-.tab-drag-icon tab .tab-indicator.clickable:hover {
-  background: alpha(@window_fg_color,0.15);
-}
-tabbar tab .tab-close-button:active,
-tabbar tab .tab-indicator.clickable:active,
-.tab-drag-icon tab .tab-close-button:active,
-.tab-drag-icon tab .tab-indicator.clickable:active {
-  background: alpha(black,0.2);
-}
-
-flap > dimming,
 deck > dimming,
 leaflet > dimming {
   background: rgba(0, 0, 0, 0.24);
 }
-flap > border,
 deck > border,
 leaflet > border {
   min-width: 1px;
   min-height: 1px;
   background: rgba(0, 0, 0, 0.2);
 }
-flap > shadow,
 deck > shadow,
 leaflet > shadow {
   min-width: 56px;
   min-height: 56px;
 }
-flap > shadow.left,
 deck > shadow.left,
 leaflet > shadow.left {
   background-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.02) 40px, rgba(0, 0, 0, 0) 56px), linear-gradient(to right, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02) 7px, rgba(0, 0, 0, 0) 24px);
 }
-flap > shadow.right,
 deck > shadow.right,
 leaflet > shadow.right {
   background-image: linear-gradient(to left, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.02) 40px, rgba(0, 0, 0, 0) 56px), linear-gradient(to left, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02) 7px, rgba(0, 0, 0, 0) 24px);
 }
-flap > shadow.up,
 deck > shadow.up,
 leaflet > shadow.up {
   background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.02) 40px, rgba(0, 0, 0, 0) 56px), linear-gradient(to bottom, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02) 7px, rgba(0, 0, 0, 0) 24px);
 }
-flap > shadow.down,
 deck > shadow.down,
 leaflet > shadow.down {
   background-image: linear-gradient(to top, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.02) 40px, rgba(0, 0, 0, 0) 56px), linear-gradient(to top, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02) 7px, rgba(0, 0, 0, 0) 24px);
 }
-flap > outline,
 deck > outline,
 leaflet > outline {
   min-width: 1px;
@@ -6789,82 +6233,11 @@ leaflet > outline {
   background: rgba(255, 255, 255, 0.05);
 }
 
-avatar {
-  border-radius: 9999px;
-  -gtk-outline-radius: 9999px;
-  font-weight: bold;
-}
-avatar.color1 {
-  background-image: linear-gradient(#83b6ec, #337fdc);
-  color: #cfe1f5;
-}
-avatar.color2 {
-  background-image: linear-gradient(#7ad9f1, #0f9ac8);
-  color: #caeaf2;
-}
-avatar.color3 {
-  background-image: linear-gradient(#8de6b1, #29ae74);
-  color: #cef8d8;
-}
-avatar.color4 {
-  background-image: linear-gradient(#b5e98a, #6ab85b);
-  color: #e6f9d7;
-}
-avatar.color5 {
-  background-image: linear-gradient(#f8e359, #d29d09);
-  color: #f9f4e1;
-}
-avatar.color6 {
-  background-image: linear-gradient(#ffcb62, #d68400);
-  color: #ffead1;
-}
-avatar.color7 {
-  background-image: linear-gradient(#ffa95a, #ed5b00);
-  color: #ffe5c5;
-}
-avatar.color8 {
-  background-image: linear-gradient(#f78773, #e62d42);
-  color: #f8d2ce;
-}
-avatar.color9 {
-  background-image: linear-gradient(#e973ab, #e33b6a);
-  color: #fac7de;
-}
-avatar.color10 {
-  background-image: linear-gradient(#cb78d4, #9945b5);
-  color: #e7c2e8;
-}
-avatar.color11 {
-  background-image: linear-gradient(#9e91e8, #7a59ca);
-  color: #d5d2f5;
-}
-avatar.color12 {
-  background-image: linear-gradient(#e3cf9c, #b08952);
-  color: #f2eade;
-}
-avatar.color13 {
-  background-image: linear-gradient(#be916d, #785336);
-  color: #e5d6ca;
-}
-avatar.color14 {
-  background-image: linear-gradient(#c0bfbc, #6e6d71);
-  color: #d8d7d3;
-}
-avatar.contrasted {
-  color: #fff;
-}
-avatar.image {
-  background: none;
-}
-
-window.preferences > deck > deck > box > stack > stack > scrolledwindow > viewport > clamp,
-preferencespage > scrolledwindow > viewport > clamp {
+window.preferences > deck > deck > box > stack > stack > scrolledwindow > viewport > clamp {
   margin: 0 12px;
 }
 window.preferences > deck > deck > box > stack > stack > scrolledwindow > viewport > clamp > list,
-window.preferences > deck > deck > box > stack > stack > scrolledwindow > viewport > clamp > box > preferencesgroup,
-preferencespage > scrolledwindow > viewport > clamp > list,
-preferencespage > scrolledwindow > viewport > clamp > box > preferencesgroup {
+window.preferences > deck > deck > box > stack > stack > scrolledwindow > viewport > clamp > box > preferencesgroup {
   margin-top: 24px;
 }
 
@@ -6873,12 +6246,6 @@ preferencesgroup > box > label:not(:first-child) {
 }
 preferencesgroup > box > box:not(:first-child) {
   margin-top: 12px;
-}
-
-tabbar .tab-indicator:not(.clickable) {
-  background: none;
-  box-shadow: none;
-  border-color: transparent;
 }
 
 .windowhandle, .windowhandle * {
@@ -6952,179 +6319,6 @@ window.flat headerbar {
 
 list .h4 {
   padding-left: 0.5em;
-}
-
-.storage-bar .trough {
-  padding: 8px 6px;
-  border: none;
-  border-radius: 9px 9px 0 0;
-  background-image: none;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 1px 3px 1px rgba(0, 0, 0, 0.07), 0 2px 6px 2px rgba(0, 0, 0, 0.03);
-}
-.storage-bar .fill-block {
-  padding: 8px 6px;
-  border: 1px solid rgba(0, 0, 0, 0.35);
-  border-top-width: 0;
-  border-right-width: 0;
-  border-bottom-width: 1px;
-  border-left-width: 0;
-  border-radius: 0;
-  border-bottom-color: shade(mix(currentColor,@window_bg_color,0.85),0.75);
-  background-color: shade(@view_bg_color,0.85);
-}
-.storage-bar .fill-block:first-child {
-  border-radius: 9px 0 0;
-}
-.storage-bar .fill-block:last-child {
-  border-radius: 0 9px 0 0;
-}
-.storage-bar .fill-block:only-child {
-  border-radius: 9px 9px 0 0;
-}
-.storage-bar .fill-block image {
-  -gtk-icon-style: symbolic;
-}
-.storage-bar .empty-block {
-  border-bottom-width: 1px;
-  border-bottom-color: shade(mix(currentColor,@window_bg_color,0.85),0.6);
-  background-color: shade(@view_bg_color,0.95);
-}
-.storage-bar .empty-block image {
-  color: black;
-}
-.storage-bar .app {
-  border-bottom-width: 1px;
-  border-bottom-color: shade(#dc8add,0.7);
-  background-color: #dc8add;
-}
-.storage-bar .app image {
-  color: white;
-}
-.storage-bar .audio {
-  border-bottom-width: 1px;
-  border-bottom-color: shade(#ffa348,0.8);
-  background-color: #ffa348;
-}
-.storage-bar .audio image {
-  color: black;
-}
-.storage-bar .files {
-  border-bottom-width: 1px;
-  border-bottom-color: shade(#99c1f1,0.8);
-  background-color: #99c1f1;
-}
-.storage-bar .files image {
-  color: black;
-}
-.storage-bar .photo {
-  border-bottom-width: 1px;
-  border-bottom-color: shade(#57e389,0.7);
-  background-color: #57e389;
-}
-.storage-bar .photo image {
-  color: black;
-}
-.storage-bar .video {
-  border-bottom-width: 1px;
-  border-bottom-color: shade(#f66151,0.8);
-  background-color: #f66151;
-}
-.storage-bar .video image {
-  color: white;
-}
-.storage-bar .legend {
-  padding: 8px;
-  border-radius: 50%;
-}
-.storage-bar .legend image {
-  color: black;
-}
-.storage-bar .disk-bar {
-  padding: 0;
-  border-radius: 9px;
-  background-color: #cdab8f;
-}
-.storage-bar .ext2, .storage-bar .ext3, .storage-bar .ext4, .storage-bar .fat16, .storage-bar .fat32, .storage-bar .btrfs,
-.storage-bar .xfs, .storage-bar .ntfs, .storage-bar .luks, .storage-bar .lvm, .storage-bar .none, .storage-bar .swap, .storage-bar .unused {
-  border: none;
-  box-shadow: inset 0 -2px rgba(94, 92, 100, 0.5), inset 1px 0 rgba(94, 92, 100, 0.5), inset -1px 0 rgba(94, 92, 100, 0.5);
-}
-.storage-bar .swap {
-  background-color: #a51d2d;
-}
-.storage-bar .swap image {
-  color: white;
-}
-.storage-bar .ext4 {
-  background-color: #57e389;
-}
-.storage-bar .ext4 image {
-  color: black;
-}
-.storage-bar .ext3 {
-  background-color: #26a269;
-}
-.storage-bar .ext3 image {
-  color: white;
-}
-.storage-bar .ext2 {
-  background-color: #8ff0a4;
-}
-.storage-bar .ext2 image {
-  color: black;
-}
-.storage-bar .fat16,
-.storage-bar .fat32 {
-  background-color: #f8e45c;
-}
-.storage-bar .fat16 image,
-.storage-bar .fat32 image {
-  color: black;
-}
-.storage-bar .btrfs {
-  background-color: #1a5fb4;
-}
-.storage-bar .btrfs image {
-  color: white;
-}
-.storage-bar .xfs {
-  background-color: #99c1f1;
-}
-.storage-bar .xfs image {
-  color: black;
-}
-.storage-bar .ntfs {
-  background-color: #ffa348;
-}
-.storage-bar .ntfs image {
-  color: black;
-}
-.storage-bar .luks {
-  background-color: #c061cb;
-}
-.storage-bar .luks image {
-  color: black;
-}
-.storage-bar .lvm {
-  background-color: #dc8add;
-}
-.storage-bar .lvm image {
-  color: black;
-}
-.storage-bar .none {
-  background-color: #99c1f1;
-}
-.storage-bar .none image {
-  color: black;
-}
-.storage-bar .unused {
-  background-color: #cdab8f;
-}
-.storage-bar .unused image {
-  color: black;
-}
-.storage-bar .legend {
-  box-shadow: none;
 }
 
 GraniteWidgetsPopOver {
@@ -7220,11 +6414,6 @@ paper.collapsed,
 .source-list .list-row > label {
   padding-left: 6px;
   padding-right: 6px;
-}
-
-.avatar {
-  border-radius: 999px;
-  box-shadow: none;
 }
 
 .overlay-bar {
@@ -7340,49 +6529,14 @@ button.back-button.text-button:dir(rtl) {
   border-radius: 2px;
 }
 
-.org-gnome-gedit notebook > header, .gedit-side-panel-paned notebook > header {
+.org-gnome-gedit notebook > header {
   background-color: @headerbar_bg_color;
 }
-.org-gnome-gedit notebook > header:backdrop, .gedit-side-panel-paned notebook > header:backdrop {
+.org-gnome-gedit notebook > header:backdrop {
   background-color: @headerbar_backdrop_color;
 }
-.org-gnome-gedit notebook > header, .gedit-side-panel-paned notebook > header {
+.org-gnome-gedit notebook > header {
   box-shadow: inset 0 -1px @headerbar_shade_color;
-}
-
-.gedit-search-slider {
-  background: @window_bg_color;
-  border: 1px solid mix(currentColor,@window_bg_color,0.85);
-  border-top-style: none;
-  padding: 4px 8px;
-  border-radius: 0 0 9px 9px;
-}
-.gedit-search-slider button {
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
-
-.gedit-document-panel {
-  background-color: @window_bg_color;
-}
-.gedit-document-panel row.activatable {
-  padding: 6px;
-}
-.gedit-document-panel row button {
-  min-width: 22px;
-  min-height: 22px;
-  padding: 0;
-  margin: 0;
-  border: none;
-}
-.gedit-document-panel row:hover button:hover {
-  background-color: alpha(currentColor,0.15);
-}
-.gedit-document-panel row:hover button:active {
-  background-color: alpha(currentColor,0.3);
-}
-.gedit-document-panel row:hover:selected button:hover {
-  color: @window_fg_color;
 }
 
 .XfceHeading {
@@ -7408,127 +6562,6 @@ XfdesktopIconView.view .rubberband {
   border-radius: 0;
 }
 
-.xfce4-panel.background {
-  border: none;
-  background-color: @panel_bg_color;
-  color: @panel_fg_color;
-  transition-duration: 250ms;
-}
-.xfce4-panel.background .tasklist button,
-.xfce4-panel.background #actions-button,
-.xfce4-panel.background #clock-button {
-  margin: 0 1px;
-}
-.xfce4-panel.background.horizontal .tasklist button {
-  margin: 0 1px;
-}
-.xfce4-panel.background.horizontal .tasklist button label {
-  padding-right: 3px;
-}
-.xfce4-panel.background.vertical .tasklist button {
-  margin: 1px 0;
-}
-.xfce4-panel.background.vertical .tasklist button label {
-  padding-bottom: 3px;
-}
-.xfce4-panel.background .tasklist image {
-  margin-left: 2px;
-  margin-right: 2px;
-}
-.xfce4-panel.background button label {
-  padding-left: 6px;
-  padding-right: 6px;
-}
-.xfce4-panel.background button {
-  padding: 0 6px;
-  min-height: 12px;
-  min-width: 12px;
-  border-radius: 24px;
-  color: @panel_fg_color;
-  transition-duration: 250ms;
-  border-color: transparent;
-  background-color: transparent;
-  background-image: none;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-}
-.xfce4-panel.background button:disabled {
-  background-color: transparent;
-  color: alpha(@panel_fg_color,0.2);
-}
-.xfce4-panel.background button:hover:not(:active):not(:checked) {
-  color: @panel_fg_color;
-  background-color: alpha(@panel_fg_color,0.25);
-  background-image: none;
-}
-.xfce4-panel.background button:checked {
-  background-color: alpha(@panel_fg_color,0.2);
-  color: @panel_fg_color;
-}
-.xfce4-panel.background button:checked:hover {
-  background-color: alpha(@panel_fg_color,0.35);
-}
-.xfce4-panel.background button:checked:disabled {
-  border-color: transparent;
-  background-color: transparent;
-  background-image: none;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-  color: alpha(@panel_fg_color,0.2);
-}
-.xfce4-panel.background button:drop(active) {
-  color: @accent_bg_color;
-  border-color: @accent_bg_color;
-  box-shadow: inset 0 0 0 1px @accent_bg_color;
-}
-.xfce4-panel.background button entry {
-  caret-color: @view_fg_color;
-}
-.xfce4-panel.background button menu {
-  -gtk-icon-effect: none;
-  text-shadow: none;
-}
-.xfce4-panel.background button menu .linked button {
-  color: @view_fg_color;
-  outline-color: alpha(@accent_color,0.5);
-  background-color: mix(@view_fg_color,@popover_bg_color,0.9);
-}
-.xfce4-panel.background button menu .linked button:disabled {
-  color: alpha(@window_fg_color,0.5);
-  background-color: mix(@window_fg_color,@window_bg_color,0.95);
-  text-shadow: none;
-  -gtk-icon-shadow: none;
-  box-shadow: none;
-  border-color: alpha(mix(currentColor,@window_bg_color,0.85),0.5);
-}
-.xfce4-panel.background progressbar {
-  margin: 0;
-}
-.xfce4-panel.background progressbar.horizontal trough {
-  min-height: 6px;
-  padding: 0;
-}
-.xfce4-panel.background progressbar.horizontal progress {
-  min-height: 4px;
-}
-.xfce4-panel.background progressbar.vertical trough {
-  min-width: 6px;
-  padding: 0;
-}
-.xfce4-panel.background progressbar.vertical progress {
-  min-width: 4px;
-}
-.xfce4-panel.background progressbar progress {
-  border-radius: 0px;
-}
-.xfce4-panel.background progressbar trough {
-  background: shade(@panel_bg_color,0.7);
-  border-radius: 0px;
-  border-color: shade(@panel_bg_color,0.4);
-}
-
 wnck-pager {
   background-color: alpha(@panel_fg_color,0.1);
 }
@@ -7537,17 +6570,6 @@ wnck-pager:selected {
 }
 wnck-pager:hover {
   background-color: @accent_bg_color;
-}
-
-#xfwm-tabwin {
-  padding: 12px;
-  border-radius: 15px;
-  -XfwmTabwinWidget-icon-size: 64px;
-  -XfwmTabwinWidget-preview-size: 128px;
-}
-#xfwm-tabwin .tabwin-app-grid button {
-  min-width: 96px;
-  min-height: 96px;
 }
 
 window#whiskermenu-window button {
@@ -7561,71 +6583,6 @@ window#whiskermenu-window button {
 #XfceNotifyWindow {
   border-radius: 9px;
   background-color: @view_bg_color;
-}
-
-.caja-desktop.caja-canvas-item,
-.nemo-desktop.nemo-canvas-item {
-  color: @accent_fg_color;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-}
-
-.nemo-properties-dialog .dialog-action-box .dialog-action-area {
-  margin: 2px 6px 4px;
-}
-.nemo-properties-dialog toolbar stackswitcher.linked button {
-  margin-right: 0;
-}
-.nemo-properties-dialog toolbar stackswitcher.linked button:backdrop {
-  color: mix(@window_fg_color,@window_bg_color,0.5);
-  background-color: @window_bg_color;
-}
-
-.nemo-window .sidebar scrolledwindow.frame.nemo-places-sidebar {
-  border: none;
-}
-.nemo-window .sidebar viewport.frame box.vertical treeview.view.places-treeview {
-  background-image: image(@window_bg_color);
-  border-radius: 0;
-}
-.nemo-window .sidebar viewport.frame box.vertical treeview.view.places-treeview:selected {
-  background: @accent_bg_color;
-}
-.nemo-window .sidebar viewport.frame box.vertical treeview.view.places-treeview:not(:selected):not(:backdrop):hover {
-  background-image: image(alpha(@window_fg_color,0.05));
-}
-.nemo-window .nemo-inactive-pane .view,
-.nemo-window .nemo-inactive-pane iconview {
-  background-color: @window_bg_color;
-}
-.nemo-window .nemo-window-pane widget.entry {
-  border: 1px solid;
-  border-radius: 3px;
-  color: @window_fg_color;
-  border-color: @accent_bg_color;
-  background-color: @window_bg_color;
-}
-.nemo-window .nemo-window-pane widget.entry:selected {
-  border: 1px solid;
-  border-radius: 3px;
-  color: @accent_fg_color;
-  border-color: @accent_bg_color;
-  background-color: @accent_bg_color;
-}
-.nemo-window toolbar.horizontal.primary-toolbar {
-  border-bottom: 1px solid mix(currentColor,@window_bg_color,0.85);
-}
-.nemo-window toolbar.horizontal.primary-toolbar widget.linked.raised button:first-child widget {
-  -gtk-icon-source: -gtk-icontheme("go-previous-symbolic");
-}
-.nemo-window toolbar.horizontal.primary-toolbar widget.linked.raised button:last-child widget {
-  -gtk-icon-source: -gtk-icontheme("go-next-symbolic");
-}
-.nemo-window toolbar.horizontal.primary-toolbar toolitem box widget * {
-  min-height: 0;
-  min-width: 0;
-}
-.nemo-window toolbar.horizontal.primary-toolbar .linked button {
-  margin-right: 0;
 }
 
 #MozillaGtkWidget.background selection:focus, #MozillaGtkWidget.background selection {
@@ -7645,53 +6602,6 @@ terminal-window notebook scrollbar slider {
   border-width: 3px;
 }
 
-window.background.caja-navigation-window #Toolbar {
-  border-bottom: 1px solid mix(currentColor,@window_bg_color,0.85);
-}
-window.background.caja-navigation-window #Toolbar:backdrop {
-  background-color: @window_bg_color;
-  border-color: mix(currentColor,@window_bg_color,0.73);
-}
-
-.caja-pathbar button {
-  min-width: 32px;
-  border-radius: 0;
-  border-right-width: 0;
-  margin-right: -3px;
-}
-.caja-pathbar button.slider-button:nth-child(odd) {
-  border-radius: 9px 0px 0px 9px;
-}
-.caja-pathbar button.slider-button:nth-child(even) {
-  border-radius: 0 9px 9px 0;
-  border-right-width: 1px;
-}
-
-.caja-side-pane .frame {
-  border-style: solid none none none;
-}
-
-.caja-notebook .view, .caja-notebook .view.frame, .caja-notebook .frame {
-  border-left: 0;
-  border-right: 0;
-}
-
-.caja-side-pane + separator + box:backdrop {
-  background: @window_bg_color;
-}
-
-.caja-navigation-window widget.view widget.entry,
-.caja-desktop-window widget.view widget.entry {
-  background: mix(currentColor,@window_bg_color,0.95);
-  color: @window_fg_color;
-  border-color: mix(currentColor,@window_bg_color,0.85);
-}
-.caja-navigation-window widget.view widget.entry:selected,
-.caja-desktop-window widget.view widget.entry:selected {
-  background: @accent_bg_color;
-  color: @accent_fg_color;
-}
-
 #gnc-id-main-window treeview.view:not(:selected):hover {
   background-color: mix(currentColor,@view_bg_color,0.93);
 }
@@ -7700,124 +6610,8 @@ gnc-id-sheet-list {
   background-color: @window_bg_color;
 }
 
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content {
-  background-color: @window_bg_color;
-  border: none;
-  border-radius: 0;
-}
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content > row.activatable {
-  border: 1px solid mix(currentColor,@window_bg_color,0.85);
-  border-bottom-width: 0;
-}
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content > row.activatable:first-child {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-}
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content .geary-attachment-pane {
-  border-radius: 0 0 12px 12px;
-}
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content .geary-attachment-pane actionbar.background {
-  background-color: transparent;
-}
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content .geary-attachment-pane actionbar.background > revealer > box {
-  border-radius: 0 0 12px 12px;
-}
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content geary-composer-editor > box.background {
-  background-color: transparent;
-}
-geary-conversation-viewer#conversation_viewer list.background.conversation-listbox.content geary-composer-editor > box.background > actionbar > revealer > box {
-  border-radius: 0 0 12px 12px;
-}
-geary-conversation-viewer#conversation_viewer searchbar > revealer > box {
-  background-color: @view_bg_color;
-  border-color: mix(currentColor,@window_bg_color,0.85);
-}
-
-.geary-folder-popover-list-row {
-  border-radius: 0;
-  margin: 0;
-}
-
-.geary-main-window leaflet > leaflet > box:first-child {
-  background-color: @sidebar_bg_color;
-}
-.geary-main-window leaflet > leaflet > box:first-child:backdrop {
-  background-color: @sidebar_backdrop_color;
-}
-
-.geary-main-window leaflet > box:first-child > .titlebar {
-  background-color: @sidebar_bg_color;
-  background-image: none;
-  border-bottom: transparent;
-  box-shadow: none;
-}
-.geary-main-window leaflet > box:first-child > .titlebar:backdrop {
-  background-color: @sidebar_backdrop_color;
-}
-.geary-main-window leaflet > box:first-child > .titlebar button {
-  background-color: transparent;
-}
-.geary-main-window leaflet > box:first-child > .titlebar button:hover {
-  background-color: alpha(currentColor,0.15);
-}
-.geary-main-window leaflet > box:first-child > .titlebar button:hover:active, .geary-main-window leaflet > box:first-child > .titlebar button:active, .geary-main-window leaflet > box:first-child > .titlebar button:hover:checked, .geary-main-window leaflet > box:first-child > .titlebar button:checked {
-  background-color: alpha(currentColor,0.3);
-}
-.geary-main-window leaflet > box:first-child > .titlebar button:backdrop {
-  background: transparent;
-}
-.geary-main-window leaflet > box:first-child > .titlebar button:backdrop:hover {
-  background: alpha(currentColor,0.15);
-}
-.geary-main-window leaflet > box:not(:first-child) > .titlebar {
-  border-bottom: transparent;
-  box-shadow: none;
-}
-.geary-main-window leaflet > box:not(:first-child) > .titlebar:backdrop {
-  background-image: none;
-  background-color: @headerbar_bg_color;
-}
-
-.geary-main-window separator.sidebar {
-  background-color: mix(currentColor,@window_bg_color,0.85);
-}
-
-.geary-main-window .titlebar .image-button {
-  padding: 0 6px;
-}
-
-.geary-folder .sidebar.view:selected {
-  background-color: alpha(currentColor,0.1);
-}
-.geary-folder .sidebar.view:selected:hover {
-  background-color: alpha(currentColor,0.12);
-}
-.geary-folder .sidebar.view:hover {
-  background-color: alpha(currentColor,0.07);
-}
-
 #DialogNotebook treeview.view:hover {
   background-color: alpha(@accent_bg_color,0.5);
-}
-
-.budgie-panel button {
-  min-height: 16px;
-  min-width: 16px;
-  padding: 0;
-  border-radius: 0;
-}
-.budgie-panel button.flat.launcher {
-  padding: 0;
-}
-.budgie-panel.horizontal button,
-.budgie-panel #tasklist-button {
-  padding: 0 4px;
-}
-.budgie-panel.vertical button {
-  padding: 4px 0;
-}
-.budgie-panel.vertical #tasklist-button {
-  min-height: 32px;
 }
 
 toolbar.toolbar box:not(.linked) > button {

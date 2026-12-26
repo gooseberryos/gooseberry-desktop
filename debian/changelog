@@ -1,3 +1,13 @@
+gooseberry-desktop (0.6.6) unstable; urgency=medium
+
+  * gooseberry-theme: a smaller GTK 3 style sheet. Every GTK 3 program
+    keeps its own copy in memory, so the rules for apps of other desktops,
+    for libhandy widgets that no app here uses and for the old "selection
+    mode" title bar are left out (theme-src/make-themes.py, trim_gtk3).
+    The look is the same.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Sat, 26 Dec 2026 14:00:00 +0530
+
 gooseberry-desktop (0.6.5) unstable; urgency=medium
 
   * gooseberry-settings: Software Update in the app menu
