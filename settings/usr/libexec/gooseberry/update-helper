@@ -3,11 +3,13 @@
 
   pkexec /usr/libexec/gooseberry/update-helper refresh
   pkexec /usr/libexec/gooseberry/update-helper install PACKAGE...
+  pkexec /usr/libexec/gooseberry/update-helper security on|off
 
 For Software Update (/usr/libexec/gooseberry/software-update). install takes
 only packages that apt itself would upgrade now, so the caller cannot ask for
 anything else; what they need comes with them, and nothing is ever removed.
-A package that was installed automatically stays marked so.
+A package that was installed automatically stays marked so. security turns the
+automatic installation of Debian's security updates on or off.
 
 Progress goes to standard output, one line each:
 
@@ -30,6 +32,7 @@ import time
 LOCKS = ["/var/lib/dpkg/lock-frontend", "/var/lib/apt/lists/lock"]
 LOCK_WAIT = 300   # seconds to wait for another package manager
 STAMP = "/var/lib/apt/periodic/update-stamp"   # apt-daily's, "last checked"
+SECURITY_OFF = "/etc/apt/apt.conf.d/52gooseberry-security-off"
 ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LC_ALL": "C.UTF-8",
        "DEBIAN_FRONTEND": "noninteractive", "APT_LISTCHANGES_FRONTEND": "none"}
 
@@ -158,6 +161,23 @@ def install(names):
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def security(on):
+    """Debian's security updates on their own (51gooseberry-security), or not."""
+    try:
+        if on:
+            if os.path.exists(SECURITY_OFF):
+                os.unlink(SECURITY_OFF)
+        else:
+            with open(SECURITY_OFF + ".new", "w") as f:    # apt skips *.new
+                f.write("// Written by Software Update: its switch is off.\n"
+                        'APT::Periodic::Unattended-Upgrade "0";\n')
+            os.chmod(SECURITY_OFF + ".new", 0o644)
+            os.replace(SECURITY_OFF + ".new", SECURITY_OFF)
+    except OSError as e:
+        return "The setting could not be saved: %s" % e.strerror
+    return None
+
+
 def main():
     if os.geteuid() != 0:
         fail("must run as root (pkexec)", 2)
@@ -169,6 +189,8 @@ def main():
             if not re.fullmatch(r"[a-z0-9][a-z0-9+.-]*(:[a-z0-9]+)?", n):
                 fail("not a package name", 2)
         err = install(args[1:])
+    elif args in (["security", "on"], ["security", "off"]):
+        err = security(args[1] == "on")
     else:
         print(__doc__, file=sys.stderr)
         sys.exit(2)

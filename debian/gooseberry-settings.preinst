@@ -10,6 +10,15 @@ if [ "$1" = install ] || [ "$1" = upgrade ]; then
 		/usr/share/xsessions/Cocon.desktop
 fi
 
+# unattended-upgrades was here before and turned off: that choice stays
+off=/etc/apt/apt.conf.d/52gooseberry-security-off
+auto=/etc/apt/apt.conf.d/20auto-upgrades
+if [ ! -e /etc/apt/apt.conf.d/51gooseberry-security ] && [ ! -e "$off" ] \
+   && [ -e "$auto" ] && grep -q '^APT::Periodic::Unattended-Upgrade "0"' "$auto"; then
+	printf '%s\n' '// unattended-upgrades was off before Gooseberry set it up.' \
+		'APT::Periodic::Unattended-Upgrade "0";' > "$off"
+fi
+
 #DEBHELPER#
 
 exit 0

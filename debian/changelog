@@ -1,3 +1,15 @@
+gooseberry-desktop (0.6.10) unstable; urgency=medium
+
+  * gooseberry-settings: Debian's security updates install on their own once
+    a day (unattended-upgrades). Not on battery or a metered connection, not
+    in the live session, never with a restart. Software Update has a switch
+    for it; all other updates still wait there.
+  * No process of unattended-upgrades waits in memory (about 30 MB): a
+    shutdown during such an update still lets it stop at a safe point.
+  * The update notification says once when a restart is needed.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Sun, 27 Dec 2026 10:00:00 +0530
+
 gooseberry-desktop (0.6.9) unstable; urgency=medium
 
   * gooseberry-settings: the desktop switcher is cocon-panel's (one dot per

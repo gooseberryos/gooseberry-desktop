@@ -65,6 +65,7 @@ Depends: cocon (>= 0~hg20261215.r259-17),
          gir1.2-gtk-3.0,
          pkexec,
          polkitd,
+         unattended-upgrades,
          ${misc:Depends}
 Recommends: nm-connection-editor,
             network-manager-config-connectivity-debian
@@ -84,6 +85,8 @@ Description: Gooseberry OS default settings
   - a notification when package updates are available (systemd user
     timer, no daemon), and Software Update, a window that lists them to
     choose from;
+  - Debian's security updates install on their own once a day (a switch in
+    Software Update), with no process waiting in memory;
   - no drivers for obsolete hardware (floppy, parallel port, ISDN, ATM,
     ARCnet, FDDI, amateur radio, AppleTalk, X.25, gameport): left out of
     new kernel packages by a dpkg path-exclude and kept from loading in

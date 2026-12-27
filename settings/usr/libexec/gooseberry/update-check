@@ -10,6 +10,10 @@
 # new with an update is not counted). Software Update writes the count it has
 # shown to the same file, so packages left out there are not told again.
 #
+# After an update that needs a restart (a new kernel, from Software Update or
+# installed on its own) it says so, once: /run/reboot-required, written by
+# the kernel hook of unattended-upgrades, goes away with the restart.
+#
 # GOOSEBERRY_UPDATES=<n> replaces the apt count (tests).
 # With cocon-panel's x-cocon-open-entry hint (cocon patch 0044) the panel
 # opens Software Update itself, from the popup or the history, and nothing
@@ -29,6 +33,21 @@ fi
 
 state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/gooseberry
 state=$state_dir/updates-notified
+
+server() {
+	gdbus call --session --dest org.freedesktop.Notifications \
+		--object-path /org/freedesktop/Notifications \
+		--method org.freedesktop.Notifications.GetServerInformation >/dev/null 2>&1
+}
+
+restart=/run/reboot-required
+told=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/gooseberry-restart-told
+if [ -e "$restart" ] && { [ ! -e "$told" ] || [ "$restart" -nt "$told" ]; } && server; then
+	touch "$told"
+	notify-send --app-name="Gooseberry OS" --icon=cocon-update \
+		"Restart to finish updating" \
+		"An installed update takes effect after the next restart."
+fi
 
 if [ -n "${GOOSEBERRY_UPDATES:-}" ]; then
 	n=$GOOSEBERRY_UPDATES
@@ -50,9 +69,7 @@ else
 fi
 
 # without a notification server (no desktop session): try again next time
-gdbus call --session --dest org.freedesktop.Notifications \
-	--object-path /org/freedesktop/Notifications \
-	--method org.freedesktop.Notifications.GetServerInformation >/dev/null 2>&1 || exit 0
+server || exit 0
 mkdir -p "$state_dir" && echo "$n" > "$state"
 
 if gdbus call --session --dest org.freedesktop.Notifications \

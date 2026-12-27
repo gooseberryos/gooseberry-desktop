@@ -125,6 +125,17 @@ removes a package, and keeps the "installed automatically" marks. A package left
 again next time. The window cannot be closed while it installs, and the helper finishes even if
 the session ends.
 
+**Security updates** install on their own, once a day: Debian's `unattended-upgrades`, started by
+apt's `apt-daily-upgrade.timer` (`/etc/apt/apt.conf.d/51gooseberry-security`: the Debian security
+archive only, never a restart). Not on battery, not on a metered connection, not in the live
+session. The switch in Software Update writes or removes `52gooseberry-security-off`.
+- Its helper that waits for the shutdown (30 MB) does not run: a drop-in for
+  `unattended-upgrades.service` does the same at the shutdown only.
+- apt refuses a restart while it installs; for this daily run it does not
+  (`/usr/share/gooseberry/apt/security-upgrade.conf`): the restart waits until the package at hand
+  is done, the rest is installed the next day.
+- `update-check` tells once when a restart is needed (`/run/reboot-required`, a new kernel).
+
 ## Memory
 
 zram-tools gives a compressed swap in RAM (Debian defaults: lz4, half of the RAM, at most 512 MiB).

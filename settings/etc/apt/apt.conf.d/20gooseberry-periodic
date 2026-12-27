@@ -1,5 +1,5 @@
 // Gooseberry OS: refresh the package lists once a day (apt-daily.timer),
 // so the update notification (gooseberry-update-check.timer) sees new
-// Debian security updates and new Gooseberry packages. Nothing is
-// downloaded or installed here: the user installs from the notification.
+// updates and new Gooseberry packages. Debian security updates install on
+// their own (51gooseberry-security); the user installs the others.
 APT::Periodic::Update-Package-Lists "1";

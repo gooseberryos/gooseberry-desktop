@@ -7,6 +7,10 @@ if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
 		/usr/share/xsessions/Cocon.desktop
 fi
 
+if [ "$1" = purge ]; then
+	rm -f /etc/apt/apt.conf.d/52gooseberry-security-off
+fi
+
 #DEBHELPER#
 
 exit 0

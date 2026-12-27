@@ -5,7 +5,8 @@ Opened from the app menu or by the update notification
 (gooseberry-software-update.desktop). The list needs no password; Update and
 Check Again run /usr/libexec/gooseberry/update-helper (pkexec, one password).
 Everything is ticked at first. A package left out is offered again next time.
-Nothing stays in memory afterwards.
+Nothing stays in memory afterwards. The switch at the bottom is for Debian's
+security updates, which unattended-upgrades installs once a day.
 
   --skip PACKAGE   start with this package unticked (tests)
   --debug          print the list and what happens on standard error (tests)
@@ -97,6 +98,14 @@ def details(pkgs, cache):
                     int(f.get("Size", 0)), f.get("Description-en") or f.get("Description") or "")
     for p in pkgs:
         p.size, p.summary = cache.get(p.key, (0, ""))
+
+
+def auto_security():
+    """Are security updates installed on their own? None: not on this system."""
+    if not os.path.exists("/usr/bin/unattended-upgrade"):
+        return None
+    out, _err = apt_read(["apt-config", "shell", "V", "APT::Periodic::Unattended-Upgrade"])
+    return bool(re.search(r"^V='[1-9]", out))
 
 
 def in_thread(work, then):
@@ -220,10 +229,28 @@ class Window(Gtk.ApplicationWindow):
         self.btn.connect("clicked", self.on_update)
         foot.pack_end(self.btn, False, False, 0)
         box.pack_start(foot, False, False, 0)
+        auto = Gtk.Box(spacing=12)
+        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        text.pack_start(label("Install security updates automatically"), False, False, 0)
+        text.pack_start(label("Once a day, not on battery. Other updates wait for you here.",
+                              "gb-dim", wrap=True), False, False, 0)
+        auto.pack_start(text, True, True, 0)
+        self.auto = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self.auto.get_accessible().set_name("Install security updates automatically")
+        on = auto_security()
+        self.auto.set_active(bool(on))
+        self.auto_handler = self.auto.connect("state-set", self.on_auto)
+        auto.pack_end(self.auto, False, False, 0)
+        line = Gtk.Separator()
+        box.pack_start(line, False, False, 0)
+        box.pack_start(auto, False, False, 0)
         self.add(box)
         self.show_all()
         for w in (self.note, self.all, self.bar, self.btn):
             w.hide()
+        if on is None:
+            line.hide()
+            auto.hide()
         self.load()
 
     # ---------- the list ----------
@@ -376,6 +403,34 @@ class Window(Gtk.ApplicationWindow):
         self.btn.set_sensitive(True)
         debug("selected", " ".join(ids), "| also", " ".join(more + new))
 
+    # ---------- security updates on their own ----------
+    def on_auto(self, _switch, on):
+        """The switch moves at once; the state follows when it is saved."""
+        self.auto.set_sensitive(False)
+
+        def work():
+            try:
+                return subprocess.run(["pkexec", HELPER, "security", "on" if on else "off"],
+                                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                      stderr=subprocess.DEVNULL).returncode
+            except OSError:
+                return 1
+        in_thread(work, self.auto_saved)
+        return True
+
+    def auto_saved(self, code):
+        now = bool(auto_security())
+        debug("security updates", "on" if now else "off", code)
+        self.auto.handler_block(self.auto_handler)
+        self.auto.set_active(now)
+        self.auto.set_state(now)
+        self.auto.handler_unblock(self.auto_handler)
+        self.auto.set_sensitive(not self.busy)
+        if code not in (0, 126):
+            self.note.set_text("The setting was not changed."
+                               + (" The password was not accepted." if code == 127 else ""))
+            self.note.show()
+
     # ---------- updating ----------
     def on_update(self, _btn):
         ids = self.chosen()
@@ -418,6 +473,7 @@ class Window(Gtk.ApplicationWindow):
         self.list.set_sensitive(not on)
         self.all.set_sensitive(not on)
         self.again.set_sensitive(not on)
+        self.auto.set_sensitive(not on)
         self.btn.set_sensitive(not on)
         self.bar.set_fraction(0)
         self.bar.set_visible(on)
