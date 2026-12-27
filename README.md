@@ -79,7 +79,9 @@ No file of another package is changed.
     minimize, Super+Tab windows, Super+1…9 the dock, Super+Page Up/Down desktops, with Shift
     for the window too, Print, Alt+Print and Shift+Print cocon-shot) and the
     laptop keys for brightness and volume (`/usr/libexec/gooseberry/keys`: brightness through
-    logind, as GNOME does, volume through WirePlumber);
+    logind, as GNOME does, volume through WirePlumber); `popupTime` is 0: the
+    desktop switcher is cocon-panel's. Someone with their own `~/.config/openbox/rc.xml` sets
+    that there too, else both show;
   - `picom.conf`: shadows, 10 px corners, blur, short fades; GTK 4 popovers (transparent
     menu windows that draw their own shadow) get none of them;
   - `cocon/favorites`: the dock, top first: Files, the web browser, Terminal, Trash,

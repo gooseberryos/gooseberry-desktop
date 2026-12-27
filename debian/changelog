@@ -1,3 +1,11 @@
+gooseberry-desktop (0.6.9) unstable; urgency=medium
+
+  * gooseberry-settings: the desktop switcher is cocon-panel's (one dot per
+    desktop, at the bottom of the screen), not Openbox's box in the middle:
+    popupTime is 0 in rc.xml. Needs cocon r259-17.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Sun, 27 Dec 2026 08:30:00 +0530
+
 gooseberry-desktop (0.6.8) unstable; urgency=medium
 
   * gooseberry-settings: Alt+Tab and Super+Tab show a row of icons with the
