@@ -138,7 +138,7 @@ session. The switch in Software Update writes or removes `52gooseberry-security-
 
 ## Memory
 
-zram-tools gives a compressed swap in RAM (Debian defaults: lz4, half of the RAM, at most 512 MiB).
+zram-tools gives a compressed swap in RAM (Debian defaults: lz4, half of the RAM).
 
 Nothing stays in memory that the Cocon session does not need:
 
