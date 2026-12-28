@@ -1,3 +1,11 @@
+gooseberry-desktop (0.6.11) unstable; urgency=medium
+
+  * gooseberry-theme: the title bar buttons of Openbox windows fit their
+    button (the circle under the pointer was cut off on two sides), and
+    have pictures for smooth edges, used by Gooseberry's Openbox.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Mon, 28 Dec 2026 14:21:22 +0530
+
 gooseberry-desktop (0.6.10) unstable; urgency=medium
 
   * gooseberry-settings: Debian's security updates install on their own once

@@ -185,7 +185,8 @@ TB_DARK = {                                          # GNOME's dark headerbar
     'disabled': '#7a7a7a',
 }
 TB_BY_THEME = {'Gooseberry': TB_LIGHT, 'Gooseberry-Dark': TB_DARK}
-BTN = 16          # button image size (px)
+BTN = 14          # button image size (px): Openbox's button with the title font;
+                  # a larger circle lost its right and bottom edge
 
 
 def button_mask(kind, toggled=False, circle=False):
@@ -199,7 +200,7 @@ def button_mask(kind, toggled=False, circle=False):
         return sym
     im = Image.new('1', (BTN, BTN), 0)
     px, sp = im.load(), sym.load()
-    c, r = (BTN - 1) / 2, BTN / 2 - 0.35
+    c, r = (BTN - 1) / 2, BTN / 2 - 0.1
     for y in range(BTN):
         for x in range(BTN):
             if (x - c) ** 2 + (y - c) ** 2 <= r * r and not sp[x, y]:
@@ -207,10 +208,63 @@ def button_mask(kind, toggled=False, circle=False):
     return im
 
 
+SMOOTH = 8        # RR_MASK_SCALE of Gooseberry's Openbox
+
+
+def button_mask_smooth(kind, toggled=False, circle=False):
+    """The same symbol SMOOTH times as large, for NAME@8x.xbm: Gooseberry's
+    Openbox makes smooth edges from it, Debian's does not look for it and
+    draws the 1-bit one. The close cross and the circle are drawn anew; the
+    other symbols lie on the pixel grid already."""
+    n, c = BTN * SMOOTH, BTN * SMOOTH / 2
+    if kind == 'close':
+        im = Image.new('1', (n, n), 0)
+        d = ImageDraw.Draw(im)
+        e, r = 3.1 * SMOOTH, 0.9 * SMOOTH     # half length, half width
+        for sx in (1, -1):
+            x0, y0, x1, y1, k = c - sx * e, c - e, c + sx * e, c + e, r / 2 ** 0.5
+            d.polygon([(x0 - k, y0 + sx * k), (x0 + k, y0 - sx * k),
+                       (x1 + k, y1 - sx * k), (x1 - k, y1 + sx * k)], fill=1)
+            for x, y in ((x0, y0), (x1, y1)):
+                d.ellipse((x - r, y - r, x + r, y + r), fill=1)
+    else:
+        im = _symbol(kind, toggled).resize((n, n), Image.NEAREST)
+    if not circle:
+        return im
+    disc = Image.new('1', (n, n), 0)
+    ImageDraw.Draw(disc).ellipse((1, 1, n - 2, n - 2), fill=1)
+    disc.paste(0, (0, 0), im)
+    return disc
+
+
+def save_button(ob, name, kind, toggled=False, circle=False):
+    button_mask(kind, toggled, circle).save(os.path.join(ob, name + '.xbm'))
+    button_mask_smooth(kind, toggled, circle).save(
+        os.path.join(ob, '%s@%dx.xbm' % (name, SMOOTH)))
+
+
+def openbox_buttons(ob):
+    for kind in ('close', 'iconify', 'max', 'desk', 'shade'):
+        save_button(ob, kind, kind)
+        for v in ('hover', 'pressed', 'disabled'):
+            p = os.path.join(ob, '%s_%s.xbm' % (kind, v))
+            if os.path.exists(p):
+                os.remove(p)
+    for kind in ('close', 'iconify', 'max'):
+        for v in ('hover', 'pressed'):
+            save_button(ob, '%s_%s' % (kind, v), kind, circle=True)
+    save_button(ob, 'max_toggled', 'max', True)
+    for v in ('hover', 'pressed'):
+        save_button(ob, 'max_toggled_' + v, 'max', True, circle=True)
+    for kind in ('desk', 'shade'):
+        save_button(ob, kind + '_toggled', kind)
+
+
 def _symbol(kind, toggled=False):
     im = Image.new('1', (BTN, BTN), 0)
     px = im.load()
-    lo, hi = 4, BTN - 5                     # the symbol's box: 4..11
+    lo = (BTN - 8) // 2                     # the symbol's box, 8 x 8
+    hi = lo + 7
 
     def box(x0, y0, x1, y1, top=1):
         for x in range(x0, x1 + 1):
@@ -244,9 +298,10 @@ def _symbol(kind, toggled=False):
         else:
             box(lo, lo, hi, hi, top=2)
     elif kind in ('desk', 'shade'):
-        for x in range(6, 10):
-            for y in range(6, 10):
-                if (x, y) not in ((6, 6), (9, 6), (6, 9), (9, 9)):
+        a, b = lo + 2, lo + 5
+        for x in range(a, b + 1):
+            for y in range(a, b + 1):
+                if (x, y) not in ((a, a), (b, a), (a, b), (b, b)):
                     px[x, y] = 1
     return im
 
@@ -260,20 +315,7 @@ def openbox_titlebar(dst, t):
     ob = os.path.join(dst, 'openbox-3')
     if not os.path.isdir(ob):
         return
-    for kind in ('close', 'iconify', 'max', 'desk', 'shade'):
-        button_mask(kind).save(os.path.join(ob, kind + '.xbm'))
-        for v in ('hover', 'pressed', 'disabled'):
-            p = os.path.join(ob, '%s_%s.xbm' % (kind, v))
-            if os.path.exists(p):
-                os.remove(p)
-    for kind in ('close', 'iconify', 'max'):
-        for v in ('hover', 'pressed'):
-            button_mask(kind, circle=True).save(os.path.join(ob, '%s_%s.xbm' % (kind, v)))
-    button_mask('max', True).save(os.path.join(ob, 'max_toggled.xbm'))
-    for v in ('hover', 'pressed'):
-        button_mask('max', True, circle=True).save(os.path.join(ob, 'max_toggled_%s.xbm' % v))
-    for kind in ('desk', 'shade'):
-        button_mask(kind).save(os.path.join(ob, kind + '_toggled.xbm'))
+    openbox_buttons(ob)
     tr = os.path.join(ob, 'themerc')
     with open(tr) as fh:
         lines = [l for l in fh.read().splitlines()

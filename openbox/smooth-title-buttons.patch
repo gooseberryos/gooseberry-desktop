@@ -1,0 +1,153 @@
+Description: smooth edges for the title bar buttons of themes
+ Openbox draws title bar buttons from 1-bit pictures (XBM): every pixel is
+ set or not, so diagonals and circles have steps. When a theme has
+ NAME@8x.xbm next to NAME.xbm, the same picture 8 times as wide and high,
+ it tells how much of each pixel is covered, and the button is blended into
+ the title bar. Themes without these files look as before.
+Author: Niyas C <contact.opensourcefeed@gmail.com>
+Forwarded: no
+Last-Update: 2026-12-28
+---
+--- a/obrender/render.h
++++ b/obrender/render.h
+@@ -166,6 +166,9 @@
+     gint width;
+     gint height;
+     gchar *data;
++    /*! How much of each pixel the mask covers (0-255), width * height bytes,
++      for smooth edges; or NULL */
++    guchar *alpha;
+ };
+ 
+ struct _RrTextureMask {
+--- a/obrender/mask.h
++++ b/obrender/mask.h
+@@ -27,6 +27,15 @@
+                               gint w, gint h, const gchar *data);
+ void RrPixmapMaskFree(RrPixmapMask *m);
+ RrPixmapMask *RrPixmapMaskCopy(const RrPixmapMask *src);
++/*! Give the mask smooth edges, from the same picture RR_MASK_SCALE times as
++  wide and as high */
++#define RR_MASK_SCALE 8
++void RrPixmapMaskSetSmooth(RrPixmapMask *m, const guchar *data);
++
++/*! Draw a mask with smooth edges into the pixels of a w by h surface */
++void RrPixmapMaskBlend(RrPixel32 *target, gint w, gint h,
++                       const RrTextureMask *m, const RrRect *area);
++
+ void RrPixmapMaskDraw(Pixmap p, const RrTextureMask *m, const RrRect *area);
+ 
+ #endif
+--- a/obrender/mask.c
++++ b/obrender/mask.c
+@@ -32,14 +32,58 @@
+     m->data = g_memdup(data, (w + 7) / 8 * h);
+     m->mask = XCreateBitmapFromData(RrDisplay(inst), RrRootWindow(inst),
+                                     data, w, h);
++    m->alpha = NULL;
+     return m;
+ }
+ 
++void RrPixmapMaskSetSmooth(RrPixmapMask *m, const guchar *data)
++{
++    const gint n = RR_MASK_SCALE, stride = (m->width * n + 7) / 8;
++    gint x, y, i, j;
++
++    g_free(m->alpha);
++    m->alpha = g_new(guchar, m->width * m->height);
++    for (y = 0; y < m->height; ++y)
++        for (x = 0; x < m->width; ++x) {
++            gint set = 0;
++            for (j = y * n; j < (y + 1) * n; ++j)
++                for (i = x * n; i < (x + 1) * n; ++i)
++                    set += (data[j * stride + i / 8] >> (i % 8)) & 1;
++            m->alpha[y * m->width + x] = set * 255 / (n * n);
++        }
++}
++
++void RrPixmapMaskBlend(RrPixel32 *target, gint w, gint h,
++                       const RrTextureMask *m, const RrRect *area)
++{
++    const RrPixmapMask *mask = m->mask;
++    /* the same place as in RrPixmapMaskDraw */
++    const gint x0 = MAX(area->x + (area->width - mask->width) / 2, 0);
++    const gint y0 = MAX(area->y + (area->height - mask->height) / 2, 0);
++    gint x, y;
++
++    for (y = 0; y < mask->height && y0 + y < h; ++y)
++        for (x = 0; x < mask->width && x0 + x < w; ++x) {
++            const gint a = mask->alpha[y * mask->width + x];
++            RrPixel32 *p = target + (y0 + y) * w + x0 + x;
++            gint r = (*p >> RrDefaultRedOffset) & 0xff;
++            gint g = (*p >> RrDefaultGreenOffset) & 0xff;
++            gint b = (*p >> RrDefaultBlueOffset) & 0xff;
++
++            r += (m->color->r - r) * a / 255;
++            g += (m->color->g - g) * a / 255;
++            b += (m->color->b - b) * a / 255;
++            *p = (r << RrDefaultRedOffset) | (g << RrDefaultGreenOffset) |
++                (b << RrDefaultBlueOffset);
++        }
++}
++
+ void RrPixmapMaskFree(RrPixmapMask *m)
+ {
+     if (m) {
+         XFreePixmap(RrDisplay(m->inst), m->mask);
+         g_free(m->data);
++        g_free(m->alpha);
+         g_slice_free(RrPixmapMask, m);
+     }
+ }
+@@ -78,5 +122,7 @@
+     m->data = g_memdup(src->data, (src->width + 7) / 8 * src->height);
+     m->mask = XCreateBitmapFromData(RrDisplay(m->inst), RrRootWindow(m->inst),
+                                     m->data, m->width, m->height);
++    m->alpha = src->alpha ?
++        g_memdup(src->alpha, src->width * src->height) : NULL;
+     return m;
+ }
+--- a/obrender/render.c
++++ b/obrender/render.c
+@@ -122,6 +122,14 @@
+                       a->texture[i].data.lineart.y2);
+             break;
+         case RR_TEXTURE_MASK:
++            if (!transferred && a->texture[i].data.mask.mask &&
++                a->texture[i].data.mask.mask->alpha)
++            {
++                RrPixmapMaskBlend(a->surface.pixel_data, a->w, a->h,
++                                  &a->texture[i].data.mask, &tarea);
++                force_transfer = 1;
++                break;
++            }
+             if (!transferred) {
+                 transferred = 1;
+                 if ((a->surface.grad != RR_SURFACE_SOLID)
+--- a/obrender/theme.c
++++ b/obrender/theme.c
+@@ -1251,6 +1251,24 @@
+     }
+     g_free(s);
+ 
++    /* the same picture RR_MASK_SCALE times as large gives it smooth edges:
++       NAME@8x.xbm next to NAME.xbm */
++    if (ret && g_str_has_suffix(maskname, ".xbm")) {
++        gchar *base = g_strndup(maskname, strlen(maskname) - 4);
++        gchar *big = g_strdup_printf("%s@%dx.xbm", base, RR_MASK_SCALE);
++        guint bw, bh;
++
++        s = g_build_filename(path, big, NULL);
++        if (XReadBitmapFileData(s, &bw, &bh, &b, &hx, &hy) == BitmapSuccess) {
++            if (bw == w * RR_MASK_SCALE && bh == h * RR_MASK_SCALE)
++                RrPixmapMaskSetSmooth(*value, b);
++            XFree(b);
++        }
++        g_free(s);
++        g_free(big);
++        g_free(base);
++    }
++
+     return ret;
+ }
+ 

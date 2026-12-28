@@ -136,6 +136,14 @@ session. The switch in Software Update writes or removes `52gooseberry-security-
   is done, the rest is installed the next day.
 - `update-check` tells once when a restart is needed (`/run/reboot-required`, a new kernel).
 
+## Openbox
+
+`openbox/` builds Debian's Openbox with `smooth-title-buttons.patch`: title bar buttons get smooth
+edges when the theme has `NAME@8x.xbm` next to `NAME.xbm` (Debian's Openbox draws them pixel by
+pixel, on or off). `openbox/build.sh` builds it in a throwaway VM; the ISO and the apt repository
+take it from `openbox/dist`. Our version sorts above Debian's: rebuild it (`BASE`) whenever Debian
+updates openbox; the desktop test fails when that is due.
+
 ## Memory
 
 zram-tools gives a compressed swap in RAM (Debian defaults: lz4, half of the RAM).
