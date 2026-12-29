@@ -124,7 +124,7 @@ Description: Gooseberry OS boot splash
  same logo without the track at shutdown. Disk encryption passwords are
  asked below the logo.
  .
- Adds "quiet splash" to the kernel command line through
+ Adds "quiet splash loglevel=3" to the kernel command line through
  /etc/default/grub.d, sets the GRUB theme and makes the splash the
  Plymouth default. The initramfs leaves out the graphics drivers (and
  their firmware) of graphics chips the computer does not have, so GRUB

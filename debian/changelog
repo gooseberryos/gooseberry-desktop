@@ -1,3 +1,12 @@
+gooseberry-desktop (0.6.12) unstable; urgency=medium
+
+  * gooseberry-boot: kernel error lines (such as "ACPI BIOS Error (bug)" on
+    many laptops) no longer show between the boot menu and the splash, nor
+    at logout: loglevel=3 on the kernel command line. They are still in
+    "journalctl -k". A loglevel set in /etc/default/grub stays.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Tue, 29 Dec 2026 21:35:55 +0530
+
 gooseberry-desktop (0.6.11) unstable; urgency=medium
 
   * gooseberry-theme: the title bar buttons of Openbox windows fit their

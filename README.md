@@ -49,7 +49,7 @@ make everything light or dark.
 - GRUB theme `gooseberry` (`boot-src/make-grub-theme.py`): the dark wallpaper, the logo and
   the menu with a green highlight. The postinst copies it to `/boot/grub/themes`, readable by
   GRUB even with an encrypted root, and `/etc/default/grub.d/gooseberry-splash.cfg` sets
-  `GRUB_THEME`, `quiet splash` and `GRUB_GFXPAYLOAD_LINUX=keep` (no video mode switch on the
+  `GRUB_THEME`, `quiet splash loglevel=3` (no firmware error lines on screen) and `GRUB_GFXPAYLOAD_LINUX=keep` (no video mode switch on the
   way to the splash).
 - `/etc/grub.d/05_gooseberry_quiet` hides Debian's "Loading Linux ..." lines between the menu
   and the splash (black text from the start of the boot entry on).
