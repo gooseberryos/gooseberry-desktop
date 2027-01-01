@@ -1,3 +1,10 @@
+gooseberry-desktop (0.7.0) unstable; urgency=medium
+
+  * 0.7 Beta: the version of the new installation image. No change in the
+    packages since 0.6.12.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Fri, 01 Jan 2027 07:51:31 +0530
+
 gooseberry-desktop (0.6.12) unstable; urgency=medium
 
   * gooseberry-boot: kernel error lines (such as "ACPI BIOS Error (bug)" on
