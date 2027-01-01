@@ -1,3 +1,11 @@
+gooseberry-desktop (0.7.1) unstable; urgency=medium
+
+  * gooseberry-base: Bluetooth works after a suspend on HP laptops whose
+    firmware leaves the adapter off after waking (seen on the HP Laptop
+    15s-fq1xxx, kernel bug 210141). It was gone until a restart.
+
+ -- Niyas C <contact.opensourcefeed@gmail.com>  Fri, 01 Jan 2027 17:23:47 +0530
+
 gooseberry-desktop (0.7.0) unstable; urgency=medium
 
   * 0.7 Beta: the version of the new installation image. No change in the

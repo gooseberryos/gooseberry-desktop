@@ -1,0 +1,32 @@
+#!/bin/sh
+# Bluetooth after a suspend on HP laptops (seen on the 15s-fq1xxx).
+#
+# The firmware switches the Bluetooth part of the Wi-Fi card on when the
+# system asks for the state of its HPQ6001 device (ACPI _STA), which Linux
+# does at boot only. After a suspend the card stays off and is gone from
+# USB until a restart. Reading the "status" file asks again.
+# https://bugzilla.kernel.org/show_bug.cgi?id=210141
+#
+# systemd-sleep runs this with "pre" before a sleep and "post" after it.
+# An adapter that was off before the sleep stays off.
+FLAG=/run/gooseberry-hp-bluetooth
+SYS="${SYS:-/sys}" # another folder in the tests
+
+case "$1" in
+pre)
+	rm -f "$FLAG"
+	read -r vendor < "$SYS/class/dmi/id/sys_vendor" || exit 0
+	case "$vendor" in HP | Hewlett-Packard) ;; *) exit 0 ;; esac
+	for h in "$SYS"/class/bluetooth/hci*; do
+		[ -e "$h" ] && : > "$FLAG"
+	done
+	;;
+post)
+	[ -e "$FLAG" ] || exit 0
+	rm -f "$FLAG"
+	for f in "$SYS"/bus/acpi/devices/HPQ6001:*/status; do
+		[ -r "$f" ] && cat "$f" > /dev/null
+	done
+	;;
+esac
+exit 0
